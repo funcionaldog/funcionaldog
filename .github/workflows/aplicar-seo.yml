@@ -1,0 +1,22 @@
+name: Aplicar SEO
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rodar aplicar-seo.py
+        run: python3 aplicar-seo.py .
+      - name: Commitar em branch de revisao
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b seo-patch
+          git rm -q aplicar-seo.py .github/workflows/aplicar-seo.yml
+          git add -A -- '*.html'
+          git status --short
+          git diff --cached --stat
+          git commit -m "SEO: canonical, robots, OG/Twitter, JSON-LD em grafo e link Sobre o autor"
+          git push --force origin seo-patch
