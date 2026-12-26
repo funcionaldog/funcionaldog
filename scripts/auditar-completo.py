@@ -93,7 +93,7 @@ def apply_fixes():
   rel=str(p.relative_to(ROOT));t=orig=texts[p]
   t=re.sub(r"<a\b[^>]*>(?:(?!</a>).)*?(?:hill'?s|\bhills\b|\bbuddy\b)(?:(?!</a>).)*?</a>",'',t,flags=re.I|re.S)
   t=re.sub(r"<li\b[^>]*>(?:(?!</li>).)*?(?:hill'?s|\bhills\b|\bbuddy\b)(?:(?!</li>).)*?</li>",'',t,flags=re.I|re.S)
-  t=BANNED.sub('',t)
+  t=re.sub(r"[^<>.;]*?(?:Hill.s Pet Brasil|Pet Brasil|Buddy Nutrition)[^<>.;]*[.;]\s*",'',t,flags=re.I);t=BANNED.sub('',t);t=re.sub(r'href=(["\'])\1','href="/contato/"',t);t=re.sub(r'(href=["\'][^"\']*?)#etapa-[0-9]+(["\'])',r'\1\2',t)
   t=t.replace('http://funcionaldog.com.br',SITE).replace('http://www.funcionaldog.com.br',SITE)
   def fix_a(m):
    tag=m.group(0)
