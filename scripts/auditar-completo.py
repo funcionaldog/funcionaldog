@@ -125,7 +125,7 @@ def apply_fixes():
     seen.add(n)
    return m.group(0)
   t=re.sub(r'<p\b[^>]*>(.*?)</p>',fix_p,t,flags=re.I|re.S)
-  parts=t.split('</header>',1);tail=parts[-1];tail=tail if re.search(r'<h1[ >]',boiler(t),re.I) else re.sub(r'<h2(\b[^>]*)>(.*?)</h2>',lambda m:'<h1'+m.group(1)+'>'+m.group(2)+'</h1>',tail,count=1,flags=re.I|re.S);t=(parts[0]+'</header>'+tail) if len(parts)>1 else tail;t=re.sub(r'href\s*=\s*"\s*#?\s*"','href="/contato/"',t,flags=re.I);t=re.sub(r"href\s*=\s*'\s*#?\s*'",'href="/contato/"',t,flags=re.I);t=t if ('canonical' in t or rel in ('404.html','cartao/index.html')) else t.replace('</head>','<link rel="canonical" href="'+SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)+'">'+chr(10)+'</head>',1);p.write_text(t,encoding='utf-8') if t!=orig else None;fixes.append(rel) if t!=orig else None   if t!=orig: p.write_text(t,encoding='utf-8');fixes.append(rel)
+  parts=t.split('</header>',1);tail=parts[-1];tail=tail if re.search(r'<h1[ >]',boiler(t),re.I) else re.sub(r'<h2(\b[^>]*)>(.*?)</h2>',lambda m:'<h1'+m.group(1)+'>'+m.group(2)+'</h1>',tail,count=1,flags=re.I|re.S);t=(parts[0]+'</header>'+tail) if len(parts)>1 else tail;t=re.sub(r'href\s*=\s*"\s*#?\s*"','href="/contato/"',t,flags=re.I);t=re.sub(r"href\s*=\s*'\s*#?\s*'",'href="/contato/"',t,flags=re.I);t=t if ('canonical' in t or rel in ('404.html','cartao/index.html')) else t.replace('</head>','<link rel="canonical" href="'+SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)+'">'+chr(10)+'</head>',1);p.write_text(t,encoding='utf-8') if t!=orig else None;fixes.append(rel) if t!=orig else None 
  print(f'arquivos corrigidos: {len(fixes)} {fixes}')
 if FIX: apply_fixes()
 if CRAWL:
