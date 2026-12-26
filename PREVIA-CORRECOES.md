@@ -36,3 +36,11 @@ Branch de prévia, sem merge e sem deploy. Levantamento em 26/12/2026 sobre http
 ## Antes de publicar (fora desta prévia)
 
 - [ ] Validar em branch/PR, revisar visual no mobile e desktop, e só então fazer merge/deploy com aprovação expressa.
+
+
+## Estrutura do conteúdo (prévia)
+
+- [ ] Texto completo no topo: apresentar o texto principal integralmente no início da página, sem interrupções por blocos promocionais ou chamadas repetidas.
+- [ ] Referências no fim: reunir as referências somente ao final da página, depois do texto completo.
+- [ ] Remover a avaliação paga repetida: manter no máximo uma menção/bloco sobre a avaliação comportamental paga por página e remover todas as duplicações.
+- [ ] Aplicar esta estrutura na prévia, em todas as landings, sem merge e sem deploy até aprovação.
