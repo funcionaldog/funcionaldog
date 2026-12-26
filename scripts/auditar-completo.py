@@ -10,7 +10,7 @@ def norm(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).s
 def boiler(s):
  for tag in ('header','footer','nav','script','style','noscript'): s=re.sub(rf'<{tag}\b.*?</{tag}>',' ',s,flags=re.I|re.S)
  return s
-pages=sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts)
+pages=sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts and not p.name.startswith('google'))
 texts={p:p.read_text(encoding='utf-8',errors='ignore') for p in pages}
 ids={p:set(re.findall(r'\bid\s*=\s*["\']([^"\']+)',t,re.I)) for p,t in texts.items()}
 def resolve(src,href):
@@ -83,7 +83,7 @@ if sm.exists():
  in_sm={x.rstrip('/') for x in locs}
  for p in pages:
   rel=str(p.relative_to(ROOT))
-  if rel=='404.html': continue
+  if rel in ('404.html','cartao/index.html'): continue
   url=SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)
   if url.rstrip('/') not in in_sm: warnings.append(f'{rel}: fora do sitemap {url}')
  print(f'sitemap: {len(locs)} URLs')
@@ -125,7 +125,7 @@ def apply_fixes():
     seen.add(n)
    return m.group(0)
   t=re.sub(r'<p\b[^>]*>(.*?)</p>',fix_p,t,flags=re.I|re.S)
-  if t!=orig: p.write_text(t,encoding='utf-8');fixes.append(rel)
+  parts=t.split('</header>',1);tail=parts[-1];tail=tail if re.search(r'<h1[ >]',boiler(t),re.I) else re.sub(r'<h2(\b[^>]*)>(.*?)</h2>',lambda m:'<h1'+m.group(1)+'>'+m.group(2)+'</h1>',tail,count=1,flags=re.I|re.S);t=(parts[0]+'</header>'+tail) if len(parts)>1 else tail;t=re.sub(r'href\s*=\s*"\s*#?\s*"','href="/contato/"',t,flags=re.I);t=re.sub(r"href\s*=\s*'\s*#?\s*'",'href="/contato/"',t,flags=re.I);t=t if ('canonical' in t or rel in ('404.html','cartao/index.html')) else t.replace('</head>','<link rel="canonical" href="'+SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)+'">'+chr(10)+'</head>',1)   if t!=orig: p.write_text(t,encoding='utf-8');fixes.append(rel)
  print(f'arquivos corrigidos: {len(fixes)} {fixes}')
 if FIX: apply_fixes()
 if CRAWL:
