@@ -44,3 +44,5 @@ Branch de prévia, sem merge e sem deploy. Levantamento em 26/12/2026 sobre http
 - [ ] Referências no fim: reunir as referências somente ao final da página, depois do texto completo.
 - [ ] Remover a avaliação paga repetida: manter no máximo uma menção/bloco sobre a avaliação comportamental paga por página e remover todas as duplicações.
 - [ ] Aplicar esta estrutura na prévia, em todas as landings, sem merge e sem deploy até aprovação.
+
+- [x] Rodapé: remover créditos de Emma Parsons e Angélica Steinker, mantendo imprensa/clipagens.
