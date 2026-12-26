@@ -1,0 +1,43 @@
+name: Auditoria completa
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: Modo de execucao
+        required: true
+        default: auditar
+        type: choice
+        options:
+          - auditar
+          - corrigir
+          - crawl
+  push:
+    branches: [main]
+    paths: ['**/*.html', 'sitemap.xml']
+permissions:
+  contents: write
+concurrency:
+  group: auditoria-completa
+  cancel-in-progress: false
+jobs:
+  auditoria:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Corrigir (duplicacao, headings, links, Hills/Buddy)
+        if: inputs.modo == 'corrigir'
+        run: python3 scripts/auditar-completo.py --fix || true
+      - name: Publicar correcoes na main
+        if: inputs.modo == 'corrigir'
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git diff --cached --quiet || git commit -m 'Correcoes da auditoria completa: duplicacao, headings, links, Hills/Buddy'
+          git push
+      - name: Auditar
+        if: inputs.modo != 'crawl'
+        run: python3 scripts/auditar-completo.py
+      - name: Crawl do site publicado
+        if: inputs.modo == 'crawl'
+        run: python3 scripts/auditar-completo.py --crawl
