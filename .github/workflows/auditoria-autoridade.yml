@@ -1,0 +1,12 @@
+name: Auditoria de autoridade
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  autoridade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Uma mencao de autoridade por pagina, no rodape
+        run: python3 scripts/auditar-autoridade.py
