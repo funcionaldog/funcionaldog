@@ -53,7 +53,7 @@ for p in pages:
   if len(n)>=120: seen[n]+=1;paras[n].append(rel)
  for txt,n in seen.items():
   if n>1: warnings.append(f'{rel}: paragrafo duplicado x{n}: {txt[:90]}')
- for tag in re.findall(r'<a\b[^>]*>',t,re.I):
+ for tag in re.findall(r'<a\b[^>]*>',re.sub(r'<style\b.*?</style>',' ',re.sub(r'<script\b.*?</script>',' ',t,flags=re.I|re.S),flags=re.I|re.S),re.I):
   hm=re.search(r'href\s*=\s*["\']([^"\']*)',tag,re.I)
   if not hm: warnings.append(f'{rel}: a sem href {tag[:90]}');continue
   href=html.unescape(hm.group(1)).strip()
