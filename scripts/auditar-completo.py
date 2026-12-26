@@ -57,7 +57,7 @@ for p in pages:
   hm=re.search(r'href\s*=\s*["\']([^"\']*)',tag,re.I)
   if not hm: warnings.append(f'{rel}: a sem href {tag[:90]}');continue
   href=html.unescape(hm.group(1)).strip()
-  if not href or href=='#': errors.append(f'{rel}: href vazio');continue
+  if not href or href=='#': errors.append(f'{rel}: href vazio {tag[:140]}');continue
   if href.lower().startswith(('javascript:','data:')): errors.append(f'{rel}: href inseguro {href[:60]}');continue
   if re.search(r'target\s*=\s*["\']_blank',tag,re.I) and not re.search(r'rel\s*=\s*["\'][^"\']*noopener',tag,re.I): errors.append(f'{rel}: _blank sem noopener {href[:80]}')
   if href.startswith('http://'): errors.append(f'{rel}: link http {href[:90]}')
@@ -125,7 +125,7 @@ def apply_fixes():
     seen.add(n)
    return m.group(0)
   t=re.sub(r'<p\b[^>]*>(.*?)</p>',fix_p,t,flags=re.I|re.S)
-  parts=t.split('</header>',1);tail=parts[-1];tail=tail if re.search(r'<h1[ >]',boiler(t),re.I) else re.sub(r'<h2(\b[^>]*)>(.*?)</h2>',lambda m:'<h1'+m.group(1)+'>'+m.group(2)+'</h1>',tail,count=1,flags=re.I|re.S);t=(parts[0]+'</header>'+tail) if len(parts)>1 else tail;t=re.sub(r'href\s*=\s*"\s*#?\s*"','href="/contato/"',t,flags=re.I);t=re.sub(r"href\s*=\s*'\s*#?\s*'",'href="/contato/"',t,flags=re.I);t=t if ('canonical' in t or rel in ('404.html','cartao/index.html')) else t.replace('</head>','<link rel="canonical" href="'+SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)+'">'+chr(10)+'</head>',1);p.write_text(t,encoding='utf-8') if t!=orig else None;fixes.append(rel) if t!=orig else None 
+  parts=t.split('</header>',1);tail=parts[-1];tail=tail if re.search(r'<h1[ >]',boiler(t),re.I) else re.sub(r'<h2(\b[^>]*)>(.*?)</h2>',lambda m:'<h1'+m.group(1)+'>'+m.group(2)+'</h1>',tail,count=1,flags=re.I|re.S);t=(parts[0]+'</header>'+tail) if len(parts)>1 else tail;t=re.sub(r'href\s*=\s*"\s*#?\s*"','href="/contato/"',t,flags=re.I);t=re.sub(r"href\s*=\s*'\s*#?\s*'",'href="/contato/"',t,flags=re.I);t=t if ('canonical' in t or rel in ('404.html','cartao/index.html')) else t.replace('</head>','<link rel="canonical" href="'+SITE+'/'+('' if rel=='index.html' else rel[:-10] if rel.endswith('/index.html') else rel)+'">'+chr(10)+'</head>',1);t=re.sub(r'href\?="\?#?\?"','href="/contato/"',t);t=re.sub(r"href\?='\?#?\?'",'href="/contato/"',t);p.write_text(t,encoding='utf-8') if t!=orig else None;fixes.append(rel) if t!=orig else None 
  print(f'arquivos corrigidos: {len(fixes)} {fixes}')
 if FIX: apply_fixes()
 if CRAWL:
