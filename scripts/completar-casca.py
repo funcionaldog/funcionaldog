@@ -3,7 +3,7 @@ import re,json,sys,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent; BASE='e286ff0'
 LINK={'/casos/':'/casos-de-sucesso/','/depoimentos/':'/depoimentos-adestradores/','/adestramento-brasilia/':'/como-adestrar-cachorro/','/contato/':'/vilmar-jose/','/privacidade/':'/vilmar-jose/'}
-FALLBACK='''<section class="search" aria-label="Busca de temas"><h2>Buscar tema</h2><input type="search" id="busca" placeholder="Digite um tema: reatividade, filhote, passeio..." aria-label="Buscar tema"><div class="ticker" aria-label="Carrossel de temas"><div class="links"><a href="/casos-de-sucesso/">Casos de clientes</a><a href="/depoimentos-adestradores/">Depoimentos</a><a href="/imprensa/">Imprensa</a><a href="/como-adestrar-cachorro/">Como adestrar</a><a href="/vilmar-jose/">Vilmar José</a></div></div></section>'''
+FALLBACK='''<section class="search" aria-label="Busca de temas"><h2>Buscar tema</h2><input type="search" id="busca" placeholder="Digite um tema: reatividade, filhote, passeio..." aria-label="Buscar tema"><div class="ticker" aria-label="Carrossel de temas"><div class="links"><a href="/casos-de-sucesso/">Casos de clientes</a><a href="/depoimentos-adestradores/">Depoimentos</a><a href="/imprensa/">Imprensa</a><a href="/como-adestrar-cachorro/">Adestramento</a><a href="/vilmar-jose/">Vilmar José</a></div></div></section>'''
 def base(rel):
  r=subprocess.run(['git','show',BASE+':'+rel],cwd=ROOT,capture_output=True,text=True); return r.stdout if r.returncode==0 else ''
 def balanced(b,pos,tag):
@@ -34,7 +34,7 @@ changed=[]; restored=0; before={}; after={}; problems=[]
 for f in files:
  rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); orig=s; b=base(rel); before[rel]=counts(b or s)
  for a,c in LINK.items(): s=s.replace('href="'+a+'"','href="'+c+'"')
- s=s.replace('>Adestramento</a>','>Como adestrar</a>').replace('>Contato</a>','>Vilmar José</a>')
+ s=s.replace('>Como adestrar</a>','>Adestramento</a>').replace('>Contato</a>','>Vilmar José</a>')
  if rel in ('casos-de-sucesso/index.html','depoimentos-adestradores/index.html'):
   s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos-adestradores/"',s,flags=re.I)
  block=''

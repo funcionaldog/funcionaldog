@@ -7,7 +7,7 @@ LINK={'/casos/':'/casos-de-sucesso/','/depoimentos/':'/depoimentos-adestradores/
 RESIDUE=r'prévia|previa|Lote [A-Z]\b|Nada publicado|inventado nesta|rodapé pequeno na publicação|>\s*PLACEHOLDER\s*<|rascunho interno'
 def fixlinks(s):
  for a,b in LINK.items(): s=s.replace('href="'+a+'"','href="'+b+'"')
- return s.replace('>Adestramento</a>','>Como adestrar</a>').replace('>Contato</a>','>Vilmar José</a>')
+ return s.replace('>Como adestrar</a>','>Adestramento</a>').replace('>Contato</a>','>Vilmar José</a>')
 NAV=fixlinks(casca.NAV); FOOTER=fixlinks(casca.FOOTER); VIDEOS=fixlinks(casca.VIDEOS_HOME)
 def gallery(folder,title):
  d=ROOT/'assets'/folder; vids=sorted(d.glob('*.mp4')) if d.exists() else []
