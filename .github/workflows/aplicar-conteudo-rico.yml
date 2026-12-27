@@ -18,48 +18,160 @@ jobs:
           MODO: ${{ inputs.modo }}
         run: |
           python3 - <<'PY'
-          import zipfile, re, os, html, json, pathlib, collections
+          import zipfile,re,os,html,pathlib,subprocess,unicodedata,collections
           slugs='''ansiedade-separacao-caes cachorro-destroi-tudo-sozinho spitz-apego-sem-treino-de-ausencia corgi-nao-e-agressivo cauda-cortada-e-imposto cachorro-reativo cachorro-agressivo cachorro-puxa-a-guia cachorro-late-para-outros-caes cachorro-pula-nas-visitas cachorro-medo-fogos-trovao filhote-mordendo socializacao-de-filhote xixi-filhote-lugar-certo xixi-na-cama-nao-e-dominancia spitz-xixi-bexiga-pequena spitz-latido-de-plantao coprofagia cachorro-guarda-comida-brinquedo cachorro-nao-vem-quando-chama cachorro-medo-pessoas-rua cachorro-medo-veterinario-banho cachorro-em-apartamento cachorro-adolescente-desobediente cachorro-come-objetos-lambe-patas cachorro-depois-bebe-mudanca cachorro-focinho-curto-respira cachorro-idoso-xixi-fora-do-lugar cachorro-marcando-territorio-em-casa cachorros-mesma-casa-brigando cinco-problemas-ao-mesmo-tempo como-adestrar-cachorro comportamentos-de-deslocamento-em-caes faro-subestimado limpeza-que-confunde-o-cao superficie-aprendida-desamparo-aprendido adestrador-de-caes-preco cartao casinha imprensa vilmar-jose HOME casos-de-sucesso depoimentos-adestradores educacao-de-filhotes-em-brasilia cachorro-excitado-ou-feliz meu-nome-nao-e-desce-dai uso-correto-cabresto-peitoral-coleira'''.split()
-          assert len(slugs)==48, len(slugs)
+          modo=os.environ.get('MODO','inventario')
+          out=['MODO='+modo]
+          def norm(s):
+              s=html.unescape(re.sub(r'<[^>]+>',' ',s))
+              s=unicodedata.normalize('NFKD',s).encode('ascii','ignore').decode().lower()
+              return re.sub(r'\s+',' ',s)
+          def words(s): return len(re.findall(r"[^\W\d_]+",html.unescape(re.sub(r'<[^>]+>',' ',s)),flags=re.U))
+          def elements(s):
+              els=[];stack=[]
+              for m in re.finditer(r'<(/?)(section|div|figure|nav|main|footer|header|article|aside|details|a)\b([^>]*)>',s,re.I):
+                  tag=m.group(2).lower()
+                  if m.group(1):
+                      for j in range(len(stack)-1,-1,-1):
+                          if stack[j][0]==tag:
+                              el=stack.pop(j);els.append((tag,el[1],el[2],m.end(),el[3]));break
+                  elif not m.group(3).rstrip().endswith('/'):
+                      c=re.search(r'class="([^"]*)"',m.group(3))
+                      stack.append((tag,c.group(1) if c else '',m.start(),m.end()))
+              return sorted(els,key=lambda x:x[2])
+          def counts(texts):
+              frases=['preco sob consulta','avaliacao presencial','diagnostico antes da solucao','fonte do tema','avaliacao funcional']
+              tot=collections.Counter();detalhe=collections.defaultdict(list)
+              for nome,t in texts.items():
+                  semrefs=t
+                  for el in elements(t):
+                      if 'referencias' in el[1]: semrefs=semrefs.replace(t[el[2]:el[3]],' ')
+                  n=norm(t);nr=norm(semrefs)
+                  for f in frases:
+                      c=(nr if f=='fonte do tema' else n).count(f)
+                      tot[f]+=c
+                      if c: detalhe[f].append(nome+'='+str(c))
+                  tot['assinatura-corpo']+=len(re.findall(r'vilmar jose\s*[\u2014\u2013-]',norm(re.sub(r'<footer\b.*?</footer>',' ',t,flags=re.S|re.I))))
+              return tot,detalhe
+          def auditoria():
+              for script in ['scripts/auditar-completo.py','scripts/auditar-autoridade.py']:
+                  if pathlib.Path(script).exists():
+                      r=subprocess.run(['python3',script],capture_output=True,text=True,timeout=300)
+                      out.append('=== '+script+' exit='+str(r.returncode)+' ===')
+                      out.append((r.stdout+r.stderr)[-9000:])
+          if modo=='limpar':
+              for f in ['pacote-publicacao-conteudo-rico.zip','relatorio-temporario.txt','.github/workflows/aplicar-conteudo-rico.yml']:
+                  p=pathlib.Path(f)
+                  if p.exists(): p.unlink();out.append('removido '+f)
+              print('\n'.join(out));raise SystemExit(0)
+          if modo=='auditar':
+              texts={}
+              for p in sorted(pathlib.Path('.').rglob('*.html')):
+                  if '.git' not in p.parts and not p.name.startswith('google'): texts[str(p)]=p.read_text(errors='ignore')
+              tot,det=counts(texts)
+              out.append('HTML no repo: '+str(len(texts)))
+              for k,v in tot.items(): out.append('CONTAGEM '+k+'='+str(v)+' '+' '.join(det.get(k,[])))
+              for nome,t in texts.items():
+                  h=len(re.findall(r'<h1[ >]',t,re.I))
+                  if h!=1: out.append('H1!=1 '+nome+'='+str(h))
+              auditoria()
+              pathlib.Path('relatorio-temporario.txt').write_text('\n'.join(out));print('\n'.join(out));raise SystemExit(0)
           z=zipfile.ZipFile('pacote-publicacao-conteudo-rico.zip')
-          names=z.namelist()
-          out=['MODO='+os.environ.get('MODO',''),'ZIP '+str(len(names))]+names+['']
-          for n in names:
-              if n.endswith(('MAPA-APLICACAO.md','AUDITORIA-CONVERSAO.md')):
-                  out+=['=== '+n+' ===', z.read(n).decode('utf-8','replace')[:6000],'']
           frags={}
-          for n in names:
+          for n in z.namelist():
               m=re.search(r'/fragmentos/(\d\d)-[^/]+\.html$',n)
               if m: frags[int(m.group(1))]=(n,z.read(n).decode('utf-8'))
-          out.append('FRAGMENTOS '+str(len(frags))+' '+str(sorted(frags)))
-          sitemap=pathlib.Path('sitemap.xml').read_text() if pathlib.Path('sitemap.xml').exists() else ''
-          markers=[('foto',r'<figure class="foto"'),('hero',r'class="hero"'),('card',r'class="card"'),('continue',r'class="continue'),('search',r'class="search"'),('faq',r'Perguntas frequentes'),('refs',r'class="referencias"'),('footer',r'<footer'),('mainfim',r'</main>'),('whats',r'whats|wa\.me'),('grid',r'class="[^"]*(grid|temas|carrossel|ticker)[^"]*"')]
-          def txt(s): return html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<!--.*?-->',' ',s,flags=re.S)))
-          def words(s): return len(re.findall(r"[^\W\d_]+",txt(s),flags=re.U))
+          out.append('fragmentos='+str(len(frags)))
+          css='.conteudo-rico h1{line-height:1.15}.conteudo-rico img{max-width:100%;height:auto}.conteudo-rico table{width:100%;border-collapse:collapse;margin:18px 0}.conteudo-rico th,.conteudo-rico td{border:1px solid #e5c9b8;padding:8px;text-align:left;vertical-align:top}.conteudo-rico blockquote{border-left:4px solid #b96a44;background:#fff3ea;margin:18px 0;padding:12px 16px}.continue-lendo{background:#fff3ea;border:1px solid #e5c9b8;border-radius:14px;padding:16px;margin:24px 0}.continue-lendo ul{margin:8px 0 0;padding-left:20px}details.referencias{margin:24px 0;background:#fff8f2;border:1px solid #e5c9b8;border-radius:14px;padding:14px 16px}details.referencias summary{cursor:pointer;font-weight:700;color:#6b3a24}figure.prova,figure.banner{margin:18px 0}figure.prova img,figure.banner img{width:100%;height:auto;border-radius:18px;display:block}'
+          novos={};erros=[];infos=[]
           for i,slug in enumerate(slugs,1):
               path='index.html' if slug=='HOME' else slug+'/index.html'
-              page=pathlib.Path(path).read_text() if pathlib.Path(path).exists() else ''
-              fn,frag=frags.get(i,('AUSENTE',''))
-              com=re.match(r'\s*<!--(.*?)-->',frag,re.S)
-              classes=sorted(set(c for a in re.findall(r'class="([^"]+)"',page) for c in a.split()))
-              pos=[]
-              for label,pat in markers:
-                  m=re.search(pat,page,re.I); pos.append(label+(':'+str(m.start()) if m else ':-'))
-              imgs=re.findall(r'<img[^>]+src="([^"]+)"',page)
-              title=re.search(r'<title>(.*?)</title>',page,re.S)
-              out.append(f"{i:02d} /{'' if slug=='HOME' else slug+'/'} path={path} existe={bool(page)} sitemap={slug in sitemap or slug=='HOME'} bytes={len(page)} palavras={words(page)} h1={len(re.findall(r'<h1[ >]',page))} frag={fn} fragbytes={len(frag)} fragpalavras={words(frag)} fragh1={len(re.findall(r'<h1[ >]',frag))} fragcontinue={'continue-lendo' in frag} fragfaq={'Perguntas frequentes' in frag} fragrefs={'referencias' in frag}")
-              out.append('  pos '+' '.join(pos))
-              out.append('  classes '+' '.join(classes))
-              out.append('  imgs '+' | '.join(imgs[:4]))
-              out.append('  title '+(title.group(1) if title else ''))
-              out.append('  comentario '+(com.group(1).strip()[:500] if com else 'SEM'))
+              url='https://funcionaldog.com.br/'+('' if slug=='HOME' else slug+'/')
+              page=pathlib.Path(path).read_text()
+              fn,frag=frags[i]
+              frag=re.sub(r'^\s*<!--.*?-->','',frag,flags=re.S).strip()
+              els=elements(page)
+              mains=[e for e in els if e[0]=='main']
+              if not mains: erros.append(path+' sem main');continue
+              main=mains[0]
+              figs=[e for e in els if e[0]=='figure' and main[2]<e[2]<main[3]]
+              banner=None
+              for classe in ['foto','banner','prova']:
+                  cand=[e for e in figs if classe in e[1].split()]
+                  if cand: banner=cand[0];break
+              if banner is None and figs: banner=figs[0]
+              banner_html=page[banner[2]:banner[3]] if banner else ''
+              h1pos=page.lower().find('<h1')
+              backs=[e for e in els if e[0]=='a' and ('back' in e[1] or 'voltar' in e[1]) and main[2]<e[2]<main[3]]
+              if banner and banner[2]<h1pos:
+                  prefix=page[:banner[3]]
+              else:
+                  prefix=page[:main[4]]+(''.join(page[e[2]:e[3]] for e in backs[:1]))+banner_html
+              search=None
+              cand=[e for e in els if e[0]=='section' and 'search' in e[1].split()]
+              if cand: search=cand[0]
+              elif 'O que está acontecendo' in page:
+                  cand=[e for e in els if e[0] in ('section','div') and main[2]<e[2] and 'O que está acontecendo' in page[e[2]:e[3]] and '<input' in page[e[2]:e[3]]]
+                  if cand: search=min(cand,key=lambda e:e[3]-e[2])
+              search_html=page[search[2]:search[3]] if search else ''
+              temas_html=''
+              if slug=='HOME':
+                  cand=[]
+                  for e in els:
+                      if e[0] in ('section','div') and re.search(r'grid|temas|carrossel|ticker|cards',e[1]) and main[2]<e[2]<main[3]:
+                          trecho=page[e[2]:e[3]]
+                          if len(re.findall(r'href="/[a-z0-9-]+/"',trecho))>=6 and 'O que está acontecendo' not in trecho: cand.append(e)
+                  if cand:
+                      temas=min(cand,key=lambda e:e[3]-e[2]);temas_html=page[temas[2]:temas[3]]
+              prefix=re.sub(r'<script[^>]+application/ld\+json[^>]*>.*?</script>',lambda m:'' if 'FAQPage' in m.group(0) else m.group(0),prefix,flags=re.S|re.I)
+              if '.conteudo-rico' not in prefix: prefix=prefix.replace('</style>',css+'</style>',1)
+              if re.search(r'<link[^>]+rel="canonical"',prefix):
+                  prefix=re.sub(r'(<link[^>]+rel="canonical"[^>]+href=")[^"]*(")',r'\g<1>'+url+r'\g<2>',prefix,count=1)
+                  prefix=re.sub(r'(<link[^>]+href=")[^"]*("[^>]+rel="canonical")',r'\g<1>'+url+r'\g<2>',prefix,count=1)
+              else: prefix=prefix.replace('</head>','<link rel="canonical" href="'+url+'"></head>',1)
+              mc=re.search(r'<nav class="continue-lendo"',frag);mf=re.search(r'<h2[^>]*>\s*Perguntas frequentes',frag)
+              corte=mc.start() if mc else (mf.start() if mf else len(frag))
+              corpo=frag[:corte];continua=frag[mc.start():mf.start()] if mc and mf else ''
+              cauda=frag[mf.start():] if mf else (frag[mc.start():] if mc and not continua else '')
+              if search_html or temas_html:
+                  meio='<section class="card conteudo-rico">'+corpo+continua+'</section>'+search_html+temas_html
+                  if cauda: meio+='<section class="card conteudo-rico">'+cauda+'</section>'
+              else:
+                  meio='<section class="card conteudo-rico">'+corpo+continua+cauda+'</section>'
+              novo=prefix+meio+'</main>'+page[main[3]:]
+              novos[path]=novo
+              infos.append(f"{i:02d} {url} palavras_antes={words(page)} palavras_depois={words(novo)} frag_palavras={words(frag)} banner={banner[1] if banner else 'SEM'} busca={bool(search_html)} temas_home={bool(temas_html)} wa_antes={page.count('wa.me')} wa_depois={novo.count('wa.me')}")
+              if len(re.findall(r'<h1[ >]',novo,re.I))!=1: erros.append(path+' H1!=1')
+              if banner_html and banner_html not in novo: erros.append(path+' banner nao preservado')
+              if search_html and search_html not in novo: erros.append(path+' busca nao preservada')
+              if '<footer' in page and page[page.find('<footer'):page.find('</footer>')+9] not in novo: erros.append(path+' rodape nao preservado')
+              if norm(frag) not in norm(novo): erros.append(path+' texto do fragmento nao integral')
+              for href in re.findall(r'(?:href|src)="(/[^"]*)"',frag):
+                  alvo=href.split('#')[0].split('?')[0].lstrip('/')
+                  if alvo and not pathlib.Path(alvo).exists() and not pathlib.Path(alvo,'index.html').exists(): erros.append(path+' link interno quebrado '+href)
+          tot,det=counts(novos)
+          out+=infos
+          for k,v in tot.items(): out.append('CONTAGEM48 '+k+'='+str(v)+' '+' '.join(det.get(k,[])))
+          titulos=collections.Counter();descs=collections.Counter()
+          for nome,t in novos.items():
+              m=re.search(r'<title>(.*?)</title>',t,re.S);titulos[norm(m.group(1)) if m else '']+=1
+              m=re.search(r'<meta[^>]+name="description"[^>]+content="([^"]*)"',t) or re.search(r'<meta[^>]+content="([^"]*)"[^>]+name="description"',t);descs[norm(m.group(1)) if m else '']+=1
+          out.append('titulos_unicos='+str(len([k for k in titulos if k]))+' descricoes_unicas='+str(len([k for k in descs if k])))
+          out.append('ERROS_VALIDACAO='+str(len(erros)))
+          out+=erros
+          if modo=='aplicar' and not erros:
+              for path,novo in novos.items(): pathlib.Path(path).write_text(novo)
+              out.append('APLICADO 48 paginas')
+              auditoria()
           pathlib.Path('relatorio-temporario.txt').write_text('\n'.join(out))
-          print('\n'.join(out[:80]))
+          print('\n'.join(out))
           PY
-      - name: commitar relatorio
+      - name: commitar
+        env:
+          MODO: ${{ inputs.modo }}
         run: |
           git config user.name "aplicacao-conteudo-rico"
           git config user.email "actions@github.com"
-          git add relatorio-temporario.txt
-          git diff --cached --quiet || git commit -m "inventario temporario conteudo rico"
+          git add -A
+          git diff --cached --quiet || git commit -m "conteudo rico: $MODO (48 paginas, sem enriquecimento ambiental)"
           git push
