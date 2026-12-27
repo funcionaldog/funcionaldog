@@ -89,7 +89,7 @@ jobs:
               url='https://funcionaldog.com.br/'+('' if slug=='HOME' else slug+'/')
               page=pathlib.Path(path).read_text()
               fn,frag=frags[i]
-              frag=re.sub(r'^\s*<!--.*?-->','',frag,flags=re.S).strip()
+              frag=re.sub(r'^\s*<!--.*?-->','',frag,flags=re.S).strip();frag=frag.replace('/spitz-grudado/','/spitz-apego-sem-treino-de-ausencia/').replace('/filhote-xixi-lugar-certo/','/xixi-filhote-lugar-certo/').replace('/cachorro-depois-do-bebe/','/cachorro-depois-bebe-mudanca/').replace('/ansiedade-por-separacao/','/ansiedade-separacao-caes/')
               els=elements(page)
               mains=[e for e in els if e[0]=='main']
               if not mains: erros.append(path+' sem main');continue
@@ -133,19 +133,20 @@ jobs:
               corte=mc.start() if mc else (mf.start() if mf else len(frag))
               corpo=frag[:corte];continua=frag[mc.start():mf.start()] if mc and mf else ''
               cauda=frag[mf.start():] if mf else (frag[mc.start():] if mc and not continua else '')
-              if search_html or temas_html:
+              prefix=re.sub(r'<(/?)h1\b',r'<\g<1>h2',prefix,flags=re.I);search_html=re.sub(r'<(/?)h1\b',r'<\g<1>h2',search_html,flags=re.I)              
+                  if search_html or temas_html:
                   meio='<section class="card conteudo-rico">'+corpo+continua+'</section>'+search_html+temas_html
                   if cauda: meio+='<section class="card conteudo-rico">'+cauda+'</section>'
               else:
                   meio='<section class="card conteudo-rico">'+corpo+continua+cauda+'</section>'
-              novo=prefix+meio+'</main>'+page[main[3]:]
-              novos[path]=novo
+              novo=prefix+meio+'</main>'+re.sub(r'<(/?)h1\b',r'<\g<1>h2',page[main[3]:],flags=re.I)
+              [infos.append('SLOGAN '+path+' '+rot+' '+re.sub(r'\s+',' ',trecho[max(0,m.start()-100):m.end()+100])) for rot,trecho in [('frag',frag),('prefix',prefix),('busca',search_html),('suffix',page[main[3]:])] for m in re.finditer('Diagnóstico antes da solução',trecho)];infos.append('PREMAIN '+path+' '+' '.join(e[0]+'.'+e[1] for e in els if e[2]<main[2] and e[0]!='a')+' IMGS '+' | '.join(re.findall(r'<img[^>]+src="([^"]+)"',page[:main[2]]))) if (not banner or not search_html) else None;novos[path]=novo
               infos.append(f"{i:02d} {url} palavras_antes={words(page)} palavras_depois={words(novo)} frag_palavras={words(frag)} banner={banner[1] if banner else 'SEM'} busca={bool(search_html)} temas_home={bool(temas_html)} wa_antes={page.count('wa.me')} wa_depois={novo.count('wa.me')}")
               if len(re.findall(r'<h1[ >]',novo,re.I))!=1: erros.append(path+' H1!=1')
               if banner_html and banner_html not in novo: erros.append(path+' banner nao preservado')
               if search_html and search_html not in novo: erros.append(path+' busca nao preservada')
               if '<footer' in page and page[page.find('<footer'):page.find('</footer>')+9] not in novo: erros.append(path+' rodape nao preservado')
-              if norm(frag) not in norm(novo): erros.append(path+' texto do fragmento nao integral')
+              if norm(corpo+continua) not in norm(novo) or (cauda and norm(cauda) not in norm(novo)): erros.append(path+' texto do fragmento nao integral')
               for href in re.findall(r'(?:href|src)="(/[^"]*)"',frag):
                   alvo=href.split('#')[0].split('?')[0].lstrip('/')
                   if alvo and not pathlib.Path(alvo).exists() and not pathlib.Path(alvo,'index.html').exists(): erros.append(path+' link interno quebrado '+href)
