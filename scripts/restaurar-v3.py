@@ -8,7 +8,7 @@ RESIDUE=r'prévia|previa|Lote [A-Z]\b|Nada publicado|inventado nesta|rodapé peq
 def fixlinks(s):
  for a,b in LINK.items(): s=s.replace('href="'+a+'"','href="'+b+'"')
  return s.replace('>Como adestrar</a>','>Adestramento</a>').replace('>Contato</a>','>Vilmar José</a>')
-NAV=fixlinks(casca.NAV); FOOTER=fixlinks(casca.FOOTER); VIDEOS=fixlinks(casca.VIDEOS_HOME)
+NAV=fixlinks(casca.NAV); FOOTER=fixlinks(casca.FOOTER); VIDEOS=''  # removido pelo Vilmar: nao reintroduzir bloco azul/botoes amarelos na home
 def gallery(folder,title):
  d=ROOT/'assets'/folder; vids=sorted(d.glob('*.mp4')) if d.exists() else []
  cards=''
@@ -46,7 +46,7 @@ for f in files:
  rel=str(f.relative_to(ROOT)); b=base(rel); s=b or f.read_text(encoding='utf-8',errors='ignore'); before[rel]=counts(s)
  s=clean(s)
  s=re.sub(r'<footer\b[^>]*>.*?</footer>','',s,flags=re.I|re.S)
- s=casca.strip_authority(s); s=fixlinks(s)
+ s=casca.strip_authority(s); s=re.sub(r'<section id="fd-videos-home".*?</section>','',s,flags=re.S); s=fixlinks(s)
  gal=''
  if rel=='casos-de-sucesso/index.html': gal,video_counts['casos']=gallery('casos','Vídeos de casos de clientes')
  if rel=='depoimentos-adestradores/index.html': gal,video_counts['depoimentos']=gallery('depoimentos','Vídeos de mentorias e depoimentos de adestradores')
@@ -54,7 +54,7 @@ for f in files:
   s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos-adestradores/"',s,flags=re.I)
  s=re.sub(r'<video(?![^>]*\bcontrols\b)([^>]*)>',r'<video controls playsinline\1>',s,flags=re.I)
  s=s.replace('</head>',casca.STYLE+'</head>',1) if '</head>' in s else casca.STYLE+s
- extra=NAV+(VIDEOS if rel=='index.html' else casca.BACK)
+ extra=NAV+('' if rel=='index.html' else casca.BACK)
  if not re.search(r'<h1[ >]',s,flags=re.I):
   t=re.search(r'<title>([^<]+)</title>',s,flags=re.I); title=t.group(1).split('|')[0].strip() if t else 'Funcionaldog'
   extra+='<h1 style="max-width:1180px;margin:18px auto;padding:0 16px;font-family:system-ui,Arial,sans-serif">'+title+'</h1>'
