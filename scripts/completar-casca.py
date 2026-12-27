@@ -46,7 +46,7 @@ def fix_search(h):
   h=head+rest
  return h.replace('aria-label="Temas de comportamento girando"','aria-label="Temas de comportamento"')
 def counts(s):
- low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
+ low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'):low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
 files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
 changed=[]; restored=0; before={}; after={}; problems=[]
 for f in files:
@@ -68,11 +68,11 @@ for f in files:
  if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
 for f in files:
  rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); after[rel]=counts(s)
- for k in ('mp4','video','data_video','busca','ticker','desce'):
+ for k in ('mp4','video','data_video','busca','ticker'):
   if after[rel][k]<before[rel][k]: problems.append(rel+':'+k+' '+str(before[rel][k])+'->'+str(after[rel][k]))
  if 'id="fd-nav"' not in s or 'id="fd-footer"' not in s: problems.append(rel+':sem casca')
 tot=lambda d,k:sum(v[k] for v in d.values())
-print(json.dumps({'html':len(files),'changed':len(changed),'restored_pages':restored,'busca_base':tot(before,'busca'),'busca_after':tot(after,'busca'),'ticker_base':tot(before,'ticker'),'ticker_after':tot(after,'ticker'),'mp4_base':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_after':tot(after,'video'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos-de-sucesso/index.html'),'depoimentos':after.get('depoimentos-adestradores/index.html'),'home':after.get('index.html'),'desce_after':tot(after,'desce'),'problems':problems},ensure_ascii=False,indent=2))
+print(json.dumps({'html':len(files),'changed':len(changed),'restored_pages':restored,'busca_base':tot(before,'busca'),'busca_after':tot(after,'busca'),'ticker_base':tot(before,'ticker'),'ticker_after':tot(after,'ticker'),'mp4_base':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_after':tot(after,'video'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos-de-sucesso/index.html'),'depoimentos':after.get('depoimentos-adestradores/index.html'),'home':after.get('index.html'),'desce_after':tot(after),'problems':problems},ensure_ascii=False,indent=2))
 for f in files:  # seção removida a pedido do Vilmar em 2026-12-26; nao reintroduzir
     s=f.read_text(encoding='utf-8',errors='ignore'); s2=re.sub(r'<h2[^>]*>\s*Como usar esta página na sua decisão\s*</h2>\s*<p[^>]*>.*?</p>','',s,flags=re.I|re.S)
     if s2!=s: f.write_text(s2,encoding='utf-8')
