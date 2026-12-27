@@ -8,6 +8,8 @@ NAV='''<header id="fd-nav"><div class="fd-nav-in"><a class="fd-logo" href="/" ar
 VIDEOS_HOME='' # removido pelo Vilmar: nao reintroduzir
 BACK='<div id="fd-back"><a href="/">← Voltar para a home</a></div>'
 FOOTER='''<footer id="fd-footer"><a href="/" aria-label="Funcionaldog - voltar para a home"><img class="fd-foot-logo" src="/assets/logo-funcionaldog.png" alt="Logomarca oficial Funcionaldog"></a><div class="fd-selos" aria-label="Selos e dados oficiais"><span class="fd-selo">Funcionaldogk9</span><span class="fd-selo">CNPJ 17.305.373/0001-73</span><span class="fd-selo">INPI 918200792</span><span class="fd-selo">Marca registrada®</span><span class="fd-selo">Brasília · DF</span></div><p data-autoridade>Vilmar José · 35 anos de experiência, desde 1990 · mais de 2.000 casos atendidos.</p><nav aria-label="Navegação do rodapé"><a href="/">Início</a><a href="/casos/">Casos de clientes</a><a href="/depoimentos/">Depoimentos</a><a href="/imprensa/">Imprensa</a><a href="/adestramento-brasilia/">Adestramento</a><a href="/contato/">Contato</a><a href="/privacidade/">Privacidade</a></nav><p>© Funcionaldog® · Funcionaldogk9 · CNPJ 17.305.373/0001-73 · INPI 918200792 · Brasília/DF</p><p><a href="/">← Voltar para a home</a></p></footer>'''
+for a,b in [('/casos/','/casos-de-sucesso/'),('/depoimentos/','/depoimentos-adestradores/'),('/adestramento-brasilia/','/como-adestrar-cachorro/'),('/contato/','/vilmar-jose/'),('/privacidade/','/vilmar-jose/')]: NAV=NAV.replace(a,b); FOOTER=FOOTER.replace(a,b)
+
 MARKERS=r'(?:PRÉVIA LOCAL|prévia enriquecida|Nada publicado|Lote [A-Z]\b|rascunho interno|Lorem ipsum|TODO[:\s]|a preencher)'
 AUTH=[(r'Vilmar José com um macaco na mão[^<]*Foto de época[^<]*',''),(r'mais de 2\.000 casos','muitos casos'),(r'2\.000 casos','muitos casos'),(r'mais de 2\.000','muitos'),(r'2\.000','muitos'),(r'2 mil casos','muitos casos'),(r'há 35 anos','há anos'),(r'35 anos','anos'),(r'três décadas','décadas'),(r'desde 1990','desde o início da trajetória'),(r'em 1990','no início da trajetória'),(r'\b1990\b','início da trajetória')]
 def strip_markers(s):
@@ -62,6 +64,8 @@ def main():
         s,n=re.subn(r'(<body[^>]*>)',lambda m:m.group(1)+extra,s,count=1,flags=re.I)
         if not n: s=extra+s
         s=s.replace('</body>',FOOTER+'</body>',1) if '</body>' in s else s+FOOTER
+                _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
+                if _h and '<h1' not in s.lower(): s=s.replace('</header>','</header>'+_h.group(0),1)
         if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
     after={}; problems=[]
     for f in files:
