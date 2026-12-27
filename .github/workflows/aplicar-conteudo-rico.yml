@@ -134,11 +134,7 @@ jobs:
               corpo=frag[:corte];continua=frag[mc.start():mf.start()] if mc and mf else ''
               cauda=frag[mf.start():] if mf else (frag[mc.start():] if mc and not continua else '')
               prefix=re.sub(r'<(/?)h1\b',r'<\g<1>h2',prefix,flags=re.I);search_html=re.sub(r'<(/?)h1\b',r'<\g<1>h2',search_html,flags=re.I)              
-             if search_html or temas_html:
-                  meio='<section class="card conteudo-rico">'+corpo+continua+'</section>'+search_html+temas_html
-                  if cauda: meio+='<section class="card conteudo-rico">'+cauda+'</section>'
-              else:
-                  meio='<section class="card conteudo-rico">'+corpo+continua+cauda+'</section>'
+             meio=('<section class="card conteudo-rico">'+corpo+continua+'</section>'+search_html+temas_html+('<section class="card conteudo-rico">'+cauda+'</section>' if cauda else '')) if (search_html or temas_html) else '<section class="card conteudo-rico">'+corpo+continua+cauda+'</section>'
               novo=prefix+meio+'</main>'+re.sub(r'<(/?)h1\b',r'<\g<1>h2',page[main[3]:],flags=re.I)
               [infos.append('SLOGAN '+path+' '+rot+' '+re.sub(r'\s+',' ',trecho[max(0,m.start()-100):m.end()+100])) for rot,trecho in [('frag',frag),('prefix',prefix),('busca',search_html),('suffix',page[main[3]:])] for m in re.finditer('Diagnóstico antes da solução',trecho)];infos.append('PREMAIN '+path+' '+' '.join(e[0]+'.'+e[1] for e in els if e[2]<main[2] and e[0]!='a')+' IMGS '+' | '.join(re.findall(r'<img[^>]+src="([^"]+)"',page[:main[2]]))) if (not banner or not search_html) else None;novos[path]=novo
               infos.append(f"{i:02d} {url} palavras_antes={words(page)} palavras_depois={words(novo)} frag_palavras={words(frag)} banner={banner[1] if banner else 'SEM'} busca={bool(search_html)} temas_home={bool(temas_html)} wa_antes={page.count('wa.me')} wa_depois={novo.count('wa.me')}")
