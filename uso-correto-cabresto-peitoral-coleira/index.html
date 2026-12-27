@@ -21,53 +21,27 @@
 {"@type":"Question","name":"Cachorro puxando a guia se resolve só trocando o equipamento?","acceptedAnswer":{"@type":"Answer","text":"Não. Equipamento ajuda no manejo, mas quem ensina é o trabalho: avaliação do caso, distância, manejo e plano de treino conforme o cão."}}
 ]}
 </script>
-<style>
-:root{--marrom:#350F11;--pessego:#FFD9B4;--laranja:#F1AA1D;--ouro:#F9B32E;--creme:#FFF7EC;--tinta:#2B1410;--branco:#FEFEFE}
+<style>:root{--marrom:#350F11;--pessego:#FFD9B4;--laranja:#F1AA1D;--ouro:#F9B32E;--creme:#FFF7EC;--tinta:#2B1410;--branco:#FEFEFE}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:var(--creme);line-height:1.65}
-nav{position:sticky;top:0;z-index:9;background:var(--marrom);color:var(--pessego);box-shadow:0 2px 12px rgba(0,0,0,.25)}
-.nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 16px}
-nav img{height:46px;width:46px;border-radius:50%}
-.marca{font-weight:800;color:var(--pessego);text-decoration:none;line-height:1.1}
-.marca small{display:block;font-weight:500;font-size:.72rem;color:var(--ouro)}
-.btn{margin-left:auto;background:var(--ouro);color:var(--marrom);font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap}
+nav{position:sticky;top:0;z-index:9;background:var(--marrom);color:var(--pessego);box-shadow:0 2px 12px rgba(0,0,0,.25)}.nav-in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:12px;padding:9px 16px}
+nav img{height:46px;width:46px;border-radius:50%}.marca{font-weight:800;color:var(--pessego);text-decoration:none;line-height:1.1}.marca small{display:block;font-weight:500;font-size:.72rem;color:var(--ouro)}.btn{margin-left:auto;background:var(--ouro);color:var(--marrom);font-weight:800;text-decoration:none;padding:10px 16px;border-radius:999px;white-space:nowrap}
 header{background:var(--marrom);color:var(--pessego);padding:2.6rem 1.2rem 2.2rem;text-align:center}
-header .kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);font-weight:800;font-size:.82rem}
+header.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);font-weight:800;font-size:.82rem}
 header h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.15;margin:.7rem auto;max-width:900px}
 header p{max-width:760px;margin:0 auto;color:#FFE9D2;font-size:1.08rem}
-header img.hero{width:min(920px,100%);height:auto;border-radius:20px;margin-top:1.6rem}
-.busca-wrap{padding:2rem 16px .5rem;text-align:center}
-.busca-wrap h2{color:var(--marrom);font-size:clamp(1.35rem,4.5vw,2rem)}
-.busca{max-width:640px;margin:14px auto 0;display:flex;gap:8px}
-.busca input{flex:1;padding:14px 18px;font-size:1rem;border:2px solid var(--marrom);border-radius:999px;background:#fff;color:var(--tinta)}
-.busca button{background:var(--marrom);color:var(--pessego);border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer}
-.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 4px;max-width:820px}
-.chip{border:1.5px solid #C89B72;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--marrom);font-size:.92rem}
+header img.hero{width:min(920px,100%);height:auto;border-radius:20px;margin-top:1.6rem}.busca-wrap{padding:2rem 16px.5rem;text-align:center}.busca-wrap h2{color:var(--marrom);font-size:clamp(1.35rem,4.5vw,2rem)}.busca{max-width:640px;margin:14px auto 0;display:flex;gap:8px}.busca input{flex:1;padding:14px 18px;font-size:1rem;border:2px solid var(--marrom);border-radius:999px;background:#fff;color:var(--tinta)}.busca button{background:var(--marrom);color:var(--pessego);border:0;border-radius:999px;padding:0 22px;font-weight:800;cursor:pointer}.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px auto 4px;max-width:820px}.chip{border:1.5px solid #C89B72;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;color:var(--marrom);font-size:.92rem}
 main{max-width:860px;margin:0 auto;padding:0 1.2rem 2.6rem}
 section{padding:2.1rem 0 0}
 h2.sec{color:var(--marrom);font-size:1.55rem;line-height:1.3;border-bottom:3px solid var(--laranja);padding-bottom:.4rem;margin-bottom:.9rem}
-h3{color:#8A4B12;font-size:1.15rem;margin:1.2rem 0 .4rem}
+h3{color:#8A4B12;font-size:1.15rem;margin:1.2rem 0.4rem}
 p{margin-bottom:.95rem}ul,ol{margin:0 0 1rem 1.35rem}li{margin-bottom:.55rem}
 figure{margin:1.2rem 0;text-align:center}
 figure img{width:min(560px,100%);height:auto;border-radius:18px}
-figcaption{font-size:.92rem;color:#6B4A3A;margin-top:.5rem}
-.destaque{background:var(--pessego);border-left:6px solid var(--laranja);border-radius:10px;padding:1.1rem 1.3rem;margin:1.2rem 0}
-.grade{display:grid;grid-template-columns:1fr;gap:12px;margin-top:1rem}
-@media(min-width:640px){.grade{grid-template-columns:1fr 1fr}}
-.card{background:#fff;border:1px solid #EADFC9;border-top:4px solid var(--ouro);border-radius:16px;padding:18px;text-decoration:none;color:var(--tinta);display:block}
-.card h3{margin:0 0 6px;color:var(--marrom)}
-.card p{font-size:.94rem;color:#5A4238;margin:0}
-.card span{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B4570F}
-.faq details{background:#fff;border:1px solid #EADFC9;border-radius:10px;padding:.95rem 1.1rem;margin-bottom:.7rem}
-.faq summary{font-weight:800;color:var(--marrom);cursor:pointer}
-.faq p{margin:.6rem 0 0}
-.fontes{font-size:.93rem}.fontes a{color:var(--marrom)}
-.cta{background:var(--marrom);color:var(--pessego);border-radius:16px;text-align:center;padding:2.1rem 1.2rem;margin-top:2.4rem}
-.cta h2{color:var(--pessego);margin-bottom:.7rem}
-.cta .btn{display:inline-block;margin:1rem 0 0;font-size:1.02rem;padding:13px 24px}
+figcaption{font-size:.92rem;color:#6B4A3A;margin-top:.5rem}.destaque{background:var(--pessego);border-left:6px solid var(--laranja);border-radius:10px;padding:1.1rem 1.3rem;margin:1.2rem 0}.grade{display:grid;grid-template-columns:1fr;gap:12px;margin-top:1rem}
+@media(min-width:640px){.grade{grid-template-columns:1fr 1fr}}.card{background:#fff;border:1px solid #EADFC9;border-top:4px solid var(--ouro);border-radius:16px;padding:18px;text-decoration:none;color:var(--tinta);display:block}.card h3{margin:0 0 6px;color:var(--marrom)}.card p{font-size:.94rem;color:#5A4238;margin:0}.card span{display:inline-block;margin-top:10px;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#B4570F}.faq details{background:#fff;border:1px solid #EADFC9;border-radius:10px;padding:.95rem 1.1rem;margin-bottom:.7rem}.faq summary{font-weight:800;color:var(--marrom);cursor:pointer}.faq p{margin:.6rem 0 0}.fontes{font-size:.93rem}.fontes a{color:var(--marrom)}.cta{background:var(--marrom);color:var(--pessego);border-radius:16px;text-align:center;padding:2.1rem 1.2rem;margin-top:2.4rem}.cta h2{color:var(--pessego);margin-bottom:.7rem}.cta.btn{display:inline-block;margin:1rem 0 0;font-size:1.02rem;padding:13px 24px}
 footer{background:var(--marrom);color:var(--pessego);text-align:center;padding:1.9rem 1.2rem}
-footer a{color:var(--ouro)}
-.autor{font-size:.94rem;color:#6B4A3A;margin-top:1rem}
+footer a{color:var(--ouro)}.autor{font-size:.94rem;color:#6B4A3A;margin-top:1rem}
 </style>
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">
@@ -78,7 +52,7 @@ footer a{color:var(--ouro)}
 <nav><div class="nav-in">
 <a href="https://funcionaldog.com.br/"><img src="assets/logo-funcionaldog.png" alt="Logomarca Funcionaldog®"></a>
 <a class="marca" href="https://funcionaldog.com.br/">Funcionaldog®<small>Adestramento e comportamento canino · Brasília</small></a>
-<a class="btn" href="https://wa.me/5561983186653">Contrate uma avaliação funcional</a>
+<a class="btn" href="https://wa.me/5561983186653">Falar com Vilmar no WhatsApp</a>
 </div></nav>
 
 <header>
@@ -142,7 +116,7 @@ footer a{color:var(--ouro)}
 <li><strong>Cão medroso ou em pânico:</strong> o risco de escape num susto é real, em qualquer equipamento mal ajustado ou sem backup.</li>
 <li><strong>Cão que ainda não aprendeu:</strong> sem treino e sem socialização com a peça, o equipamento vira só contenção — e contenção não ensina o passeio.</li>
 </ul>
-<p>Isso não é crítica a quem produz. Produto bom merece respeito; uso certo, também. A escolha do equipamento faz parte da avaliação funcional do caso: porte, temperamento, rotina da casa e quem conduz o passeio. <sup><a href="#ref-4">[4]</a></sup></p>
+<p>Isso não é crítica a quem produz. Produto bom merece respeito; uso certo, também. A escolha do equipamento faz parte da leitura do caso do caso: porte, temperamento, rotina da casa e quem conduz o passeio. <sup><a href="#ref-4">[4]</a></sup></p>
 </section>
 
 <section>
@@ -183,7 +157,7 @@ footer a{color:var(--ouro)}
 <div class="cta">
 <h2>O passeio pode voltar a ser bom para os dois</h2>
 <p>Se o seu cão puxa a guia, reage na rua ou você não sabe qual equipamento usar, o primeiro passo é avaliar o caso real — porte, temperamento, rotina e quem conduz.</p>
-<a class="btn" href="https://wa.me/5561983186653">Contrate uma avaliação funcional</a>
+<a class="btn" href="https://wa.me/5561983186653">Falar com Vilmar no WhatsApp</a>
 </div>
 <section class="referencias"><details><summary>Referências</summary><ol><li id="ref-1">Company of Animals — Halti Headcollar (link de segurança que prende na coleira; guia no anel sob o queixo): <a href="https://companyofanimals.com/us/brand-product/halti-headcollar/" target="_blank" rel="noopener">companyofanimals.com</a> · <a href="https://haltianatomy.companyofanimals.com/halti-train-us" target="_blank" rel="noopener">haltianatomy.companyofanimals.com</a></li><li id="ref-2">Halti Link / safety link (ligação cabresto–coleira): <a href="https://biksie.co.za/shop/dog/dog-collars-leads-harnesses/dog-collars-leads-harnesses-dog-leads-leashes/halti-link/" target="_blank" rel="noopener">biksie.co.za</a> · <a href="https://trustypetsupplies.co.uk/products/company-of-animals-halti-headcollar-black" target="_blank" rel="noopener">trustypetsupplies.co.uk</a></li><li id="ref-3">Backup / safety strap peitoral–coleira (segundo ponto, folga leve, nunca na plaquinha): <a href="https://boldleaddesigns.com/products/safety-cord-attachment-strap" target="_blank" rel="noopener">boldleaddesigns.com</a> · <a href="https://hightailhikes.com/products/biothane-safety-strap" target="_blank" rel="noopener">hightailhikes.com</a> · <a href="https://findoutaboutdogs.com/dog-accessories/dog-collar/how-to-use-a-dog-collar-safety-clip-for-backup-security/" target="_blank" rel="noopener">findoutaboutdogs.com</a></li><li id="ref-4">Engate frontal × engate nas costas e “efeito cão de trenó” (síntese de guias de entidades de bem-estar animal): <a href="https://thebigpetshop.com/blogs/the-pennine-paw/front-clip-vs-back-clip-dog-harnesses" target="_blank" rel="noopener">thebigpetshop.com</a> · <a href="https://www.meupetescolhe.com.br/cachorros/os-6-melhores-peitorais-para-cachorro-que-puxa/" target="_blank" rel="noopener">meupetescolhe.com.br</a></li><li id="ref-5">Distrito Federal — Lei nº 2.095, de 29/09/1998, art. 11 (coleira, guia e focinheira): <a href="https://www.sinj.df.gov.br/sinj/Norma/50054/Lei_2095.html" target="_blank" rel="noopener">sinj.df.gov.br</a></li><li id="ref-6">Distrito Federal — Decreto nº 19.988, de 30/12/1998, art. 16 (regulamenta a Lei nº 2.095/1998): <a href="https://dflegis.df.gov.br/ato.php?p=decreto-19988-de-30-de-dezembro-de-1998" target="_blank" rel="noopener">dflegis.df.gov.br</a></li></ol></details></section></main>
 
