@@ -35,7 +35,7 @@ def clean(s):
  s=balanced_remove(s,r'<(div|p|blockquote|section|aside|span)\b[^>]*class="[^"]*preview[^"]*"[^>]*>')
  s=re.sub(r'<blockquote\b[^>]*>(?:(?!</blockquote>).)*?(?:PRÉVIA LOCAL|Nada publicado)(?:(?!</blockquote>).)*?</blockquote>','',s,flags=re.I|re.S)
  s=re.sub(r'<!--(?:(?!-->).)*?(?:PRÉVIA LOCAL|prévia enriquecida|Nada publicado|Lote [A-Z]\b|inventado nesta)(?:(?!-->).)*?-->','',s,flags=re.I|re.S)
- reps=[(r'Nenhum registro novo inventado nesta prévia\.?','Os registros apresentados são os publicados pelas fontes citadas.'),(r'Créditos \(rodapé pequeno na publicação\)','Créditos'),(r'\(rodapé pequeno na publicação\)',''),(r'[^<>.]*inventado nesta[^<>.]*\.?',''),(r'⚠️?\s*PRÉVIA LOCAL[^<]*',''),(r'prévia enriquecida[^<]*',''),(r'Nada publicado[^<]*',''),(r'—\s*Lote [A-Z]\b',''),(r'\bLote [A-Z]\b',''),(r'\bnesta prévia\b','nesta página'),(r'\bna prévia\b','na página'),(r'\bprévia\b','página'),(r'\bprevia\b','pagina'),(r'>\s*PLACEHOLDER\s*<','><'),(r'rascunho interno','')]
+ reps=[         (r'<figcaption>[^<]*Foto de época[^<]*</figcaption>',''),(r'Nenhum registro novo inventado nesta prévia\.?','Os registros apresentados são os publicados pelas fontes citadas.'),(r'Créditos \(rodapé pequeno na publicação\)','Créditos'),(r'\(rodapé pequeno na publicação\)',''),(r'[^<>.]*inventado nesta[^<>.]*\.?',''),(r'⚠️?\s*PRÉVIA LOCAL[^<]*',''),(r'prévia enriquecida[^<]*',''),(r'Nada publicado[^<]*',''),(r'—\s*Lote [A-Z]\b',''),(r'\bLote [A-Z]\b',''),(r'\bnesta prévia\b','nesta página'),(r'\bna prévia\b','na página'),(r'\bprévia\b','página'),(r'\bprevia\b','pagina'),(r'>\s*PLACEHOLDER\s*<','><'),(r'rascunho interno','')]
  for pat,rep in reps: s=re.sub(pat,rep,s,flags=re.I)
  return s
 def counts(s):
