@@ -46,7 +46,7 @@ def fix_search(h):
   h=head+rest
  return h.replace('aria-label="Temas de comportamento girando"','aria-label="Temas de comportamento"')
 def counts(s):
- low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'):low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
+ low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
 files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
 changed=[]; restored=0; before={}; after={}; problems=[]
 for f in files:
