@@ -1,0 +1,43 @@
+name: Restaurar casca v3
+on:
+  workflow_dispatch:
+    inputs:
+      crawl:
+        description: 'Crawl sitemap ao vivo'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['scripts/restaurar-v3.py', '.github/workflows/restaurar-casca-v3.yml']
+permissions:
+  contents: write
+concurrency:
+  group: restaurar-casca-v3
+  cancel-in-progress: false
+jobs:
+  restaurar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruir casca do original
+        run: python3 scripts/restaurar-v3.py
+      - name: Commit main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'sem mudancas'; else git commit -m 'urgente v3: casca nav/rodape/selinhos sem apagar conteudo rico' && git push origin main; fi
+          git log -1 --oneline
+      - name: Auditoria autoridade
+        run: python3 scripts/auditar-autoridade.py
+      - name: Auditoria completa local
+        run: python3 scripts/auditar-completo.py
+      - name: Crawl sitemap ao vivo
+        if: ${{ inputs.crawl }}
+        run: python3 scripts/auditar-completo.py --crawl
