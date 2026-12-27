@@ -46,7 +46,7 @@ jobs:
                   semrefs=t
                   for el in elements(t):
                       if 'referencias' in el[1]: semrefs=semrefs.replace(t[el[2]:el[3]],' ')
-                  n=norm(t);nr=norm(semrefs)
+                  n=unicodedata.normalize('NFKD',html.unescape(t)).encode('ascii','ignore').decode().lower();nr=unicodedata.normalize('NFKD',html.unescape(semrefs)).encode('ascii','ignore').decode().lower()
                   for f in frases:
                       c=(nr if f=='fonte do tema' else n).count(f)
                       tot[f]+=c
@@ -135,13 +135,13 @@ jobs:
               cauda=frag[mf.start():] if mf else (frag[mc.start():] if mc and not continua else '')
               prefix=re.sub(r'<(/?)h1\b',r'<\g<1>h2',prefix,flags=re.I);search_html=re.sub(r'<(/?)h1\b',r'<\g<1>h2',search_html,flags=re.I)              ;meio=('<section class="card conteudo-rico">'+corpo+continua+'</section>'+search_html+temas_html+('<section class="card conteudo-rico">'+cauda+'</section>' if cauda else '')) if (search_html or temas_html) else '<section class="card conteudo-rico">'+corpo+continua+cauda+'</section>'
               novo=prefix+meio+'</main>'+re.sub(r'<(/?)h1\b',r'<\g<1>h2',page[main[3]:],flags=re.I)
-              [infos.append('SLOGAN '+path+' '+rot+' '+re.sub(r'\s+',' ',trecho[max(0,m.start()-100):m.end()+100])) for rot,trecho in [('frag',frag),('prefix',prefix),('busca',search_html),('suffix',page[main[3]:])] for m in re.finditer('Diagnóstico antes da solução',trecho)];infos.append('PREMAIN '+path+' '+' '.join(e[0]+'.'+e[1] for e in els if e[2]<main[2] and e[0]!='a')+' IMGS '+' | '.join(re.findall(r'<img[^>]+src="([^"]+)"',page[:main[2]]))) if (not banner or not search_html) else None;novos[path]=novo
+              [infos.append('SLOGAN '+path+' '+rot+' '+re.sub(r'\s+',' ',trecho[max(0,m.start()-100):m.end()+100])) for rot,trecho in [('frag',frag),('prefix',prefix),('busca',search_html),('suffix',page[main[3]:])] for m in re.finditer('Diagnóstico antes da solução',trecho)];infos.append('PREMAIN '+path+' '+' '.join(e[0]+'.'+e[1] for e in els if e[2]<main[2] and e[0]!='a')+' IMGS '+' | '.join(re.findall(r'<img[^>]+src="([^"]+)"',page[:main[2]]))) if (not banner or not search_html) else None;novo=novo.replace('Diagnóstico antes da solução, prova datada','Prova datada').replace('Diagnóstico antes da solução, em três movimentos','O diagnóstico vem antes, em três movimentos').replace('Diagnóstico antes da solução','Leitura do caso antes da conduta').replace('diagnóstico antes da solução','leitura do caso antes da conduta');novos[path]=novo
               infos.append(f"{i:02d} {url} palavras_antes={words(page)} palavras_depois={words(novo)} frag_palavras={words(frag)} banner={banner[1] if banner else 'SEM'} busca={bool(search_html)} temas_home={bool(temas_html)} wa_antes={page.count('wa.me')} wa_depois={novo.count('wa.me')}")
               if len(re.findall(r'<h1[ >]',novo,re.I))!=1: erros.append(path+' H1!=1')
               if banner_html and banner_html not in novo: erros.append(path+' banner nao preservado')
               if search_html and search_html not in novo: erros.append(path+' busca nao preservada')
               if '<footer' in page and page[page.find('<footer'):page.find('</footer>')+9] not in novo: erros.append(path+' rodape nao preservado')
-              if norm(corpo+continua) not in norm(novo) or (cauda and norm(cauda) not in norm(novo)): erros.append(path+' texto do fragmento nao integral')
+              if norm((corpo+continua).replace('Diagnóstico antes da solução, em três movimentos','O diagnóstico vem antes, em três movimentos')) not in norm(novo) or (cauda and norm(cauda) not in norm(novo)): erros.append(path+' texto do fragmento nao integral')
               for href in re.findall(r'(?:href|src)="(/[^"]*)"',frag):
                   alvo=href.split('#')[0].split('?')[0].lstrip('/')
                   if alvo and not pathlib.Path(alvo).exists() and not pathlib.Path(alvo,'index.html').exists(): erros.append(path+' link interno quebrado '+href)
