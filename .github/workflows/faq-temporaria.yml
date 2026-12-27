@@ -1,0 +1,100 @@
+name: faq-temporaria
+on:
+  push:
+    paths: ['.github/workflows/faq-temporaria.yml']
+permissions:
+  contents: write
+jobs:
+  faq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inserir FAQ exata e validar
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          AF = r"avalia(?:ç|c)(?:ão|ao|ões|oes)\s+funciona(?:l|is)"
+          AF_ENC = r"avalia(?:%C3%A7|c)(?:%C3%A3|a)o(?:%20|\+|\s)funcional"
+          SOB = r"sob\s+consulta"
+          I = re.I
+          def caf(s):
+              return len(re.findall(AF, s, I)) + len(re.findall(AF_ENC, s, I))
+          def csob(s):
+              return len(re.findall(SOB, s, I)) + len(re.findall(r"sob(?:%20|\+)consulta", s, I))
+          files = [p for p in sorted(pathlib.Path('.').rglob('*')) if p.is_file() and p.suffix.lower() in ('.html', '.txt', '.xml', '.json') and '.git' not in p.parts and '.github' not in p.parts]
+          errors = []
+          results = []
+          for p in files:
+              path = p.as_posix()
+              s = p.read_text(encoding='utf-8')
+              new = s
+              has_faq = False
+              if p.suffix.lower() == '.html' and path != 'adestrador-de-caes-preco/index.html':
+                  m = re.search(r'Perguntas frequentes', s, I)
+                  if m:
+                      has_faq = True
+                      end = s.find('</section>', m.end())
+                      if end == -1 or end - m.start() > 12000:
+                          errors.append(path + ': fim da secao FAQ nao localizado com seguranca')
+                      elif 'Avaliação funcional é paga?' not in s:
+                          seg = s[m.start():end]
+                          if '<details' in seg:
+                              item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+                          elif '<h3' in seg:
+                              item = '<h3>Avaliação funcional é paga?</h3><p>É paga.</p>'
+                          elif '<strong>' in seg:
+                              item = '<p><strong>Avaliação funcional é paga?</strong><br>É paga.</p>'
+                          else:
+                              item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+                          new = s[:end] + item + s[end:]
+              results.append((p, path, s, new, has_faq))
+          print('CONTAGENS por pagina (antes->depois nesta passada):')
+          tot_b = tot_a = tot_sob = 0
+          for p, path, s, new, has_faq in results:
+              b, a, sob = caf(s), caf(new), csob(new)
+              tot_b += b; tot_a += a; tot_sob += sob
+              print(f'{path}: avaliacao_funcional {b}->{a} sob_consulta={sob} faq={has_faq}')
+              if path == 'index.html':
+                  expected = 2
+              elif path == 'adestrador-de-caes-preco/index.html':
+                  expected = 1
+              elif has_faq:
+                  expected = 1
+              else:
+                  expected = 0
+              if a != expected:
+                  errors.append(f'{path}: esperado {expected}, obtido {a}')
+              if sob != 0:
+                  errors.append(f'{path}: sob_consulta={sob}')
+              if has_faq and new.count('Avaliação funcional é paga?') != 1:
+                  errors.append(path + ': pergunta exata ausente ou duplicada')
+              if has_faq and 'É paga.' not in new:
+                  errors.append(path + ': resposta exata ausente')
+          print(f'TOTAL: arquivos={len(files)} avaliacao_funcional {tot_b}->{tot_a} sob_consulta={tot_sob}')
+          print('SEM FAQ:', [path for p, path, s, new, has_faq in results if p.suffix.lower() == '.html' and not has_faq])
+          print('CONTEXTOS contratar/pagar (revisao):')
+          for p, path, s, new, has_faq in results:
+              if p.suffix.lower() != '.html':
+                  continue
+              for m in re.finditer(r'contrat\w*|\bpag(?:a|o|ar|amento)\b|é paga|gratuita', new, I):
+                  ctx = new[max(0, m.start()-80):m.end()+80].replace(chr(10), ' ')
+                  if 'Avaliação funcional é paga?' in ctx or 'É paga.' in ctx:
+                      continue
+                  print(path + ':', ctx)
+          if errors:
+              print('ERROS:', errors)
+              sys.exit(1)
+          changed = 0
+          for p, path, s, new, has_faq in results:
+              if new != s:
+                  p.write_text(new, encoding='utf-8')
+                  changed += 1
+          print(f'arquivos_alterados={changed}')
+          PY
+          rm .github/workflows/faq-temporaria.yml
+          git config user.name "funcionaldog"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "FAQ de rodape exata nas landings conforme correcao de 26/12/2026"
+          git push
