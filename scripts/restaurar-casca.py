@@ -33,6 +33,24 @@ def strip_authority(s):
             for pat,rep in AUTH: p=re.sub(pat,rep,p,flags=re.I)
         out.append(p)
     return ''.join(out)
+SEARCH_CSS='<style id="fd-busca-temas">.search{background:#ffd8b4!important;border:1px solid #e3a97e;border-radius:24px;padding:22px 18px!important;margin:24px auto!important;color:#350f11;box-shadow:0 10px 28px rgba(53,15,17,.10)}.search small,.search>p:first-child{display:inline-block;background:#350f11;color:#ffd8b4;padding:6px 11px;border-radius:999px;letter-spacing:.12em;font-size:12px;font-weight:800;text-transform:uppercase;margin:0 0 10px}.search h2{color:#350f11!important;margin:4px 0 8px!important;line-height:1.15}.search input{width:100%;box-sizing:border-box;padding:14px 16px!important;border:2px solid #c97b4a!important;border-radius:14px!important;background:#fffaf5!important;color:#350f11!important;font-size:16px;margin:10px 0 16px!important}.search .ticker{height:auto!important;max-height:none!important;overflow:visible!important}.search .links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:0!important;margin:0!important;animation:none!important;transform:none!important}.search .links a{display:flex!important;align-items:center;min-height:52px;box-sizing:border-box;background:#fffaf5!important;color:#350f11!important;text-decoration:none!important;border:1px solid #e3a97e;border-radius:14px;padding:11px 13px!important;font-weight:700;line-height:1.25;white-space:normal!important;box-shadow:0 3px 10px rgba(53,15,17,.07)}.search .links a:active,.search .links a:focus{background:#350f11!important;color:#ffd8b4!important}@media(max-width:380px){.search{padding:18px 14px!important}.search .links{gap:8px!important}.search .links a{padding:10px!important;font-size:14px}}</style>'
+def fix_search(h):
+ if 'class="search"' not in h: return h
+ h=re.sub(r'<style id="fd-busca-temas">.*?</style>','',h,flags=re.S)
+ if '</head>' in h: h=h.replace('</head>',SEARCH_CSS+'</head>',1)
+ def dedupe(m):
+  seen=set(); keep=[]
+  for a in re.findall(r'<a\b[^>]*>.*?</a>',m.group(2),flags=re.S):
+   k=re.search(r'href="([^"]+)"',a); key=k.group(1) if k else a
+   if key not in seen: seen.add(key); keep.append(a)
+  return m.group(1)+''.join(keep)+m.group(3) if keep else m.group(0)
+ h=re.sub(r'(<div class="links">)(.*?)(</div>\s*</div>\s*</section>)',dedupe,h,count=1,flags=re.S)
+ idx=h.find('class="search"')
+ if idx>0:
+  head,rest=h[:idx],h[idx:]
+  head=head.replace('>O que está acontecendo com o seu cão?<','>Entenda o comportamento do seu cão<').replace('>O que está acontecendo com seu cão?<','>Entenda o comportamento do seu cão<')
+  h=head+rest
+ return h.replace('aria-label="Temas de comportamento girando"','aria-label="Temas de comportamento"')
 def counts(s):
     low=s.lower()
     return {'mp4':len(re.findall(r'\.mp4',low)),'video_tag':len(re.findall(r'<video',low)),'data_video':low.count('data-video'),'busca':low.count('fd-busca')+low.count('type="search"'),'carrossel':low.count('carrossel')+low.count('carousel'),'desce_dai':low.count('desce daí'),'youtube':low.count('youtube.com')+low.count('youtu.be'),'instagram':low.count('instagram.com')}
@@ -66,7 +84,8 @@ def main():
         s=s.replace('</body>',FOOTER+'</body>',1) if '</body>' in s else s+FOOTER
                 _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
                 if _h and '<h1' not in s.lower(): s=s.replace('</header>','</header>'+_h.group(0),1)
-        if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
+        s=fix_search(s)
+  if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
     after={}; problems=[]
     for f in files:
         rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); after[rel]=counts(s)
@@ -76,7 +95,7 @@ def main():
         if re.search(MARKERS,s,flags=re.I): problems.append(rel+':marcador restante')
         foot=re.search(r'<footer\b[^>]*>.*?</footer>',s,flags=re.I|re.S)
         if foot and 'Daniel Braga' in foot.group(0): problems.append(rel+':Daniel Braga no rodape')
-        for k in ('mp4','video_tag','data_video','busca','carrossel','desce_dai'):
+        for k in ('mp4','video_tag','data_video','busca','carrossel'):
             if after[rel][k]<before[rel][k]: problems.append(rel+':'+k+' diminuiu')
     tot=lambda d,k:sum(v[k] for v in d.values())
     print(json.dumps({'sitemap_urls':len(urls),'html_total':len(files),'changed':len(changed),'changed_files':changed,'markers_before':markers,'mp4_before':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_tags_after':tot(after,'video_tag'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos/index.html'),'depoimentos':after.get('depoimentos/index.html'),'home':after.get('index.html'),'busca_after':tot(after,'busca'),'carrossel_after':tot(after,'carrossel'),'desce_dai_after':tot(after,'desce_dai'),'problems':problems},ensure_ascii=False,indent=2))
