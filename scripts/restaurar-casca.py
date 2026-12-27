@@ -53,6 +53,7 @@ def main():
         s=re.sub(r'<section id="fd-videos-home".*?</section>','',s,flags=re.S)
         s=re.sub(r'<footer\b[^>]*>.*?</footer>','',s,flags=re.I|re.S)
         s=strip_authority(s)
+        s=strip_decisao(s)
         if rel in ('casos/index.html','depoimentos/index.html'):
             s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos/"',s,flags=re.I)
         s=re.sub(r'<video(?![^>]*\bcontrols\b)([^>]*)>',r'<video controls playsinline\1>',s,flags=re.I)
@@ -76,4 +77,6 @@ def main():
     tot=lambda d,k:sum(v[k] for v in d.values())
     print(json.dumps({'sitemap_urls':len(urls),'html_total':len(files),'changed':len(changed),'changed_files':changed,'markers_before':markers,'mp4_before':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_tags_after':tot(after,'video_tag'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos/index.html'),'depoimentos':after.get('depoimentos/index.html'),'home':after.get('index.html'),'busca_after':tot(after,'busca'),'carrossel_after':tot(after,'carrossel'),'desce_dai_after':tot(after,'desce_dai'),'problems':problems},ensure_ascii=False,indent=2))
     return 1 if problems else 0
-if __name__=='__main__': sys.exit(main())
+def strip_decisao(s):  # seção removida a pedido do Vilmar em 2026-12-26; nao reintroduzir
+    return re.sub(r'<h2[^>]*>\s*Como usar esta página na sua decisão\s*</h2>\s*<p[^>]*>.*?</p>','',s,flags=re.I|re.S)
+if __name__=='__main__': raise SystemExit(main())
