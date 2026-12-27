@@ -51,7 +51,7 @@ def fix_search(h):
  return h
 def counts(s):
  low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
-files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
+files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts and 'casos-de-sucesso' not in f.parts)  # PAGINA-TRAVADA
 changed=[]; restored=0; before={}; after={}; problems=[]
 for f in files:
  rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); orig=s; b=base(rel); before[rel]=counts(b or s)
