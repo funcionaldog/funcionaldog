@@ -27,6 +27,24 @@ def extract(b):
   for m in re.finditer(r'<'+tag+r'\b[^>]*>.*?</'+tag+r'>',b,flags=re.I|re.S):
    if ('ticker' in m.group(0).lower() or 'search' in m.group(0).lower()) and m.group(0) not in block: block+=m.group(0)
  return block
+SEARCH_CSS='<style id="fd-busca-temas">.search{background:#ffd8b4!important;border:1px solid #e3a97e;border-radius:24px;padding:22px 18px!important;margin:24px auto!important;color:#350f11;box-shadow:0 10px 28px rgba(53,15,17,.10)}.search small,.search>p:first-child{display:inline-block;background:#350f11;color:#ffd8b4;padding:6px 11px;border-radius:999px;letter-spacing:.12em;font-size:12px;font-weight:800;text-transform:uppercase;margin:0 0 10px}.search h2{color:#350f11!important;margin:4px 0 8px!important;line-height:1.15}.search input{width:100%;box-sizing:border-box;padding:14px 16px!important;border:2px solid #c97b4a!important;border-radius:14px!important;background:#fffaf5!important;color:#350f11!important;font-size:16px;margin:10px 0 16px!important}.search .ticker{height:auto!important;max-height:none!important;overflow:visible!important}.search .links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:0!important;margin:0!important;animation:none!important;transform:none!important}.search .links a{display:flex!important;align-items:center;min-height:52px;box-sizing:border-box;background:#fffaf5!important;color:#350f11!important;text-decoration:none!important;border:1px solid #e3a97e;border-radius:14px;padding:11px 13px!important;font-weight:700;line-height:1.25;white-space:normal!important;box-shadow:0 3px 10px rgba(53,15,17,.07)}.search .links a:active,.search .links a:focus{background:#350f11!important;color:#ffd8b4!important}@media(max-width:380px){.search{padding:18px 14px!important}.search .links{gap:8px!important}.search .links a{padding:10px!important;font-size:14px}}</style>'
+def fix_search(h):
+ if 'class="search"' not in h: return h
+ h=re.sub(r'<style id="fd-busca-temas">.*?</style>','',h,flags=re.S)
+ if '</head>' in h: h=h.replace('</head>',SEARCH_CSS+'</head>',1)
+ def dedupe(m):
+  seen=set(); keep=[]
+  for a in re.findall(r'<a\b[^>]*>.*?</a>',m.group(2),flags=re.S):
+   k=re.search(r'href="([^"]+)"',a); key=k.group(1) if k else a
+   if key not in seen: seen.add(key); keep.append(a)
+  return m.group(1)+''.join(keep)+m.group(3) if keep else m.group(0)
+ h=re.sub(r'(<div class="links">)(.*?)(</div>\s*</div>\s*</section>)',dedupe,h,count=1,flags=re.S)
+ idx=h.find('class="search"')
+ if idx>0:
+  head,rest=h[:idx],h[idx:]
+  head=head.replace('>O que está acontecendo com o seu cão?<','>Entenda o comportamento do seu cão<').replace('>O que está acontecendo com seu cão?<','>Entenda o comportamento do seu cão<')
+  h=head+rest
+ return h.replace('aria-label="Temas de comportamento girando"','aria-label="Temas de comportamento"')
 def counts(s):
  low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('type="search"'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
 files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
@@ -46,6 +64,7 @@ for f in files:
   t=re.search(r'<title>([^<]+)</title>',s,flags=re.I); title=t.group(1).split('|')[0].strip() if t else 'Funcionaldog'
   h1='<h1 style="max-width:1180px;margin:18px auto;padding:0 16px;font-family:system-ui,Arial,sans-serif">'+title+'</h1>'
   s=s.replace('</header>','</header>'+h1,1) if 'id="fd-nav"' in s else s
+ s=fix_search(s)
  if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
 for f in files:
  rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); after[rel]=counts(s)
