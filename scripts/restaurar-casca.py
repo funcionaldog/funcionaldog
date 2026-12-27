@@ -65,7 +65,7 @@ def main():
         path=urlparse(u).path.strip('/')
         published.append(ROOT/(path+'/index.html' if path else 'index.html'))
     files=sorted(set(published+list(ROOT.rglob('*.html'))))
-    files=[f for f in files if '.git' not in f.parts and f.exists()]
+    files=[f for f in files if '.git' not in f.parts and f.exists() and 'casos-de-sucesso' not in str(f)]  # PAGINA-TRAVADA: nao reescrever casos
     before={str(f.relative_to(ROOT)):counts(f.read_text(encoding='utf-8',errors='ignore')) for f in files}
     changed=[]; markers=0
     for f in files:
