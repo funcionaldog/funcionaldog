@@ -141,7 +141,7 @@ jobs:
               if banner_html and banner_html not in novo: erros.append(path+' banner nao preservado')
               if search_html and search_html not in novo: erros.append(path+' busca nao preservada')
               if '<footer' in page and page[page.find('<footer'):page.find('</footer>')+9] not in novo: erros.append(path+' rodape nao preservado')
-              if norm((corpo+continua).replace('Diagnóstico antes da solução, em três movimentos','O diagnóstico vem antes, em três movimentos').replace('Diagnóstico antes da solução','Leitura do caso antes da conduta')) not in norm(novo) or (cauda and norm(cauda.replace('Diagnóstico antes da solução','Leitura do caso antes da conduta')) not in norm(novo)): erros.append(path+' texto do fragmento nao integral')
+              if norm((corpo+continua).replace('Diagnóstico antes da solução, em três movimentos','O diagnóstico vem antes, em três movimentos').replace('Diagnóstico antes da solução','Leitura do caso antes da conduta').replace('diagnóstico antes da solução','leitura do caso antes da conduta')) not in norm(novo) or (cauda and norm(cauda.replace('Diagnóstico antes da solução','Leitura do caso antes da conduta').replace('diagnóstico antes da solução','leitura do caso antes da conduta')) not in norm(novo)): erros.append(path+' texto do fragmento nao integral')
               for href in re.findall(r'(?:href|src)="(/[^"]*)"',frag):
                   alvo=href.split('#')[0].split('?')[0].lstrip('/')
                   if alvo and not pathlib.Path(alvo).exists() and not pathlib.Path(alvo,'index.html').exists(): erros.append(path+' link interno quebrado '+href)
