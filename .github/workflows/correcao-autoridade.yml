@@ -1,0 +1,79 @@
+name: Correcao autoridade temporaria
+on:
+  push:
+    paths:
+      - '.github/workflows/correcao-autoridade.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Corrigir bloco de autoridade e validar auditorias
+        run: |
+          cat > /tmp/corrigir.py <<'PY'
+          import re
+          from pathlib import Path
+          BLOCO = '<span data-autoridade>Vilmar José — 35 anos de experiência (desde 1990), mais de 2.000 casos em apartamentos</span>'
+          def limpar(trecho):
+              trecho = re.sub(r'mais de 2\.000(\s|<[^>]+>)+casos', 'milhares de casos', trecho, flags=re.I)
+              trecho = re.sub(r'2\.000(\s|<[^>]+>)+casos', 'milhares de casos', trecho, flags=re.I)
+              trecho = re.sub(r'35(\s|<[^>]+>)+anos', 'décadas', trecho, flags=re.I)
+              trecho = re.sub(r'desde(\s|<[^>]+>)+1990', 'desde os anos 1990', trecho, flags=re.I)
+              trecho = re.sub(r'três(\s|<[^>]+>)+décadas', 'décadas', trecho, flags=re.I)
+              return trecho
+          def limpar_fora(s):
+              partes = re.split(r'(<head\b.*?</head>|<script\b.*?</script>|<style\b.*?</style>)', s, flags=re.I | re.S)
+              for i, parte in enumerate(partes):
+                  if i % 2 == 0:
+                      partes[i] = limpar(parte)
+              return ''.join(partes)
+          alterados = 0
+          for caminho in sorted(Path('.').rglob('*.html')):
+              if '.git' in caminho.parts:
+                  continue
+              original = caminho.read_text(encoding='utf-8')
+              s = limpar_fora(original)
+              s = re.sub(r'<(span|div|p)\b[^>]*\bdata-autoridade\b[^>]*>.*?</\1>', '', s, flags=re.I | re.S)
+              if re.search(r'</footer>', s, flags=re.I):
+                  s = re.sub(r'\s*</footer>', ' · ' + BLOCO + '</footer>', s, count=1, flags=re.I)
+                  m = re.search(r'<footer\b.*?</footer>', s, flags=re.I | re.S)
+                  if m:
+                      rodape = re.sub(r'(\s*·\s*){2,}', ' · ', m.group(0))
+                      rodape = re.sub(r'(<footer[^>]*>)\s*·\s*', r'\1', rodape, flags=re.I)
+                      s = s[:m.start()] + rodape + s[m.end():]
+              elif re.search(r'</body>', s, flags=re.I):
+                  s = re.sub(r'</body>', '<footer>Funcionaldog® · ' + BLOCO + ' · Brasília/DF</footer></body>', s, count=1, flags=re.I)
+              else:
+                  s = s + '<footer>Funcionaldog® · ' + BLOCO + ' · Brasília/DF</footer>'
+              if s != original:
+                  caminho.write_text(s, encoding='utf-8')
+                  alterados += 1
+                  print('corrigido:', caminho)
+          print('arquivos alterados:', alterados)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --hard origin/main
+          for tentativa in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            echo "Tentativa $tentativa"
+            python3 /tmp/corrigir.py
+            python3 scripts/auditar-autoridade.py
+            python3 scripts/auditar-completo.py
+            git add -A -- '*.html'
+            if [ -f .github/workflows/correcao-autoridade.yml ]; then git rm -q .github/workflows/correcao-autoridade.yml; fi
+            if git diff --cached --quiet; then echo "Sem alteracoes para publicar."; exit 0; fi
+            if git log -1 --format=%s | grep -q "bloco de autoridade"; then git commit --amend --no-edit; else git commit -m "Corrige bloco de autoridade no rodape de todas as paginas"; fi
+            if git push origin HEAD:main; then echo "Publicado."; exit 0; fi
+            echo "Push recusado (main avancou); rebase e nova tentativa."
+            git fetch origin main
+            git rebase origin/main
+            sleep 5
+          done
+          echo "Nao foi possivel publicar apos varias tentativas."
+          exit 1
