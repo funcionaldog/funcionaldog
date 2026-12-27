@@ -1,0 +1,65 @@
+name: aplicar-conteudo-rico
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        type: choice
+        options: [inventario, aplicar, auditar, limpar]
+        default: inventario
+permissions:
+  contents: write
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: executar
+        env:
+          MODO: ${{ inputs.modo }}
+        run: |
+          python3 - <<'PY'
+          import zipfile, re, os, html, json, pathlib, collections
+          slugs='''ansiedade-separacao-caes cachorro-destroi-tudo-sozinho spitz-apego-sem-treino-de-ausencia corgi-nao-e-agressivo cauda-cortada-e-imposto cachorro-reativo cachorro-agressivo cachorro-puxa-a-guia cachorro-late-para-outros-caes cachorro-pula-nas-visitas cachorro-medo-fogos-trovao filhote-mordendo socializacao-de-filhote xixi-filhote-lugar-certo xixi-na-cama-nao-e-dominancia spitz-xixi-bexiga-pequena spitz-latido-de-plantao coprofagia cachorro-guarda-comida-brinquedo cachorro-nao-vem-quando-chama cachorro-medo-pessoas-rua cachorro-medo-veterinario-banho cachorro-em-apartamento cachorro-adolescente-desobediente cachorro-come-objetos-lambe-patas cachorro-depois-bebe-mudanca cachorro-focinho-curto-respira cachorro-idoso-xixi-fora-do-lugar cachorro-marcando-territorio-em-casa cachorros-mesma-casa-brigando cinco-problemas-ao-mesmo-tempo como-adestrar-cachorro comportamentos-de-deslocamento-em-caes faro-subestimado limpeza-que-confunde-o-cao superficie-aprendida-desamparo-aprendido adestrador-de-caes-preco cartao casinha imprensa vilmar-jose HOME casos-de-sucesso depoimentos-adestradores educacao-de-filhotes-em-brasilia cachorro-excitado-ou-feliz meu-nome-nao-e-desce-dai uso-correto-cabresto-peitoral-coleira'''.split()
+          assert len(slugs)==48, len(slugs)
+          z=zipfile.ZipFile('pacote-publicacao-conteudo-rico.zip')
+          names=z.namelist()
+          out=['MODO='+os.environ.get('MODO',''),'ZIP '+str(len(names))]+names+['']
+          for n in names:
+              if n.endswith(('MAPA-APLICACAO.md','AUDITORIA-CONVERSAO.md')):
+                  out+=['=== '+n+' ===', z.read(n).decode('utf-8','replace')[:6000],'']
+          frags={}
+          for n in names:
+              m=re.search(r'/fragmentos/(\d\d)-[^/]+\.html$',n)
+              if m: frags[int(m.group(1))]=(n,z.read(n).decode('utf-8'))
+          out.append('FRAGMENTOS '+str(len(frags))+' '+str(sorted(frags)))
+          sitemap=pathlib.Path('sitemap.xml').read_text() if pathlib.Path('sitemap.xml').exists() else ''
+          markers=[('foto',r'<figure class="foto"'),('hero',r'class="hero"'),('card',r'class="card"'),('continue',r'class="continue'),('search',r'class="search"'),('faq',r'Perguntas frequentes'),('refs',r'class="referencias"'),('footer',r'<footer'),('mainfim',r'</main>'),('whats',r'whats|wa\.me'),('grid',r'class="[^"]*(grid|temas|carrossel|ticker)[^"]*"')]
+          def txt(s): return html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<!--.*?-->',' ',s,flags=re.S)))
+          def words(s): return len(re.findall(r"[^\W\d_]+",txt(s),flags=re.U))
+          for i,slug in enumerate(slugs,1):
+              path='index.html' if slug=='HOME' else slug+'/index.html'
+              page=pathlib.Path(path).read_text() if pathlib.Path(path).exists() else ''
+              fn,frag=frags.get(i,('AUSENTE',''))
+              com=re.match(r'\s*<!--(.*?)-->',frag,re.S)
+              classes=sorted(set(c for a in re.findall(r'class="([^"]+)"',page) for c in a.split()))
+              pos=[]
+              for label,pat in markers:
+                  m=re.search(pat,page,re.I); pos.append(label+(':'+str(m.start()) if m else ':-'))
+              imgs=re.findall(r'<img[^>]+src="([^"]+)"',page)
+              title=re.search(r'<title>(.*?)</title>',page,re.S)
+              out.append(f"{i:02d} /{'' if slug=='HOME' else slug+'/'} path={path} existe={bool(page)} sitemap={slug in sitemap or slug=='HOME'} bytes={len(page)} palavras={words(page)} h1={len(re.findall(r'<h1[ >]',page))} frag={fn} fragbytes={len(frag)} fragpalavras={words(frag)} fragh1={len(re.findall(r'<h1[ >]',frag))} fragcontinue={'continue-lendo' in frag} fragfaq={'Perguntas frequentes' in frag} fragrefs={'referencias' in frag}")
+              out.append('  pos '+' '.join(pos))
+              out.append('  classes '+' '.join(classes))
+              out.append('  imgs '+' | '.join(imgs[:4]))
+              out.append('  title '+(title.group(1) if title else ''))
+              out.append('  comentario '+(com.group(1).strip()[:500] if com else 'SEM'))
+          pathlib.Path('relatorio-temporario.txt').write_text('\n'.join(out))
+          print('\n'.join(out[:80]))
+          PY
+      - name: commitar relatorio
+        run: |
+          git config user.name "aplicacao-conteudo-rico"
+          git config user.email "actions@github.com"
+          git add relatorio-temporario.txt
+          git diff --cached --quiet || git commit -m "inventario temporario conteudo rico"
+          git push
