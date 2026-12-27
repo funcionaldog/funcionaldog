@@ -1,0 +1,55 @@
+name: Lote 1 refs rodape previa
+on:
+  push:
+    branches: [previa-correcoes-site]
+    paths: ['.github/workflows/lote1-refs.yml']
+permissions:
+  contents: write
+jobs:
+  refs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: previa-correcoes-site
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html
+          files=sorted(glob.glob('**/*.html',recursive=True))
+          def txt(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          PAT=re.compile(r'<p\b[^>]*>\s*(?:<strong>)?\s*(?:Referências do tema|Referências|Fontes)\s*:?\s*(?:</strong>)?\s*(.*?)</p>',re.S|re.I)
+          changed=[]; pend=[]
+          for f in files:
+              s=open(f,encoding='utf-8').read(); orig=s
+              if 'class="referencias"' in s: continue
+              ms=[m for m in PAT.finditer(s) if len(txt(m.group(1)))>20]
+              if not ms:
+                  pend.append(f); continue
+              itens=[]
+              for m in ms[::-1]:
+                  itens.insert(0,m.group(1).strip()); s=s[:m.start()]+s[m.end():]
+              lis=''.join(f'<li id="ref-{i}">{it}</li>' for i,it in enumerate(itens,1))
+              bloco=f'<section class="referencias"><details><summary>Referências</summary><ol>{lis}</ol></details></section>'
+              if '[1]' not in txt(s):
+                  cont=re.search(r'Continue lendo',s); limite=cont.start() if cont else len(s)
+                  paras=[m.start() for m in re.finditer(r'</p>',s,re.I) if m.start()<limite]
+                  leit=re.search(r'Leitura completa',s)
+                  if leit: paras=[p for p in paras if p>leit.start()]
+                  if paras:
+                      pos=paras[-1]; s=s[:pos]+' <sup><a href="#ref-1">[1]</a></sup>'+s[pos:]
+              if '</main>' in s.lower():
+                  pos=s.lower().rfind('</main>'); s=s[:pos]+bloco+s[pos:]
+              else:
+                  pos=s.lower().find('<footer'); s=s[:pos]+bloco+s[pos:]
+              assert 'Referências do tema:' not in s, f
+              if s!=orig: open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          print('REFS_MOVIDAS',len(changed),changed)
+          print('PENDENTES_SEM_REFERENCIA',pend)
+          PY
+      - run: |
+          rm -f .github/workflows/lote1-refs.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git diff --cached --stat
+          git commit -m "Lote 1: referencias do rodape para bloco recolhido no fim da pagina (previa)"
+          git push origin HEAD:previa-correcoes-site
