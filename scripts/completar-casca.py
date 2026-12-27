@@ -3,6 +3,7 @@ import re,json,sys,subprocess
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent.parent; BASE='e286ff0'
 LINK={'/casos/':'/casos-de-sucesso/','/depoimentos/':'/depoimentos-adestradores/','/adestramento-brasilia/':'/como-adestrar-cachorro/','/contato/':'/vilmar-jose/','/privacidade/':'/vilmar-jose/'}
+FALLBACK='''<section class="search" aria-label="Busca de temas"><h2>Buscar tema</h2><input type="search" id="busca" placeholder="Digite um tema: reatividade, filhote, passeio..." aria-label="Buscar tema"><div class="ticker" aria-label="Carrossel de temas"><div class="links"><a href="/casos-de-sucesso/">Casos de clientes</a><a href="/depoimentos-adestradores/">Depoimentos</a><a href="/imprensa/">Imprensa</a><a href="/como-adestrar-cachorro/">Como adestrar</a><a href="/vilmar-jose/">Vilmar José</a></div></div></section>'''
 def base(rel):
  r=subprocess.run(['git','show',BASE+':'+rel],cwd=ROOT,capture_output=True,text=True); return r.stdout if r.returncode==0 else ''
 def balanced(b,pos,tag):
@@ -14,10 +15,11 @@ def balanced(b,pos,tag):
 def styles(b):
  return ''.join(m.group(0) for m in re.finditer(r'<style\b[^>]*>.*?</style>',b,flags=re.I|re.S) if 'ticker' in m.group(0).lower())
 def extract(b):
- if 'type="search"' not in b: return styles(b)
+ if 'type="search"' not in b: return styles(b)+FALLBACK
  idx=b.find('type="search"')
  starts=[m.start() for m in re.finditer(r'<section\b',b[:idx],flags=re.I)]
  block=balanced(b,starts[-1],'section') if starts else ''
+ if 'type="search"' not in block: block+=FALLBACK
  for m in re.finditer(r'<(div|section)\b[^>]*class="[^"]*ticker[^"]*"[^>]*>',b,flags=re.I):
   el=balanced(b,m.start(),m.group(1))
   if el and el not in block: block+=el
