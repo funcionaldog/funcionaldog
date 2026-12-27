@@ -1,0 +1,137 @@
+name: Lote 1 previa (auditar ou aplicar)
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: auditar ou aplicar
+        required: true
+        default: auditar
+        type: choice
+        options: [auditar, aplicar]
+permissions:
+  contents: write
+jobs:
+  lote1:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: previa-correcoes-site
+      - name: Lote 1
+        env:
+          MODO: ${{ inputs.modo }}
+          REF: ${{ github.ref }}
+        run: |
+          python3 - <<'PY'
+          import os,re,glob,html,sys
+          mode=os.environ.get('MODO','auditar')
+          assert os.environ.get('REF')=='refs/heads/previa-correcoes-site', os.environ.get('REF')
+          files=sorted(glob.glob('**/*.html',recursive=True))
+          def txt(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          def norm(s): return re.sub(r'[^a-z0-9 ]','',txt(s).lower())
+          SEC=re.compile(r'<section\b[^>]*>.*?</section>',re.S|re.I)
+          def h2(s):
+              m=re.search(r'<h2\b[^>]*>(.*?)</h2>',s,re.S|re.I)
+              return txt(m.group(1)) if m else ''
+          print('MODO',mode,'HTML',len(files))
+          pendentes=[]; amostras=0
+          for f in files:
+              s=open(f,encoding='utf-8',errors='replace').read()
+              secs=list(SEC.finditer(s))
+              heads=[h2(m.group(0)) for m in secs]
+              resumo=[m.group(0) for m in secs if h2(m.group(0)).lower().startswith('resumo do tema')]
+              refs=[m.group(0) for m in secs if h2(m.group(0)).lower() in ('referências','referencias','fontes','referências bibliográficas')]
+              refitems=sum(len(re.findall(r'<li\b',r,re.I)) for r in refs)
+              if not refs: pendentes.append(f)
+              dates=re.findall(r'(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}',txt(s))
+              vazias=[h2(m.group(0)) for m in secs if not txt(re.sub(r'<h2.*?</h2>','',m.group(0),flags=re.S|re.I)) and not re.search(r'<(img|a|button|input|details)\b',m.group(0),re.I)]
+              kw=[k for k in ['TODO','rascunho','nota interna','anotação interna','placeholder','lorem','uma porquinho','Parkway','Desde 2009'] if k.lower() in s.lower()]
+              print(f"== {f} h1={len(re.findall(r'<h1',s,re.I))} secs={len(secs)} resumo={len(resumo)} refs={len(refs)}/{refitems} datas={len(dates)} vazias={vazias} kw={kw}")
+              print('  H2:', ' | '.join(heads))
+              for r in resumo: print('  RESUMO:',txt(r)[:400])
+              for pat in ['uma porquinho','Parkway']:
+                  for m in re.finditer(pat,s,re.I): print('  CTX',pat,':',txt(s[max(0,m.start()-160):m.end()+160]))
+              if refs and amostras<3:
+                  amostras+=1; print('  REFRAW:',refs[0][:900].replace(chr(10),' '))
+          print('PENDENTES_SEM_REFERENCIA',pendentes)
+          if mode!='aplicar': sys.exit(0)
+          changed=[]
+          for f in files:
+              s=open(f,encoding='utf-8').read(); orig=s
+              s=s.replace('uma porquinho','um porquinho').replace('Uma porquinho','Um porquinho')
+              s=s.replace('Parkway','Park Way')
+              refitems=[]
+              if 'id="ref-1"' not in s:
+                  for m in list(SEC.finditer(s))[::-1]:
+                      if h2(m.group(0)).lower() in ('referências','referencias','fontes','referências bibliográficas'):
+                          lis=re.findall(r'<li\b[^>]*>.*?</li>',m.group(0),re.S|re.I)
+                          if not lis: lis=['<li>'+p+'</li>' for p in re.findall(r'<p\b[^>]*>(.*?)</p>',m.group(0),re.S|re.I) if txt(p)]
+                          refitems=lis+refitems
+                          s=s[:m.start()]+s[m.end():]
+              for m in list(SEC.finditer(s))[::-1]:
+                  if h2(m.group(0)).lower().startswith('resumo do tema'):
+                      resto=norm(s[:m.start()]+s[m.end():])
+                      keep=[]
+                      for p in re.findall(r'<p\b[^>]*>.*?</p>',m.group(0),re.S|re.I):
+                          t=txt(p); tl=t.lower()
+                          t2=re.sub(r'(Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?','',t).strip()
+                          if len(t2)<40: continue
+                          if 'whatsapp' in tl: continue
+                          if norm(t2) and norm(t2) in resto: continue
+                          keep.append(p if t==t2 else '<p>'+html.escape(t2)+'</p>')
+                      repl=('<section>'+''.join(keep)+'</section>') if keep else ''
+                      s=s[:m.start()]+repl+s[m.end():]
+              s=re.sub(r'<p\b[^>]*>\s*(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?\s*</p>','',s,flags=re.I)
+              s=re.sub(r'(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?','',s,flags=re.I)
+              s=re.sub(r'<!--[^>]*(?:TODO|rascunho|interno|anota)[^>]*-->','',s,flags=re.I)
+              s=re.sub(r'<p\b[^>]*>\s*(?:TODO|Nota interna|Rascunho|Anotação interna)\b.*?</p>','',s,flags=re.S|re.I)
+              for m in list(SEC.finditer(s))[::-1]:
+                  inner=re.sub(r'<h2.*?</h2>','',m.group(0),flags=re.S|re.I)
+                  if not txt(inner) and not re.search(r'<(img|a|button|input|details|ul|ol)\b',inner,re.I):
+                      s=s[:m.start()]+s[m.end():]
+              if refitems:
+                  secs=list(SEC.finditer(s))
+                  alvo=[m for m in secs if h2(m.group(0)) and not re.search(r'perguntas|faq|whatsapp|refer',h2(m.group(0)),re.I) and '</p>' in m.group(0).lower()]
+                  markers={}
+                  for i in range(len(refitems)):
+                      if alvo:
+                          idx=min(i,len(alvo)-1); markers.setdefault(idx,[]).append(i+1)
+                  for idx in sorted(markers,reverse=True):
+                      m=alvo[idx]; bloco=m.group(0)
+                      sup=''.join(f'<sup><a href="#ref-{n}">[{n}]</a></sup>' for n in markers[idx])
+                      pos=bloco.lower().rfind('</p>')
+                      bloco=bloco[:pos]+' '+sup+bloco[pos:]
+                      s=s[:m.start()]+bloco+s[m.end():]
+                  if not alvo:
+                      sup=''.join(f'<sup><a href="#ref-{n}">[{n}]</a></sup>' for n in range(1,len(refitems)+1))
+                      s=re.sub(r'</p>',' '+sup+'</p>',s,count=1,flags=re.I)
+                  lis=''
+                  for i,li in enumerate(refitems,1):
+                      lis+=re.sub(r'<li\b[^>]*>',f'<li id="ref-{i}">',li,count=1,flags=re.I)
+                  bloco=f'<section class="referencias"><details><summary>Referências</summary><ol>{lis}</ol></details></section>'
+                  if '</main>' in s.lower():
+                      pos=s.lower().rfind('</main>'); s=s[:pos]+bloco+s[pos:]
+                  elif '<footer' in s.lower():
+                      pos=s.lower().find('<footer'); s=s[:pos]+bloco+s[pos:]
+                  else:
+                      pos=s.lower().rfind('</body>'); s=s[:pos]+bloco+s[pos:]
+              assert 'Resumo do tema' not in s, f
+              assert not re.search(r'Atualizado em\s*\d',txt(s)), f
+              assert s.lower().count('desde 2009')<=orig.lower().count('desde 2009'), f
+              if s!=orig:
+                  open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          print('ALTERADOS',len(changed),changed)
+          print('PENDENTES_SEM_REFERENCIA',pendentes)
+          PY
+      - name: Commit somente na previa
+        if: inputs.modo == 'aplicar'
+        run: |
+          rm -f .github/workflows/lote1-previa.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Lote 1: estrutura do texto, referencias recolhidas no fim e correcoes gramaticais (previa)"
+          git push origin HEAD:previa-correcoes-site
