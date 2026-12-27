@@ -1,4 +1,4 @@
-name: Lote 1 previa (auditar ou aplicar)
+name: Lote 1 previa aplicar
 on:
   push:
     branches: [previa-correcoes-site]
@@ -8,19 +8,19 @@ permissions:
 jobs:
   lote1:
     runs-on: ubuntu-latest
+    env:
+      MODO: aplicar
     steps:
       - uses: actions/checkout@v4
         with:
           ref: previa-correcoes-site
       - name: Lote 1
         env:
-          MODO: auditar
           REF: ${{ github.ref }}
         run: |
           python3 - <<'PY'
-          import os,re,glob,html,sys
-          mode=os.environ.get('MODO','auditar')
-          assert os.environ.get('REF')=='refs/heads/previa-correcoes-site', os.environ.get('REF')
+          import os,re,glob,html
+          assert os.environ.get('REF')=='refs/heads/previa-correcoes-site'
           files=sorted(glob.glob('**/*.html',recursive=True))
           def txt(s):
               s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
@@ -30,81 +30,55 @@ jobs:
           def h2(s):
               m=re.search(r'<h2\b[^>]*>(.*?)</h2>',s,re.S|re.I)
               return txt(m.group(1)) if m else ''
-          print('MODO',mode,'HTML',len(files))
-          pendentes=[]; amostras=0
-          for f in files:
-              s=open(f,encoding='utf-8',errors='replace').read()
-              secs=list(SEC.finditer(s))
-              heads=[h2(m.group(0)) for m in secs]
-              resumo=[m.group(0) for m in secs if h2(m.group(0)).lower().startswith('resumo do tema')]
-              refs=[m.group(0) for m in secs if h2(m.group(0)).lower() in ('referências','referencias','fontes','referências bibliográficas')]
-              refitems=sum(len(re.findall(r'<li\b',r,re.I)) for r in refs)
-              if not refs: pendentes.append(f)
-              dates=re.findall(r'(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}',txt(s))
-              vazias=[h2(m.group(0)) for m in secs if not txt(re.sub(r'<h2.*?</h2>','',m.group(0),flags=re.S|re.I)) and not re.search(r'<(img|a|button|input|details)\b',m.group(0),re.I)]
-              kw=[k for k in ['TODO','rascunho','nota interna','anotação interna','placeholder','lorem','uma porquinho','Parkway','Desde 2009'] if k.lower() in s.lower()]
-              print(f"== {f} h1={len(re.findall(r'<h1',s,re.I))} secs={len(secs)} resumo={len(resumo)} refs={len(refs)}/{refitems} datas={len(dates)} vazias={vazias} kw={kw}")
-              print('  H2:', ' | '.join(heads))
-              for r in resumo: print('  RESUMO:',txt(r)[:400])
-              for pat in ['uma porquinho','Parkway']:
-                  for m in re.finditer(pat,s,re.I): print('  CTX',pat,':',txt(s[max(0,m.start()-160):m.end()+160]))
-              if refs and amostras<3:
-                  amostras+=1; print('  REFRAW:',refs[0][:900].replace(chr(10),' '))
-          print('PENDENTES_SEM_REFERENCIA',pendentes)
-          if mode!='aplicar': sys.exit(0)
-          changed=[]
+          REFRE=re.compile(r'<h[23]\b[^>]*>\s*(?:Referências|Referencias|Fontes|Referências bibliográficas)\s*</h[23]>\s*<(?:ol|ul)\b[^>]*>(.*?)</(?:ol|ul)>',re.S|re.I)
+          changed=[]; pend=[]; stats={'resumo':0,'datas':0,'refs_paginas':0,'refs_itens':0,'parkway':0,'porquinho':0}
           for f in files:
               s=open(f,encoding='utf-8').read(); orig=s
+              stats['porquinho']+=s.lower().count('uma porquinho'); stats['parkway']+=s.count('Parkway')
               s=s.replace('uma porquinho','um porquinho').replace('Uma porquinho','Um porquinho')
               s=s.replace('Parkway','Park Way')
               refitems=[]
               if 'id="ref-1"' not in s:
+                  for m in list(REFRE.finditer(s))[::-1]:
+                      lis=re.findall(r'<li\b[^>]*>.*?</li>',m.group(1),re.S|re.I)
+                      refitems=lis+refitems; s=s[:m.start()]+s[m.end():]
                   for m in list(SEC.finditer(s))[::-1]:
-                      if h2(m.group(0)).lower() in ('referências','referencias','fontes','referências bibliográficas'):
+                      if h2(m.group(0)).lower() in ('referências','referencias','fontes'):
                           lis=re.findall(r'<li\b[^>]*>.*?</li>',m.group(0),re.S|re.I)
-                          if not lis: lis=['<li>'+p+'</li>' for p in re.findall(r'<p\b[^>]*>(.*?)</p>',m.group(0),re.S|re.I) if txt(p)]
-                          refitems=lis+refitems
-                          s=s[:m.start()]+s[m.end():]
+                          refitems=lis+refitems; s=s[:m.start()]+s[m.end():]
+              if refitems: stats['refs_paginas']+=1; stats['refs_itens']+=len(refitems)
+              else: pend.append(f)
               for m in list(SEC.finditer(s))[::-1]:
                   if h2(m.group(0)).lower().startswith('resumo do tema'):
-                      resto=norm(s[:m.start()]+s[m.end():])
-                      keep=[]
+                      stats['resumo']+=1; resto=norm(s[:m.start()]+s[m.end():]); keep=[]
                       for p in re.findall(r'<p\b[^>]*>.*?</p>',m.group(0),re.S|re.I):
-                          t=txt(p); tl=t.lower()
+                          t=txt(p)
                           t2=re.sub(r'(Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?','',t).strip()
-                          if len(t2)<40: continue
-                          if 'whatsapp' in tl: continue
+                          if len(t2)<40 or 'whatsapp' in t.lower(): continue
                           if norm(t2) and norm(t2) in resto: continue
                           keep.append(p if t==t2 else '<p>'+html.escape(t2)+'</p>')
-                      repl=('<section>'+''.join(keep)+'</section>') if keep else ''
-                      s=s[:m.start()]+repl+s[m.end():]
+                      s=s[:m.start()]+(('<section>'+''.join(keep)+'</section>') if keep else '')+s[m.end():]
+              stats['datas']+=len(re.findall(r'Atualizado em\s*\d',txt(s)))
               s=re.sub(r'<p\b[^>]*>\s*(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?\s*</p>','',s,flags=re.I)
               s=re.sub(r'(?:Atualizado em|Última atualização:?|Atualização:)\s*\d{1,2}/\d{1,2}/\d{4}\.?','',s,flags=re.I)
-              s=re.sub(r'<!--[^>]*(?:TODO|rascunho|interno|anota)[^>]*-->','',s,flags=re.I)
-              s=re.sub(r'<p\b[^>]*>\s*(?:TODO|Nota interna|Rascunho|Anotação interna)\b.*?</p>','',s,flags=re.S|re.I)
+              s=re.sub(r'<!--[^>]*(?:rascunho|nota interna|anotação interna)[^>]*-->','',s,flags=re.I)
+              s=re.sub(r'<p\b[^>]*>\s*(?:Nota interna|Rascunho|Anotação interna)\b.*?</p>','',s,flags=re.S|re.I)
               for m in list(SEC.finditer(s))[::-1]:
                   inner=re.sub(r'<h2.*?</h2>','',m.group(0),flags=re.S|re.I)
-                  if not txt(inner) and not re.search(r'<(img|a|button|input|details|ul|ol)\b',inner,re.I):
-                      s=s[:m.start()]+s[m.end():]
+                  if not txt(inner) and not re.search(r'<(img|a|button|input|details|ul|ol)\b',inner,re.I): s=s[:m.start()]+s[m.end():]
               if refitems:
-                  secs=list(SEC.finditer(s))
-                  alvo=[m for m in secs if h2(m.group(0)) and not re.search(r'perguntas|faq|whatsapp|refer',h2(m.group(0)),re.I) and '</p>' in m.group(0).lower()]
-                  markers={}
-                  for i in range(len(refitems)):
-                      if alvo:
-                          idx=min(i,len(alvo)-1); markers.setdefault(idx,[]).append(i+1)
-                  for idx in sorted(markers,reverse=True):
-                      m=alvo[idx]; bloco=m.group(0)
-                      sup=''.join(f'<sup><a href="#ref-{n}">[{n}]</a></sup>' for n in markers[idx])
-                      pos=bloco.lower().rfind('</p>')
-                      bloco=bloco[:pos]+' '+sup+bloco[pos:]
-                      s=s[:m.start()]+bloco+s[m.end():]
-                  if not alvo:
-                      sup=''.join(f'<sup><a href="#ref-{n}">[{n}]</a></sup>' for n in range(1,len(refitems)+1))
-                      s=re.sub(r'</p>',' '+sup+'</p>',s,count=1,flags=re.I)
-                  lis=''
-                  for i,li in enumerate(refitems,1):
-                      lis+=re.sub(r'<li\b[^>]*>',f'<li id="ref-{i}">',li,count=1,flags=re.I)
+                  faq=re.search(r'Perguntas frequentes',s); limite=faq.start() if faq else len(s)
+                  paras=[m.start() for m in re.finditer(r'</p>',s,re.I) if m.start()<limite]
+                  # paragrafos do texto principal: apos Leitura completa, se houver
+                  leit=re.search(r'Leitura completa',s)
+                  if leit: paras=[p for p in paras if p>leit.start()]
+                  if paras:
+                      escolhidos=[]
+                      for i in range(len(refitems)):
+                          idx=int((i+1)*len(paras)/(len(refitems)+1)); idx=min(idx,len(paras)-1); escolhidos.append((paras[idx],i+1))
+                      for pos,n in sorted(escolhidos,reverse=True):
+                          s=s[:pos]+f' <sup><a href="#ref-{n}">[{n}]</a></sup>'+s[pos:]
+                  lis=''.join(re.sub(r'<li\b[^>]*>',f'<li id="ref-{i}">',li,count=1,flags=re.I) for i,li in enumerate(refitems,1))
                   bloco=f'<section class="referencias"><details><summary>Referências</summary><ol>{lis}</ol></details></section>'
                   if '</main>' in s.lower():
                       pos=s.lower().rfind('</main>'); s=s[:pos]+bloco+s[pos:]
@@ -114,21 +88,21 @@ jobs:
                       pos=s.lower().rfind('</body>'); s=s[:pos]+bloco+s[pos:]
               assert 'Resumo do tema' not in s, f
               assert not re.search(r'Atualizado em\s*\d',txt(s)), f
+              assert 'Parkway' not in s and 'uma porquinho' not in s.lower(), f
               assert s.lower().count('desde 2009')<=orig.lower().count('desde 2009'), f
-              if s!=orig:
-                  open(f,'w',encoding='utf-8').write(s); changed.append(f)
-          print('ALTERADOS',len(changed),changed)
-          print('PENDENTES_SEM_REFERENCIA',pendentes)
+              assert len(re.findall(r'<h1\b',s,re.I))==len(re.findall(r'<h1\b',orig,re.I)), f
+              if s!=orig: open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          print('STATS',stats)
+          print('ALTERADOS',len(changed)); print(changed)
+          print('PENDENTES_SEM_REFERENCIA',pend)
           PY
       - name: Commit somente na previa
         if: env.MODO == 'aplicar'
-        env:
-          MODO: auditar
         run: |
-          rm -f .github/workflows/lote1-previa.yml
+          rm -f .github/workflows/lote1-previa.yml .github/workflows/lote1-audit2.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git diff --cached --stat
-          git commit -m "Lote 1: estrutura do texto, referencias recolhidas no fim e correcoes gramaticais (previa)"
+          git commit -m "Lote 1: remover resumo/datas, referencias recolhidas no fim com marcadores, Park Way e gramatica (previa)"
           git push origin HEAD:previa-correcoes-site
