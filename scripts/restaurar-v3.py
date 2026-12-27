@@ -40,7 +40,7 @@ def clean(s):
  return s
 def counts(s):
  low=s.lower(); return {'chars':len(s),'mp4':low.count('.mp4'),'video':low.count('<video'),'iframe':low.count('<iframe'),'busca':low.count('type="search"'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'img':low.count('<img'),'residue':len(re.findall(RESIDUE,s,flags=re.I))}
-files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
+files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts and 'casos-de-sucesso' not in f.parts)  # PAGINA-TRAVADA
 changed=[]; before={}; after={}; problems=[]; video_counts={}
 for f in files:
  rel=str(f.relative_to(ROOT)); b='' if rel=='index.html' else base(rel); s=b or f.read_text(encoding='utf-8',errors='ignore'); before[rel]=counts(s)
