@@ -77,4 +77,3 @@ def main():
     print(json.dumps({'sitemap_urls':len(urls),'html_total':len(files),'changed':len(changed),'changed_files':changed,'markers_before':markers,'mp4_before':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_tags_after':tot(after,'video_tag'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos/index.html'),'depoimentos':after.get('depoimentos/index.html'),'home':after.get('index.html'),'busca_after':tot(after,'busca'),'carrossel_after':tot(after,'carrossel'),'desce_dai_after':tot(after,'desce_dai'),'problems':problems},ensure_ascii=False,indent=2))
     return 1 if problems else 0
 if __name__=='__main__': sys.exit(main())
-BACK='<div id="fd-back"><a href="/">← Voltar para a
