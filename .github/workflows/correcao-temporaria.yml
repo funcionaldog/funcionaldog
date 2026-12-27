@@ -1,0 +1,216 @@
+name: correcao-temporaria
+on:
+  push:
+    paths: ['.github/workflows/correcao-temporaria.yml']
+permissions:
+  contents: write
+jobs:
+  corrigir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FAQ exata, remocoes de molde e validacao
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          I = re.I
+          AF = r"avalia(?:ç|c)(?:ão|ao|ões|oes)\s+funciona(?:l|is)"
+          AF_ENC = r"avalia(?:%C3%A7|c)(?:%C3%A3|a)o(?:%20|\+|\s)funcional"
+          SOB = r"sob\s+consulta"
+          AP = r"avalia(?:ç|c)(?:ã|a)o\s+presencial"
+          FONTE = r"Fonte do tema\s*:"
+          SLOGAN = r"Diagnóstico antes da solução,\s*sem culpa e sem receita pronta\.?"
+          ASSIN = r"Funcionaldog®\s*[•·]\s*Brasília/DF\s*[•·]\s*Vilmar José,\s*adestrador e especialista em comportamento canino\.?"
+          CONTR = r"contrat\w*\s+(?:uma\s+|a\s+|sua\s+)?avalia(?:ç|c)(?:ã|a)o"
+          SKIP_FAQ = {'adestrador-de-caes-preco/index.html', 'casos-de-sucesso/index.html', 'depoimentos/index.html', 'google1b3cf5b3b1e3b3b1.html'}
+          def pre_footer(s):
+              i = s.lower().find('<footer')
+              return s if i == -1 else s[:i]
+          def counts(s):
+              return {
+                  'af': len(re.findall(AF, s, I)) + len(re.findall(AF_ENC, s, I)),
+                  'sob': len(re.findall(SOB, s, I)) + len(re.findall(r'sob(?:%20|\+)consulta', s, I)),
+                  'ap': len(re.findall(AP, s, I)),
+                  'fonte': len(re.findall(FONTE, s, I)),
+                  'slogan': len(re.findall(SLOGAN, s, I)),
+                  'assin': len(re.findall(ASSIN, pre_footer(s), I)),
+                  'contr': len(re.findall(CONTR, s, I)),
+              }
+          def ref_start(s):
+              m = re.search(r'<section[^>]*>\s*<details[^>]*>\s*<summary[^>]*>\s*Referências', s, I)
+              if m:
+                  return m.start()
+              m = re.search(r'<details[^>]*>\s*<summary[^>]*>\s*Referências', s, I)
+              return m.start() if m else -1
+          def insert_before_end(s, item):
+              r = ref_start(s)
+              if r != -1:
+                  return s[:r] + item + s[r:]
+              for tag in ('</main>', '<footer', '</body>'):
+                  i = s.lower().find(tag)
+                  if i != -1:
+                      return s[:i] + item + s[i:]
+              return s + item
+          stats = {'fonte_movida': 0, 'fonte_ja_em_referencias': 0, 'fonte_descartada_sem_referencia': 0, 'bloco_referencias_criado': 0, 'faq_criada': 0, 'faq_inserida': 0}
+          def move_fonte(s):
+              fontes = [f.strip() for f in re.findall(r'Fonte do tema:\s*([^<]+)', s, I)]
+              if not fontes:
+                  return s
+              s = re.sub(r'\s*Fonte do tema:\s*[^<]+', '', s, flags=I)
+              s = re.sub(r'<p[^>]*>\s*</p>\s*', '', s, flags=I)
+              s = s.replace('<p><p>', '<p>')
+              to_add = []
+              for f in fontes:
+                  if re.search(r'descrit[oa] nesta página', f, I):
+                      stats['fonte_descartada_sem_referencia'] += 1
+                      continue
+                  r = ref_start(s)
+                  seg = s[r:] if r != -1 else ''
+                  m = re.search(r'^([A-ZÀ-Ú][\wÀ-ú-]+).*?\((\d{4})\)', f)
+                  if m and m.group(1).lower() in seg.lower() and m.group(2) in seg:
+                      stats['fonte_ja_em_referencias'] += 1
+                      continue
+                  if f.lower().rstrip('.') in s.lower():
+                      stats['fonte_ja_em_referencias'] += 1
+                      continue
+                  to_add.append(f)
+              if to_add:
+                  r = ref_start(s)
+                  ol = s.lower().find('</ol>', r) if r != -1 else -1
+                  items = ''.join('<li>' + f + '</li>' for f in to_add)
+                  if ol != -1:
+                      s = s[:ol] + items + s[ol:]
+                  else:
+                      block = '<section class="referencias"><details><summary>Referências</summary><ol>' + items + '</ol></details></section>'
+                      s = insert_before_end(s, block) if r == -1 else s[:r] + block + s[r:]
+                      stats['bloco_referencias_criado'] += 1
+                  stats['fonte_movida'] += len(to_add)
+              return s
+          def add_faq(path, s):
+              if path in SKIP_FAQ or 'Avaliação funcional é paga?' in s:
+                  return s, False
+              m = re.search(r'Perguntas frequentes', s, I)
+              if not m:
+                  item = '<section><h2>Perguntas frequentes</h2><details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details></section>'
+                  stats['faq_criada'] += 1
+                  return insert_before_end(s, item), True
+              r = ref_start(s)
+              end = s.find('</section>', m.end())
+              if end == -1 or (r != -1 and end > r) or end - m.start() > 40000:
+                  seg_end = r if r != -1 else len(s)
+                  seg = s[m.start():seg_end]
+                  if '<details' in seg:
+                      item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+                  elif '<h3' in seg:
+                      item = '<h3>Avaliação funcional é paga?</h3><p>É paga.</p>'
+                  elif '<strong>' in seg:
+                      item = '<p><strong>Avaliação funcional é paga?</strong><br>É paga.</p>'
+                  else:
+                      item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+                  stats['faq_inserida'] += 1
+                  return insert_before_end(s, item), True
+              seg = s[m.start():end]
+              if '<details' in seg:
+                  item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+              elif '<h3' in seg:
+                  item = '<h3>Avaliação funcional é paga?</h3><p>É paga.</p>'
+              elif '<strong>' in seg:
+                  item = '<p><strong>Avaliação funcional é paga?</strong><br>É paga.</p>'
+              else:
+                  item = '<details><summary>Avaliação funcional é paga?</summary><p>É paga.</p></details>'
+              stats['faq_inserida'] += 1
+              return s[:end] + item + s[end:], True
+          def transform(path, s):
+              is_home = path == 'index.html'
+              is_html = path.endswith('.html')
+              if not is_html or path.startswith('google'):
+                  return s, False
+              if not is_home:
+                  s = re.sub(r'<a[^>]*>[^<]*' + CONTR + r'[^<]*</a>\s*', '', s, flags=I)
+                  s = re.sub(r'<p[^>]*>\s*' + CONTR + r'[^<]*</p>\s*', '', s, flags=I)
+                  s = re.sub(CONTR + r'(?:\s+no WhatsApp|\s+do meu filhote|\s+em Brasília)?\s*', '', s, flags=I)
+                  s = re.sub(r'\b(?:Agendar|Marcar|Solicitar)\s+(?:uma\s+|a\s+|sua\s+)?avaliação\b', 'falar com Vilmar no WhatsApp', s, flags=I)
+                  s = s.replace('%20minha%20atendimento', '%20meu%20atendimento').replace('%20uma%20atendimento', '%20um%20atendimento')
+                  s = re.sub(r'Avaliação presencial em Brasília;\s*([a-záéíóúâêôãõç])', lambda m: m.group(1).upper(), s, flags=I)
+                  s = re.sub(r'é aí que a avaliação presencial lê', 'é aí que se lê', s, flags=I)
+                  s = re.sub(r'\ba\s+' + AP + r'\b', 'a leitura do caso', s, flags=I)
+                  s = re.sub(AP, lambda m: 'Leitura do caso' if m.group(0)[0].isupper() else 'leitura do caso', s, flags=I)
+                  s = re.sub(r'<p[^>]*>\s*' + SLOGAN + r'\s*</p>\s*', '', s, flags=I)
+                  s = re.sub(SLOGAN + r'\s*', '', s, flags=I)
+                  i = s.lower().find('<footer')
+                  pre, post = (s, '') if i == -1 else (s[:i], s[i:])
+                  pre = re.sub(r'<p[^>]*>\s*' + ASSIN + r'\s*</p>\s*', '', pre, flags=I)
+                  pre = re.sub(ASSIN + r'\s*', '', pre, flags=I)
+                  s = pre + post
+                  s = move_fonte(s)
+                  s = re.sub(r'<p[^>]*>\s*</p>\s*', '', s, flags=I)
+                  s = re.sub(r'<li[^>]*>\s*</li>\s*', '', s, flags=I)
+                  s = re.sub(r'\s+([.,;:])', r'\1', s)
+              s, has_faq = add_faq(path, s)
+              return s, has_faq
+          files = [p for p in sorted(pathlib.Path('.').rglob('*')) if p.is_file() and p.suffix.lower() in ('.html', '.txt', '.xml', '.json') and '.git' not in p.parts and '.github' not in p.parts]
+          errors = []
+          results = []
+          for p in files:
+              path = p.as_posix()
+              s = p.read_text(encoding='utf-8')
+              new, has_faq = transform(path, s)
+              results.append((p, path, s, new, has_faq))
+          keys = ['af', 'sob', 'ap', 'fonte', 'slogan', 'assin', 'contr']
+          tot_b = {k: 0 for k in keys}
+          tot_a = {k: 0 for k in keys}
+          print('CONTAGENS antes->depois por pagina (af=avaliacao funcional sob=sob consulta ap=avaliacao presencial fonte=Fonte do tema slogan assinatura_corpo contratar_avaliacao):')
+          for p, path, s, new, has_faq in results:
+              b, a = counts(s), counts(new)
+              for k in keys:
+                  tot_b[k] += b[k]; tot_a[k] += a[k]
+              print(path + ': ' + ' '.join(f"{k} {b[k]}->{a[k]}" for k in keys) + f" faq={has_faq}")
+              if path == 'index.html':
+                  expected_af = 2
+              elif path in SKIP_FAQ and path == 'adestrador-de-caes-preco/index.html':
+                  expected_af = 1
+              elif has_faq:
+                  expected_af = 1
+              else:
+                  expected_af = 0
+              if a['af'] != expected_af:
+                  errors.append(f"{path}: af esperado {expected_af} obtido {a['af']}")
+              if a['sob'] != 0:
+                  errors.append(f"{path}: sob={a['sob']}")
+              if path != 'index.html':
+                  for k in ('ap', 'fonte', 'slogan', 'assin', 'contr'):
+                      if a[k] != 0:
+                          errors.append(f"{path}: {k}={a[k]}")
+                          pat = {'ap': AP, 'fonte': FONTE, 'slogan': SLOGAN, 'assin': ASSIN, 'contr': CONTR}[k]
+                          for m in re.finditer(pat, new, I):
+                              print('  RESTANTE', k, new[max(0, m.start()-80):m.end()+80].replace(chr(10), ' '))
+              if has_faq and new.count('Avaliação funcional é paga?') != 1:
+                  errors.append(path + ': pergunta exata ausente/duplicada')
+          print('TOTAL: ' + ' '.join(f"{k} {tot_b[k]}->{tot_a[k]}" for k in keys) + f" arquivos={len(files)}")
+          print('STATS:', stats)
+          print('CONTEXTOS avaliacao fora da FAQ/home/preco (revisao):')
+          for p, path, s, new, has_faq in results:
+              if not path.endswith('.html') or path in ('index.html', 'adestrador-de-caes-preco/index.html'):
+                  continue
+              for m in re.finditer(r'avaliação', new, I):
+                  ctx = new[max(0, m.start()-70):m.end()+70].replace(chr(10), ' ')
+                  if 'Avaliação funcional é paga?' in ctx:
+                      continue
+                  print(path + ':', ctx)
+          if errors:
+              print('ERROS:', errors)
+              sys.exit(1)
+          changed = 0
+          for p, path, s, new, has_faq in results:
+              if new != s:
+                  p.write_text(new, encoding='utf-8')
+                  changed += 1
+          print(f'arquivos_alterados={changed}')
+          PY
+          rm -f .github/workflows/correcao-temporaria.yml .github/workflows/faq-temporaria.yml
+          git config user.name "funcionaldog"
+          git config user.email "actions@github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Correcao completa de repeticoes conforme Vilmar em 26/12/2026"
+          git push
