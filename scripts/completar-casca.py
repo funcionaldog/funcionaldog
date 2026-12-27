@@ -7,16 +7,17 @@ def base(rel):
  r=subprocess.run(['git','show',BASE+':'+rel],cwd=ROOT,capture_output=True,text=True); return r.stdout if r.returncode==0 else ''
 def extract(b):
  if 'fd-busca' not in b: return ''
- idx=b.find('fd-busca'); starts=[m.start() for m in re.finditer(r'<section\b',b[:idx],flags=re.I)]; block=''
- if starts:
-  pos=starts[-1]; depth=0
-  for m in re.finditer(r'</?section\b[^>]*>',b[pos:],flags=re.I):
-   depth+=-1 if m.group(0).startswith('</') else 1
-   if depth==0: block=b[pos:pos+m.end()]; break
- if 'fd-busca' not in block:
-  m=re.search(r'<div[^>]*>(?:(?!</div>).)*?fd-busca(?:(?!</div>).)*?</div>',b,flags=re.I|re.S); block=m.group(0) if m else ''
- scripts=''.join(m.group(0) for m in re.finditer(r'<script\b[^>]*>.*?</script>',b,flags=re.I|re.S) if 'fd-busca' in m.group(0))
- return block+scripts
+ idx=b.find('fd-busca')
+ starts=[m.start() for m in re.finditer(r'<(section|div)\b[^>]*(search|busca|ticker|temas)[^>]*>',b[:idx],flags=re.I)]
+ if not starts: starts=[m.start() for m in re.finditer(r'<section\b',b[:idx],flags=re.I)]
+ pos=starts[-1] if starts else max(0,idx-500)
+ ends=[x for x in [b.find('<footer',pos),b.find('</body>',pos)] if x>pos]
+ end=min(ends) if ends else len(b)
+ block=b[pos:end]
+ styles=''.join(m.group(0) for m in re.finditer(r'<style\b[^>]*>.*?</style>',b,flags=re.I|re.S) if 'ticker' in m.group(0).lower() or 'fd-busca' in m.group(0))
+ if styles and styles not in block: block=styles+block
+ block=re.sub(r'<footer\b[^>]*>.*?</footer>','',block,flags=re.I|re.S)
+ return block
 def counts(s):
  low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('fd-busca'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
 files=sorted(f for f in ROOT.rglob('*.html') if '.git' not in f.parts)
@@ -42,5 +43,5 @@ for f in files:
   if after[rel][k]<before[rel][k]: problems.append(rel+':'+k+' '+str(before[rel][k])+'->'+str(after[rel][k]))
  if 'id="fd-nav"' not in s or 'id="fd-footer"' not in s: problems.append(rel+':sem casca')
 tot=lambda d,k:sum(v[k] for v in d.values())
-print(json.dumps({'html':len(files),'changed':len(changed),'restored_busca_pages':restored,'busca_base':tot(before,'busca'),'busca_after':tot(after,'busca'),'ticker_after':tot(after,'ticker'),'mp4_base':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_after':tot(after,'video'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos-de-sucesso/index.html'),'depoimentos':after.get('depoimentos-adestradores/index.html'),'home':after.get('index.html'),'desce_after':tot(after,'desce'),'problems':problems},ensure_ascii=False,indent=2))
+print(json.dumps({'html':len(files),'changed':len(changed),'restored_busca_pages':restored,'busca_base':tot(before,'busca'),'busca_after':tot(after,'busca'),'ticker_base':tot(before,'ticker'),'ticker_after':tot(after,'ticker'),'mp4_base':tot(before,'mp4'),'mp4_after':tot(after,'mp4'),'video_after':tot(after,'video'),'data_video_after':tot(after,'data_video'),'casos':after.get('casos-de-sucesso/index.html'),'depoimentos':after.get('depoimentos-adestradores/index.html'),'home':after.get('index.html'),'desce_after':tot(after,'desce'),'problems':problems},ensure_ascii=False,indent=2))
 sys.exit(1 if problems else 0)
