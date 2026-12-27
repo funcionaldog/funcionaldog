@@ -1,4 +1,4 @@
-name: Atualizacao audit previa
+name: Atualizacao audit2 previa
 on:
   push:
     branches: [previa-correcoes-site]
@@ -19,42 +19,24 @@ jobs:
           def txt(s):
               s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
               return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
-          print('HTML',len(files))
-          pend=[f for f in files if 'class="referencias"' not in open(f,encoding='utf-8').read()]
-          print('SEM_BLOCO_REFERENCIAS',pend)
-          print('RESUMO_RESTANTE',[f for f in files if 'Resumo do tema' in open(f,encoding='utf-8').read()])
-          print('PARKWAY_RESTANTE',[f for f in files if 'Parkway' in open(f,encoding='utf-8').read()])
-          termos=['mais de 35 anos','35 anos','avaliação funcional','avaliação paga','é gratuita','desde 1990','desde 2007','marca registrada','CNPJ','2.000 casos','2000 casos','trajetória','Desde 2009','mais de 30 anos']
-          for termo in termos:
-              hits={f:txt(open(f,encoding='utf-8').read()).lower().count(termo.lower()) for f in files}
-              hits={k:v for k,v in hits.items() if v}
-              print('TERMO',termo,sum(hits.values()),hits)
-          # frases repetidas entre paginas
-          frases=collections.defaultdict(set)
-          for f in files:
-              t=txt(open(f,encoding='utf-8').read())
-              for sent in re.split(r'(?<=[.!?])\s+',t):
-                  sent=sent.strip()
-                  if len(sent)>=70: frases[sent].add(f)
-          rep=sorted(((len(v),k,sorted(v)[:4]) for k,v in frases.items() if len(v)>=3),reverse=True)
-          print('FRASES_REPETIDAS_3MAIS',len(rep))
-          for n,k,v in rep[:40]: print('REP',n,k[:220],v)
-          # home: cartoes e links
+          print('SEM_REFERENCIAS',[f for f in files if 'class="referencias"' not in open(f,encoding='utf-8').read()])
+          print('COM_REFERENCIAS',sum(1 for f in files if 'class="referencias"' in open(f,encoding='utf-8').read()))
           s=open('index.html',encoding='utf-8').read()
-          print('HOME_SECTIONS',re.findall(r'<section\b[^>]*>',s,re.I))
-          print('HOME_H2',[txt(m) for m in re.findall(r'<h2\b[^>]*>(.*?)</h2>',s,re.S|re.I)])
-          print('HOME_CLASSES_CARD',collections.Counter(re.findall(r'class="([^"]*(?:card|cartao|problema|tema)[^"]*)"',s,re.I)))
-          links=re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>',s,re.S|re.I)
-          internos=[(h,txt(t)[:80]) for h,t in links if not h.startswith(('http','mailto','tel','#'))]
-          print('HOME_LINKS_INTERNOS',len(internos))
-          for h,t in internos: print('LINK',h,'|',t)
+          for i,m in enumerate(re.finditer(r'<section\b[^>]*>.*?</section>',s,re.S|re.I)):
+              sec=m.group(0); h=re.search(r'<h2\b[^>]*>(.*?)</h2>',sec,re.S|re.I)
+              links=re.findall(r'href="([^"]+)"',sec)
+              print('HOME_SEC',i,sec[:120].replace(chr(10),' '),'H2=',txt(h.group(1)) if h else '','LINKS',len(links),links)
+              print('  TXT',txt(sec)[:600])
+          cards=re.findall(r'<a\b[^>]*class="[^"]*card[^"]*"[^>]*>.*?</a>',s,re.S|re.I)
+          print('CARDS_A',len(cards))
+          for c in cards: print('CARD',c[:700].replace(chr(10),' '))
+          v=open('vilmar-jose/index.html',encoding='utf-8').read()
+          print('VILMAR_HEADS',[(m.group(1),txt(m.group(2))) for m in re.finditer(r'<(h[123])\b[^>]*>(.*?)</\1>',v,re.S|re.I)])
+          for p in re.findall(r'<p\b[^>]*>(.*?)</p>',v,re.S|re.I): print('VILMAR_P',txt(p)[:500])
+          amostra=open('cachorro-reativo/index.html',encoding='utf-8').read()
+          for termo in ['mais de 35 anos','Cobrar protege','é gratuita']:
+              i=amostra.lower().find(termo.lower())
+              print('CTXRAW',termo,amostra[max(0,i-500):i+700].replace(chr(10),' ') if i>=0 else 'NAO')
           landings=sorted(set(f.split('/')[0] for f in files if '/' in f))
           print('LANDINGS',len(landings),landings)
-          # pagina idoso xixi e blocos avaliacao paga
-          for f in files:
-              t=txt(open(f,encoding='utf-8').read())
-              if 'idoso' in f or ('xixi fora' in t.lower() and 'idoso' in t.lower()):
-                  print('IDOSO',f)
-                  for p in re.findall(r'<p\b[^>]*>(.*?)</p>',open(f,encoding='utf-8').read(),re.S|re.I):
-                      if 'avalia' in txt(p).lower() or 'paga' in txt(p).lower() or 'gratuita' in txt(p).lower(): print('  P',txt(p)[:400])
           PY
