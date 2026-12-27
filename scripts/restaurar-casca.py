@@ -80,16 +80,16 @@ def main():
         s=strip_decisao(s)
         if rel in ('casos/index.html','depoimentos/index.html'):
             s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos/"',s,flags=re.I)
-        s=re.sub(r'<video(?![^>]*\bcontrols\b)([^>]*)>',r'<video controls playsinline\1>',s,flags=re.I)
-        s=s.replace('</head>',STYLE+'</head>',1) if '</head>' in s else STYLE+s
-        extra=NAV+(VIDEOS_HOME if rel=='index.html' else BACK)
-        s,n=re.subn(r'(<body[^>]*>)',lambda m:m.group(1)+extra,s,count=1,flags=re.I)
-        if not n: s=extra+s
-        s=s.replace('</body>',FOOTER+'</body>',1) if '</body>' in s else s+FOOTER
-                _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
-                if _h and '<h1' not in s.lower(): s=s.replace('</header>','</header>'+_h.group(0),1)
+            s=re.sub(r'<video(?![^>]*\bcontrols\b)([^>]*)>',r'<video controls playsinline\1>',s,flags=re.I)
+            s=s.replace('</head>',STYLE+'</head>',1) if '</head>' in s else STYLE+s
+            extra=NAV+(VIDEOS_HOME if rel=='index.html' else BACK)
+            s,n=re.subn(r'(<body[^>]*>)',lambda m:m.group(1)+extra,s,count=1,flags=re.I)
+            if not n: s=extra+s
+            s=s.replace('</body>',FOOTER+'</body>',1) if '</body>' in s else s+FOOTER
+            _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
+        if _h and '<h1' not in s.lower(): s=s.replace('</header>','</header>'+_h.group(0),1)
         s=fix_search(s)
-  if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
+              if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
     after={}; problems=[]
     for f in files:
         rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); after[rel]=counts(s)
