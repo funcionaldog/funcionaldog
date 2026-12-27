@@ -5,18 +5,26 @@ ROOT=Path(__file__).resolve().parent.parent; BASE='e286ff0'
 LINK={'/casos/':'/casos-de-sucesso/','/depoimentos/':'/depoimentos-adestradores/','/adestramento-brasilia/':'/como-adestrar-cachorro/','/contato/':'/vilmar-jose/','/privacidade/':'/vilmar-jose/'}
 def base(rel):
  r=subprocess.run(['git','show',BASE+':'+rel],cwd=ROOT,capture_output=True,text=True); return r.stdout if r.returncode==0 else ''
+def balanced(b,pos,tag):
+ depth=0
+ for m in re.finditer(r'</?'+tag+r'\b[^>]*>',b[pos:],flags=re.I):
+  depth+=-1 if m.group(0).startswith('</') else 1
+  if depth==0: return b[pos:pos+m.end()]
+ return ''
 def extract(b):
  if 'fd-busca' not in b: return ''
  idx=b.find('fd-busca')
- starts=[m.start() for m in re.finditer(r'<(section|div)\b[^>]*(search|busca|ticker|temas)[^>]*>',b[:idx],flags=re.I)]
- if not starts: starts=[m.start() for m in re.finditer(r'<section\b',b[:idx],flags=re.I)]
- pos=starts[-1] if starts else max(0,idx-500)
- ends=[x for x in [b.find('<footer',pos),b.find('</body>',pos)] if x>pos]
- end=min(ends) if ends else len(b)
- block=b[pos:end]
- styles=''.join(m.group(0) for m in re.finditer(r'<style\b[^>]*>.*?</style>',b,flags=re.I|re.S) if 'ticker' in m.group(0).lower() or 'fd-busca' in m.group(0))
- if styles and styles not in block: block=styles+block
- block=re.sub(r'<footer\b[^>]*>.*?</footer>','',block,flags=re.I|re.S)
+ starts=[m.start() for m in re.finditer(r'<section\b',b[:idx],flags=re.I)]
+ block=balanced(b,starts[-1],'section') if starts else ''
+ if 'fd-busca' not in block:
+  starts=[m.start() for m in re.finditer(r'<div\b',b[:idx],flags=re.I)]
+  block=balanced(b,starts[-1],'div') if starts else ''
+ for m in re.finditer(r'<(div|section)\b[^>]*class="[^"]*ticker[^"]*"[^>]*>',b,flags=re.I):
+  el=balanced(b,m.start(),m.group(1))
+  if el and el not in block: block+=el
+ for tag in ('style','script'):
+  for m in re.finditer(r'<'+tag+r'\b[^>]*>.*?</'+tag+r'>',b,flags=re.I|re.S):
+   if ('ticker' in m.group(0).lower() or 'fd-busca' in m.group(0)) and m.group(0) not in block: block+=m.group(0)
  return block
 def counts(s):
  low=s.lower(); return {'mp4':low.count('.mp4'),'video':low.count('<video'),'data_video':low.count('data-video'),'busca':low.count('fd-busca'),'ticker':low.count('ticker'),'desce':low.count('desce daí'),'yt':low.count('youtube.com')+low.count('youtu.be'),'ig':low.count('instagram.com')}
