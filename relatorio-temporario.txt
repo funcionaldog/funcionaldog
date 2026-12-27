@@ -1,482 +1,104 @@
 MODO=inventario
-ZIP 62
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/01-ansiedade-separacao-caes.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/02-cachorro-destroi-tudo-sozinho.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/03-spitz-apego-sem-treino-de-ausencia.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/04-corgi-nao-e-agressivo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/05-cauda-cortada-e-imposto.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/06-cachorro-reativo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/07-cachorro-agressivo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/08-cachorro-puxa-a-guia.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/09-cachorro-late-para-outros-caes.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/10-cachorro-pula-nas-visitas.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/11-cachorro-medo-fogos-trovao.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/12-filhote-mordendo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/13-socializacao-de-filhote.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/14-xixi-filhote-lugar-certo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/15-xixi-na-cama-nao-e-dominancia.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/16-spitz-xixi-bexiga-pequena.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/17-spitz-latido-de-plantao.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/18-coprofagia.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/19-cachorro-guarda-comida-brinquedo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/20-cachorro-nao-vem-quando-chama.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/21-cachorro-medo-pessoas-rua.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/22-cachorro-medo-veterinario-banho.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/23-cachorro-em-apartamento.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/24-cachorro-adolescente-desobediente.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/25-cachorro-come-objetos-lambe-patas.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/26-cachorro-depois-bebe-mudanca.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/27-cachorro-focinho-curto-respira.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/28-cachorro-idoso-xixi-fora-do-lugar.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/29-cachorro-marcando-territorio-em-casa.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/30-cachorros-mesma-casa-brigando.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/31-cinco-problemas-ao-mesmo-tempo.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/32-como-adestrar-cachorro.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/33-comportamentos-de-deslocamento-em-caes.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/34-faro-subestimado.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/35-limpeza-que-confunde-o-cao.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/36-superficie-aprendida-desamparo-aprendido.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/37-adestrador-de-caes-preco.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/38-cartao.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/39-casinha.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/40-imprensa.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/41-vilmar-jose.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/42-home.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/43-casos-de-sucesso.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/44-depoimentos-adestradores.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/45-educacao-de-filhotes-em-brasilia.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/46-cachorro-excitado-ou-feliz.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/47-meu-nome-nao-e-desce-dai.html
-conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/48-uso-correto-cabresto-peitoral-coleira.html
-conteudo-rico-landings-2026-12-26/html-pronto/MAPA-APLICACAO.md
-conteudo-rico-landings-2026-12-26/html-pronto/AUDITORIA-CONVERSAO.md
-enriquecimento-ambiental-2026-12-26/previa/
-enriquecimento-ambiental-2026-12-26/previa/enriquecimento-ambiental-crepuscular.html
-enriquecimento-ambiental-2026-12-26/previa/enriquecimento-ambiental-olfativo.html
-enriquecimento-ambiental-2026-12-26/previa/enriquecimento-ambiental-tatil-lamber.html
-enriquecimento-ambiental-2026-12-26/previa/enriquecimento-ambiental-destrutivo.html
-enriquecimento-ambiental-2026-12-26/previa/enriquecimento-ambiental-roer.html
-enriquecimento-ambiental-2026-12-26/banners/49-enriquecimento-crepuscular-web.jpg
-enriquecimento-ambiental-2026-12-26/banners/50-enriquecimento-olfativo-web.jpg
-enriquecimento-ambiental-2026-12-26/banners/51-enriquecimento-tatil-lamber-web.jpg
-enriquecimento-ambiental-2026-12-26/banners/52-enriquecimento-destrutivo-web.jpg
-enriquecimento-ambiental-2026-12-26/banners/53-enriquecimento-roer-web.jpg
-
-=== conteudo-rico-landings-2026-12-26/html-pronto/MAPA-APLICACAO.md ===
-# Mapa de aplicação — número → URL → HTML → banner (26/12/2026)
-
-Para a subida não confundir tema: cada fragmento entra no miolo da URL do mesmo número/tema, com o banner do mesmo número no topo. Nada publicado nesta etapa.
-
-| Nº | URL atual | Fragmento HTML | Banner correspondente | Estado do banner |
-|---|---|---|---|---|
-| 01 | https://funcionaldog.com.br/ansiedade-separacao-caes/ | fragmentos/01-ansiedade-separacao-caes.html | banner 01 | já no ar (não mexer) |
-| 02 | https://funcionaldog.com.br/cachorro-destroi-tudo-sozinho/ | fragmentos/02-cachorro-destroi-tudo-sozinho.html | banner 02 | já no ar (não mexer) |
-| 03 | https://funcionaldog.com.br/spitz-apego-sem-treino-de-ausencia/ | fragmentos/03-spitz-apego-sem-treino-de-ausencia.html | banner 03 | já no ar (não mexer) |
-| 04 | https://funcionaldog.com.br/corgi-nao-e-agressivo/ | fragmentos/04-corgi-nao-e-agressivo.html | banner 04 | já no ar (não mexer) |
-| 05 | https://funcionaldog.com.br/cauda-cortada-e-imposto/ | fragmentos/05-cauda-cortada-e-imposto.html | banner 05 | já no ar (não mexer) |
-| 06 | https://funcionaldog.com.br/cachorro-reativo/ | fragmentos/06-cachorro-reativo.html | banner 06 | já no ar (não mexer) |
-| 07 | https://funcionaldog.com.br/cachorro-agressivo/ | fragmentos/07-cachorro-agressivo.html | banner 07 | já no ar (não mexer) |
-| 08 | https://funcionaldog.com.br/cachorro-puxa-a-guia/ | fragmentos/08-cachorro-puxa-a-guia.html | banner 08 | já no ar (não mexer) |
-| 09 | https://funcionaldog.com.br/cachorro-late-para-outros-caes/ | fragmentos/09-cachorro-late-para-outros-caes.html | banner 09 | já no ar (não mexer) |
-| 10 | https://funcionaldog.com.br/cachorro-pula-nas-visitas/ | fragmentos/10-cachorro-pula-nas-visitas.html | banner 10 | já no ar (não mexer) |
-| 11 | https://funcionaldog.com.br/cachorro-medo-fogos-trovao/ | fragmentos/11-cachorro-medo-fogos-trovao.html | banner 11 | já no ar (não mexer) |
-| 12 | https://funcionaldog.com.br/filhote-mordendo/ | fragmentos/12-filhote-mordendo.html | banner 12 | já no ar (não mexer) |
-| 13 | https://funcionaldog.com.br/socializacao-de-filhote/ | fragmentos/13-socializacao-de-filhote.html | banner 13 | já no ar (não mexer) |
-| 14 | https://funcionaldog.com.br/xixi-filhote-lugar-certo/ | fragmentos/14-xixi-filhote-lugar-certo.html | banner 14 | já no ar (não mexer) |
-| 15 | https://funcionaldog.com.br/xixi-na-cama-nao-e-dominancia/ | fragmentos/15-xixi-na-cama-nao-e-dominancia.html | banner 15 | já no ar (não mexer) |
-| 16 | https://funcionaldog.com.br/spitz-xixi-bexiga-pequena/ | fragmentos/16-spitz-xixi-bexiga-pequena.html | banner 16 | já no ar (não mexer) |
-| 17 | https://funcionaldog.com.br/spitz-latido-de-plantao/ | fragmentos/17-spitz-latido-de-plantao.html | banner 17 | IA aprovado por Vilmar, subindo |
-| 18 | https://funcionaldog.com.br/coprofagia/ | fragmentos/18-coprofagia.html | banner 18 | IA aprovado por Vilmar, subindo |
-| 19 | https://funcionaldog.com.br/cachorro-guarda-comida-brinquedo/ | fragmentos/19-cachorro-guarda-comida-brinquedo.html | banner 19 | IA aprovado por Vilmar, subindo |
-| 20 | https://funcionaldog.com.br/cachorro-nao-vem-quando-chama/ | fragmentos/20-cachorro-nao-vem-quando-chama.html | banner 20 | IA aprovado por Vilmar, subindo |
-| 21 | https://funcionaldog.com.br/cachorro-medo-pessoas-rua/ | fragmentos/21-cachorro-medo-pessoas-rua.html | banner 21 | IA aprovado por Vilmar, subindo |
-| 22 | https://funcionaldog.com.br/cachorro-medo-veterinario-banho/ | fragmentos/22-cachorro-medo-veterinario-banho.html | banner 22 | IA aprovado por Vilmar, subindo |
-| 23 | https://funcionaldog.com.br/cachorro-em-apartamento/ | fragmentos/23-cachorro-em-apartamento.html | banner 23 | IA aprovado por Vilmar, subindo |
-| 24 | https://funcionaldog.com.br/cachorro-adolescente-desobediente/ | fragmentos/24-cachorro-adolescente-desobediente.html | banner 24 | fora da folha IA (24/29/30 foto recente; 38/40/41 tema fraco) — aguardando decisão |
-| 25 | https://funcionaldog.com.br/cachorro-come-objetos-lambe-patas/ | fragmentos/25-cachorro-come-objetos-lambe-patas.html | banner 25 | IA aprovado por Vilmar, subindo |
-| 26 | https://funcionaldog.com.br/cachorro-depois-bebe-mudanca/ | fragmentos/26-cachorro-depois-bebe-mudanca.html | banner 26 | IA aprovado por Vilmar, subindo |
-| 27 | https://funcionaldog.com.br/cachorro-focinho-curto-respira/ | fragmentos/27-cachorro-focinho-curto-respira.html | banner 27 | IA aprovado por Vilmar, subindo |
-| 28 | https://funcionaldog.com.br/cachorro-idoso-xixi-fora-do-lugar/ | fragmentos/28-cachorro-idoso-xixi-fora-do-lugar.html | banner 28 | IA aprovado por Vilmar, subindo |
-| 29 | https://funcionaldog.com.br/cachorro-marcando-territorio-em-casa/ | fragmentos/29-cachorro-marcando-territorio-em-casa.html | banner 29 | fora da folha IA (24/29/30 foto recente; 38/40/41 tema fraco) — aguardando decisão |
-| 30 | https://funcionaldog.com.br/cachorros-mesma-casa-brigando/ | fragmentos/30-cachorros-mesma-casa-brigando.html | banner 30 | fora da folha IA (24/29/30 foto recente; 38/40/41 tema fraco) — aguardando decisão |
-| 31 | https://funcionaldog.com.br/cinco-problemas-ao-mesmo-tempo/ | fragmentos/31-cinco-problemas-ao-mesmo-tempo.html | banner 31 | IA aprovado por Vilmar, subindo |
-| 32 | https://funcionaldog.com.br/como-adestrar-cachorro/ | fragmentos/32-como-adestrar-cachorro.html | banner 32 | IA aprovado por Vilmar, subindo |
-| 33 | https://funcionaldog.com.br/comportamentos-de-deslocamento-em-caes/ | fragmentos/33-comportamentos-de-deslocamento-em-caes.html | banner 33 | IA aprovado por Vilmar, subindo |
-| 34 | https://funcionaldog.com.br/faro-subestimado/ | fragmentos/34-faro-subestimado.html | banner 34 | IA aprovado por Vilmar, subindo |
-| 35 | https://funcionaldog.com.br/limpeza-que-confunde-o-cao/ | fragmentos/35-limpeza-que-confunde-o-cao.html | banner 35 | IA aprovado por Vilmar, subindo |
-| 36 | https://funcionaldog.com.br/superficie-aprendida-desamparo-aprendido/ | fragmentos/36-superficie-aprendida-desamparo-aprendid
-
-=== conteudo-rico-landings-2026-12-26/html-pronto/AUDITORIA-CONVERSAO.md ===
-# Auditoria de conversão — Markdown aprovado → HTML pronto (26/12/2026)
-
-Conversão por `converter.py` nesta pasta. Elemento a elemento: frontmatter vira comentário de aplicação (title/description/slug); `#`→`<h1>`, `##`→`<h2>`, `###`→`<h3>`; parágrafo→`<p>`; lista `-`→`<ul><li>`; lista numerada→`<ol><li>`; citação→`<blockquote>`; tabela Markdown→`<table>`; `**x**`→`<strong>`; `*x*`→`<em>`; `[texto](url)`→`<a href>`; seção Referências→`<details><summary>Referências</summary>` recolhida no fim; perguntas frequentes preservadas embaixo, incluindo a curta da avaliação. Onde não havia “Continue lendo”, cartões de navegação foram gerados de temas relacionados (navegação, não conteúdo; excluídos da contagem de palavras). Nenhum texto foi enxugado, resumido ou trocado por molde.
-
-## Totais
-
-- Páginas convertidas: 48
-- Palavras Markdown (sem frontmatter): 60419
-- Palavras HTML (sem comentários e sem cartões Continue lendo): 60213
-- Diferença total: -206 (marcação/símbolos; ver página a página)
-- “avaliação funcional”: 50 (53 prévias com FAQ curta seria 53; aqui 48 páginas: FAQ curta 48 + home início + página de preço)
-- “avaliação presencial”: 0
-- “preço sob consulta/sob consulta”: 0
-- Slogan “Diagnóstico antes da solução, sem culpa”: 0
-- “Fonte do tema” fora das referências: 0
-- Assinatura repetida no corpo: 0
-- Páginas com H1 único: 48/48
-- Frases de conteúdo ≥8 palavras repetidas entre páginas (fora referências e navegação): 4
-  - páginas [25, 26, 27, 28, 29, 30, 32]: “manual of clinical behavioral medicine for dogs and cats…”
-  - páginas [25, 28, 31]: “pain and problem behavior in cats and dogs…”
-  - páginas [25, 31]: “problemhund och hundproblem obra sobre psicologia canina e causas do comportamento problemático…”
-  - páginas [26, 28, 29]: “behavior problems of the dog and cat 3ª ed…”
-
-## Página a página
-
-| Nº | Slug | Palavras MD | Palavras HTML | Dif. | aval. func. | FAQ curta | Continue lendo gerado |
-|---|---|---|---|---|---|---|---|
-| 01 | ansiedade-separacao-caes | 1881 | 1874 | -7 | 1 | 1 | já existia |
-| 02 | cachorro-destroi-tudo-sozinho | 1719 | 1715 | -4 | 1 | 1 | já existia |
-| 03 | spitz-apego-sem-treino-de-ausencia | 1597 | 1590 | -7 | 1 | 1 | já existia |
-| 04 | corgi-nao-e-agressivo | 1664 | 1662 | -2 | 1 | 1 | já existia |
-| 05 | cauda-cortada-e-imposto | 1322 | 1317 | -5 | 1 | 1 | já existia |
-| 06 | cachorro-reativo | 1814 | 1810 | -4 | 1 | 1 | já existia |
-| 07 | cachorro-agressivo | 1720 | 1717 | -3 | 1 | 1 | já existia |
-| 08 | cachorro-puxa-a-guia | 1667 | 1664 | -3 | 1 | 1 | já existia |
-| 09 | cachorro-late-para-outros-caes | 1401 | 1400 | -1 | 1 | 1 | sim |
-| 10 | cachorro-pula-nas-visitas | 1438 | 1436 | -2 | 1 | 1 | sim |
-| 11 | cachorro-medo-fogos-trovao | 1332 | 1331 | -1 | 1 | 1 | sim |
-| 12 | filhote-mordendo | 1339 | 1339 | +0 | 1 | 1 | sim |
-| 13 | socializacao-de-filhote | 1448 | 1447 | -1 | 1 | 1 | sim |
-| 14 | xixi-filhote-lugar-certo | 1530 | 1530 | +0 | 1 | 1 | sim |
-| 15 | xixi-na-cama-nao-e-dominancia | 1721 | 1717 | -4 | 1 | 1 | sim |
-| 16 | spitz-xixi-bexiga-pequena | 1519 | 1520 | +1 | 1 | 1 | sim |
-| 17 | spitz-latido-de-plantao | 1123 | 1123 | +0 | 1 | 1 | sim |
-| 18 | coprofagia | 1080 | 1081 | +1 | 1 | 1 | sim |
-| 19 | cachorro-guarda-comida-brinquedo | 968 | 967 | -1 | 1 | 1 | sim |
-| 20 | cachorro-nao-vem-quando-chama | 1047 | 1044 | -3 | 1 | 1 | sim |
-| 21 | cachorro-medo-pessoas-rua | 1014 | 1012 | -2 | 1 | 1 | sim |
-| 22 | cachorro-medo-veterinario-banho | 989 | 988 | -1 | 1 | 1 | sim |
-| 23 | cachorro-em-apartamento | 1061 | 1059 | -2 | 1 | 1 | sim |
-| 24 | cachorro-adolescente-desobediente | 1047 | 1046 | -1 | 1 | 1 | sim |
-| 25 | cachorro-come-objetos-lambe-patas | 1423 | 1413 | -10 | 1 | 1 | sim |
-| 26 | cachorro-depois-bebe-mudanca | 1483 | 1478 | -5 | 1 | 1 | sim |
-| 27 | cachorro-focinho-curto-respira | 1293 | 1281 | -12 | 1 | 1 | sim |
-| 28 | cachorro-idoso-xixi-fora-do-lugar | 1452 | 1447 | -5 | 1 | 1 | sim |
-| 29 | cachorro-marcando-territorio-em-casa | 1570 | 1560 | -10 | 1 | 1 | sim |
-| 30 | cachorros-mesma-casa-brigando | 1622 | 1612 | -10 | 1 | 1 | sim |
-| 31 | cinco-problemas-ao-mesmo-tempo | 1444 | 1434 | -10 | 1 | 1 | sim |
-| 32 | como-adestrar-cachorro | 1824 | 1820 | -4 | 1 | 1 | sim |
-| 33 | comportamentos-de-deslocamento-em-caes | 937 | 925 | -12 | 1 | 1 | sim |
-| 34 | faro-subestimado | 952 | 942 | -10 | 1 | 1 | sim |
-| 35 | limpeza-que-confunde-o-cao | 1074 | 1064 | -10 | 1 | 1 | sim |
-| 36 | superficie-aprendida-desamparo-aprendido | 1089 | 1082 | -7 | 1 | 1 | sim |
-| 37 | adestrador-de-caes-preco | 929 | 914 | -15 | 2 | 1 | sim |
-| 38 | cartao | 539 | 531 | -8 | 1 | 1 | sim |
-| 39 | casinha | 962 | 956 | -6 | 1 | 1 | sim |
-| 40 | imprensa | 899 | 899 | +0 | 1 | 1 | sim |
-| 41 | vilmar-jose | 690 | 689 | -1 | 1 | 1 | sim |
-| 42 | (home) | 502 | 502 | +0 | 2 | 1 | sim |
-| 43 | casos-de-sucesso | 559 | 558 | -1 | 1 | 1 | sim |
-| 44 | depoimentos-adestradores | 595 | 594 | -1 | 1 | 1 | sim |
-| 45 | educacao-de-filhotes-em-brasilia | 1198 | 1194 | -4 | 1 | 1 | sim |
-| 46 | cachorro-excitado-ou-feliz | 1138 | 1136 | -2 | 1 | 1 | sim |
-| 47 | meu-nome-nao-e-desce-dai | 1254 | 1251 | -3 | 1 | 1 | sim |
-| 48 | uso-correto-cabresto-peitoral-coleira | 1550 | 1542 | -8 | 1 | 1 | sim |
-
-## Correção 26/12/2026 22h08 — "avaliação presencial" zerada (ordem de Vilmar)
-
-Vilmar ordenou tirar avaliação de todas as páginas: só explicação no começo da home (42) e a pergunta curta nas perguntas frequentes embaixo de todas. Edição feita nas prévias Markdown e fragmentos regenerados por `converter.py`; nada publicado.
-
-- "avaliação presencial": 14 → **0** nas prévias e **0** nos fragmentos (páginas 06, 07, 09, 10, 11, 16, 19, 24, 25, 29, 31, 32, 34, 36 reescritas com redação própria do tema: leitura do caso em casa, observação da rotina/passeio, mapa do passeio, calibragem pela reação do cão etc., sem promessa e mantendo aviso de segurança/veterinário).
-- Chamadas equivalentes também removidas: 36 substituições no total, incluindo "avaliaç
-
-FRAGMENTOS 48 [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48]
-01 /ansiedade-separacao-caes/ path=ansiedade-separacao-caes/index.html existe=True sitemap=True bytes=18875 palavras=1822 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/01-ansiedade-separacao-caes.html fragbytes=12423 fragpalavras=1802 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:5068 hero:4550 card:5333 continue:7882 search:8197 faq:16627 refs:17367 footer:17603 mainfim:17595 whats:3939 grid:8487
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /ansiedade-separacao-caes/01-ansiedade-separacao-caes-v2-web.jpg | /assets/fotos/foto-81-04-cavalier-elevador.jpg | /assets/betinha-publicidade.png
-  title Ansiedade por separação em cães em Brasília | Funcionaldog®
-  comentario aplicacao: numero=01 slug=/ansiedade-separacao-caes/ title=Ansiedade por separação em cães em Brasília | Funcionaldog® description=Seu cão sofre quando você sai do apartamento? Entenda a diferença entre ansiedade por separação e fobia de isolamento, os sinais no corpo e o primeiro passo seguro.
-02 /cachorro-destroi-tudo-sozinho/ path=cachorro-destroi-tudo-sozinho/index.html existe=True sitemap=True bytes=19326 palavras=1939 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/02-cachorro-destroi-tudo-sozinho.html fragbytes=11475 fragpalavras=1652 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4263 hero:4450 card:5000 continue:8405 search:8717 faq:17147 refs:17887 footer:18054 mainfim:18046 whats:3931 grid:9007
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/02-cachorro-destroi-tudo-sozinho-v3-web.jpg | /assets/fotos/foto-80-03-maltese-branco.jpg | /assets/betinha-publicidade.png
-  title Cachorro destrói tudo sozinho em Brasília | Funcionaldog®
-  comentario aplicacao: numero=02 slug=/cachorro-destroi-tudo-sozinho/ title=Cachorro destrói tudo sozinho em Brasília | Funcionaldog® description=Sofá aberto, porta arranhada, chinelo em pedaços: entenda as quatro causas mais comuns da destruição na ausência e como separar pânico de tédio no seu apartamento.
-03 /spitz-apego-sem-treino-de-ausencia/ path=spitz-apego-sem-treino-de-ausencia/index.html existe=True sitemap=True bytes=17849 palavras=1669 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/03-spitz-apego-sem-treino-de-ausencia.html fragbytes=10275 fragpalavras=1536 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4554 hero:4294 card:4828 continue:6530 search:6835 faq:15265 refs:16005 footer:16577 mainfim:16569 whats:3953 grid:7125
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/03-spitz-apego-web.jpg | /assets/betinha-publicidade.png
-  title Spitz grudado em Brasília: apego e ausência | Funcionaldog®
-  comentario aplicacao: numero=03 slug=/spitz-apego-sem-treino-de-ausencia/ title=Spitz grudado em Brasília: apego e ausência | Funcionaldog® description=Seu Spitz segue você pela casa inteira e sofre quando você sai? Vínculo não é defeito: independência se ensina em microtempos, sem quebrar a relação.
-04 /corgi-nao-e-agressivo/ path=corgi-nao-e-agressivo/index.html existe=True sitemap=True bytes=19454 palavras=1913 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/04-corgi-nao-e-agressivo.html fragbytes=11264 fragpalavras=1626 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4799 hero:4508 card:- continue:8499 search:8780 faq:17210 refs:17950 footer:18182 mainfim:18174 whats:3898 grid:9070
-  classes brand continue eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /corgi-nao-e-agressivo/04-corgi-nao-e-agressivo-web.jpg | /assets/fotos/foto-6-palco-groomer-on-auditorio.jpg | /assets/betinha-publicidade.png
-  title Corgi beliscando calcanhar em Brasília | Funcionaldog®
-  comentario aplicacao: numero=04 slug=/corgi-nao-e-agressivo/ title=Corgi beliscando calcanhar em Brasília | Funcionaldog® description=Seu Corgi belisca calcanhar de criança que corre? Isso costuma ser pastoreio, não agressividade — aprenda a separar função, guarda de recurso, medo, dor e risco real.
-05 /cauda-cortada-e-imposto/ path=cauda-cortada-e-imposto/index.html existe=True sitemap=True bytes=17395 palavras=1587 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/05-cauda-cortada-e-imposto.html fragbytes=8434 fragpalavras=1286 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4872 hero:4499 card:5151 continue:6325 search:6579 faq:15009 refs:15749 footer:16123 mainfim:16115 whats:3922 grid:6869
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cauda-cortada-e-imposto/05-cauda-cortada-e-imposto-v3-web.jpg | /assets/fotos/foto-92-15-filme-jack-russell-2017.jpg | /assets/betinha-publicidade.png
-  title Cauda cortada e imposto: a história | Funcionaldog® Brasília
-  comentario aplicacao: numero=05 slug=/cauda-cortada-e-imposto/ title=Cauda cortada e imposto: a história | Funcionaldog® Brasília description=Por que tantos cães de trabalho têm a cauda cortada? A história do imposto britânico de 1796, contada sem exagero, e o que ela ensina para decidir hoje.
-06 /cachorro-reativo/ path=cachorro-reativo/index.html existe=True sitemap=True bytes=19437 palavras=1938 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/06-cachorro-reativo.html fragbytes=11900 fragpalavras=1742 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4813 hero:4484 card:- continue:8456 search:8794 faq:17224 refs:17964 footer:18165 mainfim:18157 whats:3913 grid:9084
-  classes brand continue eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-reativo/06-cachorro-reativo-v3-web.jpg | /assets/fotos/foto-124-figuracao-vilmar-polo-funcionaldog-1.jpg | /assets/betinha-publicidade.png
-  title Cachorro reativo em Brasília: late e avança | Funcionaldog®
-  comentario aplicacao: numero=06 slug=/cachorro-reativo/ title=Cachorro reativo em Brasília: late e avança | Funcionaldog® description=Seu cão trava, late e pula na guia ao ver outro cão? Reatividade não é desobediência nem dominância: entenda o limiar, o balde de estímulos e o caminho da distância.
-07 /cachorro-agressivo/ path=cachorro-agressivo/index.html existe=True sitemap=True bytes=19394 palavras=1918 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/07-cachorro-agressivo.html fragbytes=11487 fragpalavras=1639 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4940 hero:4554 card:- continue:8433 search:8771 faq:17201 refs:17941 footer:18122 mainfim:18114 whats:3912 grid:9061
-  classes brand continue eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-agressivo/07-cachorro-agressivo-v2-web.jpg?v=1 | /assets/fotos/foto-123-figuracao-bulldog-campeiro-vilmar.jpg | /assets/betinha-publicidade.png
-  title Cachorro agressivo em Brasília: o que fazer | Funcionaldog®
-  comentario aplicacao: numero=07 slug=/cachorro-agressivo/ title=Cachorro agressivo em Brasília: o que fazer | Funcionaldog® description=Ele rosna ou já mordeu? Agressividade é sintoma — medo, dor, insegurança ou frustração. Orientação de segurança para hoje e leitura das funções, sem receita pronta.
-08 /cachorro-puxa-a-guia/ path=cachorro-puxa-a-guia/index.html existe=True sitemap=True bytes=19433 palavras=1969 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/08-cachorro-puxa-a-guia.html fragbytes=10630 fragpalavras=1628 fragh1=1 fragcontinue=False fragfaq=True fragrefs=True
-  pos foto:4777 hero:4479 card:5023 continue:8336 search:8647 faq:17077 refs:17817 footer:18161 mainfim:18153 whats:3928 grid:8937
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-puxa-a-guia/08-cachorro-puxa-guia-web.jpg | /assets/fotos/foto-51-browser-download-20261224T020228.891254581Z-4-IMG-20181016-WA0004.jpg | /assets/betinha-publicidade.png
-  title Cachorro puxa a guia em Brasília: como ensinar | Funcionaldog®
-  comentario aplicacao: numero=08 slug=/cachorro-puxa-a-guia/ title=Cachorro puxa a guia em Brasília: como ensinar | Funcionaldog® description=Guia frouxa não é talento, é treino: entenda por que puxar funciona para o seu cão e aprenda a regra simples que devolve o passeio para vocês dois.
-09 /cachorro-late-para-outros-caes/ path=cachorro-late-para-outros-caes/index.html existe=True sitemap=True bytes=19274 palavras=1932 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/09-cachorro-late-para-outros-caes.html fragbytes=9231 fragpalavras=1400 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4988 hero:4551 card:5196 continue:8360 search:8665 faq:17095 refs:17835 footer:18002 mainfim:17994 whats:3937 grid:8955
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-late-para-outros-caes/09-cachorro-late-outros-v2-web.jpg?v=1 | /assets/experience-2018.jpg | /assets/betinha-publicidade.png
-  title Cachorro late para outros cães em Brasília | Funcionaldog®
-  comentario aplicacao: numero=09 slug=/cachorro-late-para-outros-caes/ title=Cachorro late para outros cães em Brasília | Funcionaldog® description=Virou a esquina, viu outro cão e o escândalo começa? Medo, frustração e excitação pedem planos diferentes. Diagnóstico antes da bronca, em Brasília.
-10 /cachorro-pula-nas-visitas/ path=cachorro-pula-nas-visitas/index.html existe=True sitemap=True bytes=16729 palavras=1482 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/10-cachorro-pula-nas-visitas.html fragbytes=9579 fragpalavras=1446 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4148 hero:4440 card:5027 continue:5545 search:5891 faq:14321 refs:15061 footer:15457 mainfim:15449 whats:3902 grid:6181
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-pula-nas-visitas/10-cachorro-pula-visitas-web.jpg | /assets/fotos/foto-90-13-palestra-terno.jpg | /assets/betinha-publicidade.png
-  title Cachorro pula nas visitas em Brasília | Funcionaldog®
-  comentario aplicacao: numero=10 slug=/cachorro-pula-nas-visitas/ title=Cachorro pula nas visitas em Brasília | Funcionaldog® description=A campainha toca e ele pula, arranha e morde a roupa da visita? Não é falta de amor: é excitação sem comportamento ensinado para a chegada.
-11 /cachorro-medo-fogos-trovao/ path=cachorro-medo-fogos-trovao/index.html existe=True sitemap=True bytes=16867 palavras=1495 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/11-cachorro-medo-fogos-trovao.html fragbytes=9025 fragpalavras=1341 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4195 hero:4487 card:5066 continue:5552 search:5854 faq:14284 refs:15024 footer:15595 mainfim:15587 whats:3949 grid:6144
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /cachorro-medo-fogos-trovao/11-cachorro-medo-fogos-web.jpg | /assets/fotos/foto-88-11-sheltie-jaqueta.jpg | /assets/betinha-publicidade.png
-  title Cachorro com medo de fogos e trovão em Brasília | Funcionaldog®
-  comentario aplicacao: numero=11 slug=/cachorro-medo-fogos-trovao/ title=Cachorro com medo de fogos e trovão em Brasília | Funcionaldog® description=Tremor, baba, tentativa de fugir e destruição não são manha. Preparo antes da crise, refúgio seguro e, em pânico, veterinário no plano.
-12 /filhote-mordendo/ path=filhote-mordendo/index.html existe=True sitemap=True bytes=19541 palavras=1983 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/12-filhote-mordendo.html fragbytes=9133 fragpalavras=1344 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4232 hero:4390 card:4954 continue:8604 search:8929 faq:17359 refs:18099 footer:18269 mainfim:18261 whats:3900 grid:9219
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/12-filhote-mordendo-web.jpg | /assets/fotos/foto-55-browser-download-20261210T132129.875037114Z-7-IMG-20170928-WA0034.jpg | /assets/betinha-publicidade.png
-  title Filhote mordendo em Brasília: o que fazer | Funcionaldog®
-  comentario aplicacao: numero=12 slug=/filhote-mordendo/ title=Filhote mordendo em Brasília: o que fazer | Funcionaldog® description=Mãos, pés, barra da calça e móveis na boca do filhote? Na imensa maioria dos casos não é agressividade: é desenvolvimento pedindo direção.
-13 /socializacao-de-filhote/ path=socializacao-de-filhote/index.html existe=True sitemap=True bytes=19112 palavras=1921 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/13-socializacao-de-filhote.html fragbytes=10090 fragpalavras=1449 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4232 hero:4367 card:4943 continue:8145 search:8469 faq:16899 refs:17639 footer:17840 mainfim:17832 whats:3900 grid:8759
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/13-socializacao-filhote-v3-web.jpg | /assets/fotos/foto-78-01-avaliacao-pinscher.jpg | /assets/betinha-publicidade.png
-  title Socialização de filhote em Brasília | Funcionaldog®
-  comentario aplicacao: numero=13 slug=/socializacao-de-filhote/ title=Socialização de filhote em Brasília | Funcionaldog® description=Entre as primeiras semanas de vida, o filhote arquiva o que é normal e o que é ameaça. Qualidade de experiência vale mais que quantidade de estímulo.
-14 /xixi-filhote-lugar-certo/ path=xixi-filhote-lugar-certo/index.html existe=True sitemap=True bytes=18955 palavras=1898 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/14-xixi-filhote-lugar-certo.html fragbytes=10303 fragpalavras=1512 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4304 hero:4439 card:5048 continue:8002 search:8344 faq:16774 refs:17514 footer:17683 mainfim:17675 whats:3972 grid:8634
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/14-xixi-filhote-web.jpg | /assets/fotos/foto-78-01-avaliacao-pinscher.jpg | /assets/betinha-publicidade.png
-  title Ensinar filhote a fazer xixi no lugar certo em Brasília | Funcionaldog®
-  comentario aplicacao: numero=14 slug=/xixi-filhote-lugar-certo/ title=Ensinar filhote a fazer xixi no lugar certo em Brasília | Funcionaldog® description=Ele já tende a se afastar do ninho para eliminar e fixa um local por volta das 9 semanas: quer acertar. Rotina, lugar certo e recompensa na hora.
-15 /xixi-na-cama-nao-e-dominancia/ path=xixi-na-cama-nao-e-dominancia/index.html existe=True sitemap=True bytes=17686 palavras=1647 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/15-xixi-na-cama-nao-e-dominancia.html fragbytes=11569 fragpalavras=1696 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4242 hero:4370 card:4967 continue:6509 search:6848 faq:15278 refs:16018 footer:16414 mainfim:16406 whats:3910 grid:7138
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/15-xixi-cama-web.jpg | /assets/fotos/foto-80-03-maltese-branco.jpg | /assets/betinha-publicidade.png
-  title Cachorro faz xixi na cama em Brasília | Funcionaldog®
-  comentario aplicacao: numero=15 slug=/xixi-na-cama-nao-e-dominancia/ title=Cachorro faz xixi na cama em Brasília | Funcionaldog® description=A resposta curta é não, não é dominância: cama e travesseiro concentram o cheiro da pessoa, ponto de maior vínculo da casa.
-16 /spitz-xixi-bexiga-pequena/ path=spitz-xixi-bexiga-pequena/index.html existe=True sitemap=True bytes=17630 palavras=1660 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/16-spitz-xixi-bexiga-pequena.html fragbytes=10260 fragpalavras=1510 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4588 hero:4271 card:4761 continue:6295 search:6633 faq:15063 refs:15803 footer:16358 mainfim:16350 whats:3930 grid:6923
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/16-spitz-xixi-v6-web.jpg | /assets/betinha-publicidade.png
-  title Spitz fazendo xixi fora do lugar em Brasília | Funcionaldog®
-  comentario aplicacao: numero=16 slug=/spitz-xixi-bexiga-pequena/ title=Spitz fazendo xixi fora do lugar em Brasília | Funcionaldog® description=Cão pequeno não segura como cão grande: oportunidade, função do lugar e alívio ensinam onde repetir. Causa médica se descarta antes do treino.
-17 /spitz-latido-de-plantao/ path=spitz-latido-de-plantao/index.html existe=True sitemap=True bytes=18027 palavras=1712 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/17-spitz-latido-de-plantao.html fragbytes=7622 fragpalavras=1111 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4572 hero:4251 card:4785 continue:6518 search:6757 faq:15187 refs:15927 footer:16755 mainfim:16747 whats:3910 grid:7047
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/17-spitz-latido-web.jpg | /assets/betinha-publicidade.png
-  title Spitz latindo em apartamento em Brasília | Funcionaldog®
-  comentario aplicacao: numero=17 slug=/spitz-latido-de-plantao/ title=(sem frontmatter) description=(sem frontmatter)
-18 /coprofagia/ path=coprofagia/index.html existe=True sitemap=True bytes=19285 palavras=1950 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/18-coprofagia.html fragbytes=7391 fragpalavras=1079 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4561 hero:4238 card:4707 continue:8377 search:8658 faq:17088 refs:17828 footer:18013 mainfim:18005 whats:3897 grid:8948
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/18-coprofagia-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro come cocô em Brasília: coprofagia | Funcionaldog®
-  comentario aplicacao: numero=18 slug=/coprofagia/ title=(sem frontmatter) description=(sem frontmatter)
-19 /cachorro-guarda-comida-brinquedo/ path=cachorro-guarda-comida-brinquedo/index.html existe=True sitemap=True bytes=16513 palavras=1479 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/19-cachorro-guarda-comida-brinquedo.html fragbytes=6699 fragpalavras=963 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4572 hero:4277 card:4724 continue:5222 search:5557 faq:13987 refs:14727 footer:15241 mainfim:15233 whats:3936 grid:5847
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/19-guarda-comida-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro rosna perto da comida em Brasília | Funcionaldog®
-  comentario aplicacao: numero=19 slug=/cachorro-guarda-comida-brinquedo/ title=(sem frontmatter) description=(sem frontmatter)
-20 /cachorro-nao-vem-quando-chama/ path=cachorro-nao-vem-quando-chama/index.html existe=True sitemap=True bytes=16479 palavras=1477 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/20-cachorro-nao-vem-quando-chama.html fragbytes=6886 fragpalavras=1040 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4549 hero:4272 card:4766 continue:5309 search:5616 faq:14046 refs:14786 footer:15207 mainfim:15199 whats:3931 grid:5906
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/20-nao-vem-quando-chama-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro não vem quando chama em Brasília | Funcionaldog®
-  comentario aplicacao: numero=20 slug=/cachorro-nao-vem-quando-chama/ title=(sem frontmatter) description=(sem frontmatter)
-21 /cachorro-medo-pessoas-rua/ path=cachorro-medo-pessoas-rua/index.html existe=True sitemap=True bytes=16459 palavras=1471 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/21-cachorro-medo-pessoas-rua.html fragbytes=7092 fragpalavras=1019 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4565 hero:4283 card:4777 continue:5231 search:5556 faq:13986 refs:14726 footer:15187 mainfim:15179 whats:3942 grid:5846
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/21-medo-de-pessoas-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro com medo de pessoas na rua em Brasília | Funcionaldog®
-  comentario aplicacao: numero=21 slug=/cachorro-medo-pessoas-rua/ title=(sem frontmatter) description=(sem frontmatter)
-22 /cachorro-medo-veterinario-banho/ path=cachorro-medo-veterinario-banho/index.html existe=True sitemap=True bytes=16562 palavras=1495 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/22-cachorro-medo-veterinario-banho.html fragbytes=7070 fragpalavras=995 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4628 hero:4320 card:4789 continue:5357 search:5673 faq:14103 refs:14843 footer:15290 mainfim:15282 whats:3979 grid:5963
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/22-medo-de-veterinario-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro com medo de veterinário e banho em Brasília | Funcionaldog®
-  comentario aplicacao: numero=22 slug=/cachorro-medo-veterinario-banho/ title=(sem frontmatter) description=(sem frontmatter)
-23 /cachorro-em-apartamento/ path=cachorro-em-apartamento/index.html existe=True sitemap=True bytes=19103 palavras=1912 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/23-cachorro-em-apartamento.html fragbytes=7557 fragpalavras=1064 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4527 hero:4231 card:4743 continue:7937 search:8261 faq:16691 refs:17431 footer:17831 mainfim:17823 whats:3890 grid:8551
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/23-cachorro-em-apartamento-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro em apartamento em Brasília | Funcionaldog®
-  comentario aplicacao: numero=23 slug=/cachorro-em-apartamento/ title=(sem frontmatter) description=(sem frontmatter)
-24 /cachorro-adolescente-desobediente/ path=cachorro-adolescente-desobediente/index.html existe=True sitemap=True bytes=16681 palavras=1482 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/24-cachorro-adolescente-desobediente.html fragbytes=7426 fragpalavras=1035 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4602 hero:4291 card:4884 continue:5469 search:5773 faq:14203 refs:14943 footer:15410 mainfim:15402 whats:3950 grid:6063
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/fotos/foto-87-10-golden-camiseta-laranja.jpg | /assets/betinha-publicidade.png
-  title Cachorro adolescente desobediente em Brasília | Funcionaldog®
-  comentario aplicacao: numero=24 slug=/cachorro-adolescente-desobediente/ title=(sem frontmatter) description=(sem frontmatter)
-25 /cachorro-come-objetos-lambe-patas/ path=cachorro-come-objetos-lambe-patas/index.html existe=True sitemap=True bytes=16605 palavras=1484 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/25-cachorro-come-objetos-lambe-patas.html fragbytes=9720 fragpalavras=1413 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4657 hero:4311 card:4873 continue:5353 search:5644 faq:14074 refs:14814 footer:15333 mainfim:15325 whats:3970 grid:5934
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/25-come-objetos-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro come objetos e lambe as patas em Brasília | Funcionaldog®
-  comentario aplicacao: numero=25 slug=/cachorro-come-objetos-lambe-patas/ title=(sem frontmatter) description=(sem frontmatter)
-26 /cachorro-depois-bebe-mudanca/ path=cachorro-depois-bebe-mudanca/index.html existe=True sitemap=True bytes=16491 palavras=1482 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/26-cachorro-depois-bebe-mudanca.html fragbytes=9897 fragpalavras=1478 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4598 hero:4307 card:4808 continue:5263 search:5595 faq:14025 refs:14765 footer:15219 mainfim:15211 whats:3966 grid:5885
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/26-depois-do-bebe-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro depois do bebê ou da mudança em Brasília | Funcionaldog®
-  comentario aplicacao: numero=26 slug=/cachorro-depois-bebe-mudanca/ title=(sem frontmatter) description=(sem frontmatter)
-27 /cachorro-focinho-curto-respira/ path=cachorro-focinho-curto-respira/index.html existe=True sitemap=True bytes=16415 palavras=1460 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/27-cachorro-focinho-curto-respira.html fragbytes=8882 fragpalavras=1288 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4613 hero:4328 card:4824 continue:5211 search:5492 faq:13922 refs:14662 footer:15143 mainfim:15135 whats:3987 grid:5782
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/27-focinho-curto-web.jpg | /assets/betinha-publicidade.png
-  title Cão de focinho curto em Brasília: respiração e calor | Funcionaldog®
-  comentario aplicacao: numero=27 slug=/cachorro-focinho-curto-respira/ title=(sem frontmatter) description=(sem frontmatter)
-28 /cachorro-idoso-xixi-fora-do-lugar/ path=cachorro-idoso-xixi-fora-do-lugar/index.html existe=True sitemap=True bytes=16612 palavras=1491 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/28-cachorro-idoso-xixi-fora-do-lugar.html fragbytes=9970 fragpalavras=1441 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4588 hero:4307 card:4810 continue:5415 search:5754 faq:14184 refs:14924 footer:15340 mainfim:15332 whats:3966 grid:6044
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/28-cachorro-idoso-xixi-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro idoso com xixi fora do lugar em Brasília | Funcionaldog®
-  comentario aplicacao: numero=28 slug=/cachorro-idoso-xixi-fora-do-lugar/ title=(sem frontmatter) description=(sem frontmatter)
-29 /cachorro-marcando-territorio-em-casa/ path=cachorro-marcando-territorio-em-casa/index.html existe=True sitemap=True bytes=16561 palavras=1478 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/29-cachorro-marcando-territorio-em-casa.html fragbytes=10484 fragpalavras=1544 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4619 hero:4314 card:4820 continue:5366 search:5704 faq:14134 refs:14874 footer:15290 mainfim:15282 whats:3973 grid:5994
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/fotos/foto-82-05-yorkie-vermelha.jpg | /assets/betinha-publicidade.png
-  title Cachorro marcando território em casa em Brasília | Funcionaldog®
-  comentario aplicacao: numero=29 slug=/cachorro-marcando-territorio-em-casa/ title=(sem frontmatter) description=(sem frontmatter)
-30 /cachorros-mesma-casa-brigando/ path=cachorros-mesma-casa-brigando/index.html existe=True sitemap=True bytes=16661 palavras=1493 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/30-cachorros-mesma-casa-brigando.html fragbytes=10708 fragpalavras=1594 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4551 hero:4279 card:4816 continue:5347 search:5694 faq:14124 refs:14864 footer:15390 mainfim:15382 whats:3938 grid:5984
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/fotos/foto-91-14-palestra-palco.jpg | /assets/betinha-publicidade.png
-  title Cachorros da mesma casa brigando em Brasília | Funcionaldog®
-  comentario aplicacao: numero=30 slug=/cachorros-mesma-casa-brigando/ title=(sem frontmatter) description=(sem frontmatter)
-31 /cinco-problemas-ao-mesmo-tempo/ path=cinco-problemas-ao-mesmo-tempo/index.html existe=True sitemap=True bytes=18191 palavras=1770 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/31-cinco-problemas-ao-mesmo-tempo.html fragbytes=9369 fragpalavras=1419 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4685 hero:4334 card:4846 continue:7184 search:7518 faq:15948 refs:16688 footer:16919 mainfim:16911 whats:3993 grid:7808
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/31-cinco-problemas-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro com vários problemas ao mesmo tempo em Brasília | Funcionaldog®
-  comentario aplicacao: numero=31 slug=/cinco-problemas-ao-mesmo-tempo/ title=(sem frontmatter) description=(sem frontmatter)
-32 /como-adestrar-cachorro/ path=como-adestrar-cachorro/index.html existe=True sitemap=True bytes=10377 palavras=1569 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/32-como-adestrar-cachorro.html fragbytes=11294 fragpalavras=1795 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:- hero:- card:- continue:- search:- faq:8970 refs:9688 footer:10199 mainfim:10191 whats:8911 grid:-
-  classes botao cartao destaque eyebrow marca papel referencias
-  imgs /assets/logo-funcionaldog.png | /assets/32-como-adestrar-cachorro-web.jpg
-  title Como eu adestro cães em Brasília | Funcionaldog®
-  comentario aplicacao: numero=32 slug=/como-adestrar-cachorro/ title=(sem frontmatter) description=(sem frontmatter)
-33 /comportamentos-de-deslocamento-em-caes/ path=comportamentos-de-deslocamento-em-caes/index.html existe=True sitemap=True bytes=19443 palavras=1893 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/33-comportamentos-de-deslocamento-em-caes.html fragbytes=6699 fragpalavras=940 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4672 hero:4326 card:4884 continue:8520 search:8773 faq:17203 refs:17943 footer:18171 mainfim:18163 whats:3985 grid:9063
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/33-deslocamento-web.jpg | /assets/betinha-publicidade.png
-  title Comportamentos de deslocamento em cães em Brasília | Funcionaldog®
-  comentario aplicacao: numero=33 slug=/comportamentos-de-deslocamento-em-caes/ title=(sem frontmatter) description=(sem frontmatter)
-34 /faro-subestimado/ path=faro-subestimado/index.html existe=True sitemap=True bytes=18659 palavras=1821 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/34-faro-subestimado.html fragbytes=6551 fragpalavras=937 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4657 hero:4269 card:4859 continue:7269 search:7536 faq:15966 refs:16706 footer:17387 mainfim:17379 whats:3928 grid:7826
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/34-faro-web.jpg | /assets/betinha-publicidade.png
-  title Faro do cachorro e felicidade canina em Brasília | Funcionaldog®
-  comentario aplicacao: numero=34 slug=/faro-subestimado/ title=(sem frontmatter) description=(sem frontmatter)
-35 /limpeza-que-confunde-o-cao/ path=limpeza-que-confunde-o-cao/index.html existe=True sitemap=True bytes=18015 palavras=1717 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/35-limpeza-que-confunde-o-cao.html fragbytes=7429 fragpalavras=1066 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4557 hero:4257 card:4774 continue:6747 search:7092 faq:15522 refs:16262 footer:16743 mainfim:16735 whats:3916 grid:7382
-  classes brand card continue cta eyebrow foto hero lead links molde-a prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/35-limpeza-web.jpg | /assets/betinha-publicidade.png
-  title Xixi fora do lugar e limpeza em Brasília | Funcionaldog®
-  comentario aplicacao: numero=35 slug=/limpeza-que-confunde-o-cao/ title=(sem frontmatter) description=(sem frontmatter)
-36 /superficie-aprendida-desamparo-aprendido/ path=superficie-aprendida-desamparo-aprendido/index.html existe=True sitemap=True bytes=21502 palavras=2289 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/36-superficie-aprendida-desamparo-aprendido.html fragbytes=7531 fragpalavras=1075 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4700 hero:4359 card:4917 continue:10524 search:10851 faq:19281 refs:20021 footer:20230 mainfim:20222 whats:4018 grid:11141
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/36-superficie-web.jpg | /assets/betinha-publicidade.png
-  title Adestramento sanitário em Brasília: superfície aprendida | Funcionaldog®
-  comentario aplicacao: numero=36 slug=/superficie-aprendida-desamparo-aprendido/ title=(sem frontmatter) description=(sem frontmatter)
-37 /adestrador-de-caes-preco/ path=adestrador-de-caes-preco/index.html existe=True sitemap=True bytes=18436 palavras=1849 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/37-adestrador-de-caes-preco.html fragbytes=6392 fragpalavras=936 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4594 hero:4274 card:4740 continue:7598 search:7867 faq:16297 refs:16958 footer:17164 mainfim:17156 whats:3933 grid:8157
-  classes brand card continue cta eyebrow foto hero lead links molde-b referencias search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/37-preco-web.jpg | /assets/betinha-publicidade.png
-  title Quanto custa adestrador de cães em Brasília? | Funcionaldog®
-  comentario aplicacao: numero=37 slug=/adestrador-de-caes-preco/ title=(sem frontmatter) description=(sem frontmatter)
-38 /cartao/ path=cartao/index.html existe=True sitemap=False bytes=16634 palavras=1552 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/38-cartao.html fragbytes=3902 fragpalavras=558 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4930 hero:4221 card:5140 continue:5905 search:6194 faq:14624 refs:- footer:15363 mainfim:15355 whats:3880 grid:6484
-  classes brand card continue cta eyebrow foto hero lead links molde-b search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/vilmar-recorte.png | /assets/betinha-publicidade.png
-  title Vilmar José · Funcionaldog® em Brasília — cartão
-  comentario aplicacao: numero=38 slug=/cartao/ title=(sem frontmatter) description=(sem frontmatter)
-39 /casinha/ path=casinha/index.html existe=True sitemap=True bytes=18727 palavras=1927 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/39-casinha.html fragbytes=6410 fragpalavras=953 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4606 hero:4252 card:5323 continue:8015 search:8286 faq:16716 refs:- footer:17455 mainfim:17447 whats:3911 grid:8576
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/39-casinha-web.jpg | /assets/betinha-publicidade.png
-  title Cachorro com medo de chuva e trovão em Brasília | Funcionaldog®
-  comentario aplicacao: numero=39 slug=/casinha/ title=(sem frontmatter) description=(sem frontmatter)
-40 /imprensa/ path=imprensa/index.html existe=True sitemap=True bytes=24860 palavras=2214 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/40-imprensa.html fragbytes=6401 fragpalavras=884 fragh1=1 fragcontinue=True fragfaq=True fragrefs=False
-  pos foto:4430 hero:4185 card:4916 continue:14114 search:14420 faq:22850 refs:- footer:23589 mainfim:23581 whats:3844 grid:14710
-  classes brand card continue cta eyebrow foto hero lead links molde-c prova search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/fotos/foto-52-browser-download-20261224T020340.858014403Z-5-IMG_20230816_111227.jpg | /assets/betinha-publicidade.png
-  title Vilmar José na imprensa | Funcionaldog® Brasília
-  comentario aplicacao: numero=40 slug=/imprensa/ title=(sem frontmatter) description=(sem frontmatter)
-41 /vilmar-jose/ path=vilmar-jose/index.html existe=True sitemap=True bytes=16402 palavras=1428 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/41-vilmar-jose.html fragbytes=4707 fragpalavras=701 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4710 hero:4321 card:5488 continue:5610 search:5875 faq:14305 refs:- footer:15044 mainfim:15036 whats:3980 grid:6165
-  classes brand card continue cta eyebrow foto hero links molde-a prova search ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/fotos/foto-86-09-macaco.jpg | /assets/fotos/foto-69-browser-download-20261219T180318.634540314Z-3-IMG_20230622_081924.jpg | /assets/betinha-publicidade.png
-  title Vilmar José — adestramento e comportamento canino em Brasília | Funcionaldog®
-  comentario aplicacao: numero=41 slug=/vilmar-jose/ title=(sem frontmatter) description=(sem frontmatter)
-42 / path=index.html existe=True sitemap=True bytes=18867 palavras=1602 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/42-home.html fragbytes=3785 fragpalavras=505 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:4345 hero:4332 card:5015 continue:16216 search:5622 faq:16689 refs:17429 footer:17595 mainfim:17587 whats:3964 grid:5132
-  classes brand button card continue cta eyebrow foto grid hero lead links molde-a prova referencias search selo-royal ticker top wm wrap
-  imgs /assets/logo-funcionaldog.png | /assets/selo-royal-canin-cantinho-v2.jpg | /assets/42-home-web.jpg | /assets/betinha-publicidade.png
-  title Adestramento e comportamento canino em Brasília | Funcionaldog®
-  comentario aplicacao: numero=42 slug=// title=(sem frontmatter) description=(sem frontmatter)
-43 /casos-de-sucesso/ path=casos-de-sucesso/index.html existe=True sitemap=True bytes=4980 palavras=389 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/43-casos-de-sucesso.html fragbytes=4068 fragpalavras=565 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:- card:1703 continue:- search:- faq:- refs:- footer:4283 mainfim:4275 whats:4072 grid:1681
-  classes card cta data grid logo
-  imgs /assets/logo-funcionaldog.png | /assets/43-casos-de-sucesso-web.jpg | /assets/casos/mariane-2025-04-04.jpg | /assets/casos/lais-xixi-2020.jpg
-  title Casos de clientes | Vilmar José, adestrador em Brasília
-  comentario aplicacao: numero=43 slug=/casos-de-sucesso/ title=(sem frontmatter) description=(sem frontmatter)
-44 /depoimentos-adestradores/ path=depoimentos-adestradores/index.html existe=True sitemap=True bytes=5619 palavras=449 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/44-depoimentos-adestradores.html fragbytes=4491 fragpalavras=597 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:- card:1933 continue:- search:- faq:5028 refs:- footer:5150 mainfim:5142 whats:4690 grid:1911
-  classes banner card cta data grid logo
-  imgs /assets/logo-funcionaldog.png | /assets/depoimentos/vilmar-mentorias-banner.jpg | /assets/depoimentos/marcio-ursino-nala-2020.jpg | /assets/depoimentos/matheus-zago-2019.jpg
-  title Profissionais que já passaram por nossas mentorias | Vilmar José, Brasília
-  comentario aplicacao: numero=44 slug=/depoimentos-adestradores/ title=(sem frontmatter) description=(sem frontmatter)
-45 /educacao-de-filhotes-em-brasilia/ path=educacao-de-filhotes-em-brasilia/index.html existe=True sitemap=True bytes=10584 palavras=1065 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/45-educacao-de-filhotes-em-brasilia.html fragbytes=8254 fragpalavras=1176 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:- card:8048 continue:- search:- faq:9618 refs:- footer:10295 mainfim:10287 whats:400 grid:-
-  classes card cta soco
-  imgs /assets/45-educacao-de-filhotes-em-brasilia-web.jpg
-  title Educação de filhotes em Brasília | Socialização protegida — Funcionaldog®
-  comentario aplicacao: numero=45 slug=/educacao-de-filhotes-em-brasilia/ title=(sem frontmatter) description=(sem frontmatter)
-46 /cachorro-excitado-ou-feliz/ path=cachorro-excitado-ou-feliz/index.html existe=True sitemap=True bytes=8584 palavras=850 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/46-cachorro-excitado-ou-feliz.html fragbytes=7815 fragpalavras=1119 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:- card:3816 continue:- search:- faq:8160 refs:- footer:8282 mainfim:8274 whats:3655 grid:-
-  classes card cta
-  imgs /assets/logo-funcionaldog.png | /assets/46-cachorro-excitado-ou-feliz-web.jpg
-  title Cachorro excitado ou feliz? Rabo abanando, carinho e apego seguro | Funcionaldog® Brasília
-  comentario aplicacao: numero=46 slug=/cachorro-excitado-ou-feliz/ title=(sem frontmatter) description=(sem frontmatter)
-47 /meu-nome-nao-e-desce-dai/ path=meu-nome-nao-e-desce-dai/index.html existe=True sitemap=True bytes=16159 palavras=1616 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/47-meu-nome-nao-e-desce-dai.html fragbytes=8466 fragpalavras=1239 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:8649 card:11882 continue:- search:- faq:15710 refs:- footer:15831 mainfim:15824 whats:9053 grid:11859
-  classes btn card grid hero loop note step
-  imgs /assets/logo-funcionaldog.png | /assets/47-meu-nome-nao-e-desce-dai-web.jpg | imagens/quieto.webp | imagens/solta-isso.webp
-  title Meu nome não é Desce Daí | Obediência e comportamento canino em Brasília
-  comentario aplicacao: numero=47 slug=/meu-nome-nao-e-desce-dai/ title=(sem frontmatter) description=(sem frontmatter)
-48 /uso-correto-cabresto-peitoral-coleira/ path=uso-correto-cabresto-peitoral-coleira/index.html existe=True sitemap=True bytes=27568 palavras=3124 h1=1 frag=conteudo-rico-landings-2026-12-26/html-pronto/fragmentos/48-uso-correto-cabresto-peitoral-coleira.html fragbytes=10028 fragpalavras=1531 fragh1=1 fragcontinue=True fragfaq=True fragrefs=True
-  pos foto:- hero:9455 card:26249 continue:- search:- faq:19341 refs:21403 footer:23752 mainfim:23743 whats:9053 grid:-
-  classes autor btn busca busca-wrap card chip chips cta destaque faq fontes grade hero kicker marca nav-in referencias sec
-  imgs assets/logo-funcionaldog.png | /assets/48-uso-correto-cabresto-peitoral-coleira-web.jpg | assets/google-cabresto-backup-1200x900.png | assets/02-cabresto-correto-passo-a-passo.png
-  title Cabresto para cachorro, peitoral antipuxão e backup: uso correto da guia e da coleira | Funcionaldog® Brasília
-  comentario aplicacao: numero=48 slug=/uso-correto-cabresto-peitoral-coleira/ title=(sem frontmatter) description=(sem frontmatter)
+fragmentos=48
+01 https://funcionaldog.com.br/ansiedade-separacao-caes/ palavras_antes=1822 palavras_depois=3141 frag_palavras=1802 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+02 https://funcionaldog.com.br/cachorro-destroi-tudo-sozinho/ palavras_antes=1939 palavras_depois=2989 frag_palavras=1652 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+03 https://funcionaldog.com.br/spitz-apego-sem-treino-de-ausencia/ palavras_antes=1669 palavras_depois=2872 frag_palavras=1536 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+04 https://funcionaldog.com.br/corgi-nao-e-agressivo/ palavras_antes=1913 palavras_depois=2962 frag_palavras=1626 banner=foto busca=True temas_home=False wa_antes=2 wa_depois=2
+05 https://funcionaldog.com.br/cauda-cortada-e-imposto/ palavras_antes=1587 palavras_depois=2621 frag_palavras=1286 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+06 https://funcionaldog.com.br/cachorro-reativo/ palavras_antes=1938 palavras_depois=3095 frag_palavras=1742 banner=foto busca=True temas_home=False wa_antes=2 wa_depois=2
+07 https://funcionaldog.com.br/cachorro-agressivo/ palavras_antes=1918 palavras_depois=2989 frag_palavras=1639 banner=foto busca=True temas_home=False wa_antes=2 wa_depois=2
+08 https://funcionaldog.com.br/cachorro-puxa-a-guia/ palavras_antes=1969 palavras_depois=2962 frag_palavras=1628 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+09 https://funcionaldog.com.br/cachorro-late-para-outros-caes/ palavras_antes=1932 palavras_depois=2736 frag_palavras=1400 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+10 https://funcionaldog.com.br/cachorro-pula-nas-visitas/ palavras_antes=1482 palavras_depois=2776 frag_palavras=1446 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+11 https://funcionaldog.com.br/cachorro-medo-fogos-trovao/ palavras_antes=1495 palavras_depois=2680 frag_palavras=1341 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+12 https://funcionaldog.com.br/filhote-mordendo/ palavras_antes=1983 palavras_depois=2678 frag_palavras=1344 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+13 https://funcionaldog.com.br/socializacao-de-filhote/ palavras_antes=1921 palavras_depois=2785 frag_palavras=1449 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+14 https://funcionaldog.com.br/xixi-filhote-lugar-certo/ palavras_antes=1898 palavras_depois=2854 frag_palavras=1512 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+15 https://funcionaldog.com.br/xixi-na-cama-nao-e-dominancia/ palavras_antes=1647 palavras_depois=3034 frag_palavras=1696 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+16 https://funcionaldog.com.br/spitz-xixi-bexiga-pequena/ palavras_antes=1660 palavras_depois=2844 frag_palavras=1510 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+17 https://funcionaldog.com.br/spitz-latido-de-plantao/ palavras_antes=1712 palavras_depois=2441 frag_palavras=1111 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+18 https://funcionaldog.com.br/coprofagia/ palavras_antes=1950 palavras_depois=2408 frag_palavras=1079 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+19 https://funcionaldog.com.br/cachorro-guarda-comida-brinquedo/ palavras_antes=1479 palavras_depois=2295 frag_palavras=963 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+20 https://funcionaldog.com.br/cachorro-nao-vem-quando-chama/ palavras_antes=1477 palavras_depois=2376 frag_palavras=1040 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+21 https://funcionaldog.com.br/cachorro-medo-pessoas-rua/ palavras_antes=1471 palavras_depois=2355 frag_palavras=1019 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+22 https://funcionaldog.com.br/cachorro-medo-veterinario-banho/ palavras_antes=1495 palavras_depois=2334 frag_palavras=995 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+23 https://funcionaldog.com.br/cachorro-em-apartamento/ palavras_antes=1912 palavras_depois=2391 frag_palavras=1064 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+24 https://funcionaldog.com.br/cachorro-adolescente-desobediente/ palavras_antes=1482 palavras_depois=2362 frag_palavras=1035 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+25 https://funcionaldog.com.br/cachorro-come-objetos-lambe-patas/ palavras_antes=1484 palavras_depois=2750 frag_palavras=1413 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+26 https://funcionaldog.com.br/cachorro-depois-bebe-mudanca/ palavras_antes=1482 palavras_depois=2819 frag_palavras=1478 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+27 https://funcionaldog.com.br/cachorro-focinho-curto-respira/ palavras_antes=1460 palavras_depois=2632 frag_palavras=1288 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+28 https://funcionaldog.com.br/cachorro-idoso-xixi-fora-do-lugar/ palavras_antes=1491 palavras_depois=2779 frag_palavras=1441 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+29 https://funcionaldog.com.br/cachorro-marcando-territorio-em-casa/ palavras_antes=1478 palavras_depois=2880 frag_palavras=1544 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+30 https://funcionaldog.com.br/cachorros-mesma-casa-brigando/ palavras_antes=1493 palavras_depois=2926 frag_palavras=1594 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+31 https://funcionaldog.com.br/cinco-problemas-ao-mesmo-tempo/ palavras_antes=1770 palavras_depois=2759 frag_palavras=1419 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+32 https://funcionaldog.com.br/como-adestrar-cachorro/ palavras_antes=1569 palavras_depois=2744 frag_palavras=1795 banner=SEM busca=False temas_home=False wa_antes=1 wa_depois=0
+33 https://funcionaldog.com.br/comportamentos-de-deslocamento-em-caes/ palavras_antes=1893 palavras_depois=2276 frag_palavras=940 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+34 https://funcionaldog.com.br/faro-subestimado/ palavras_antes=1821 palavras_depois=2269 frag_palavras=937 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+35 https://funcionaldog.com.br/limpeza-que-confunde-o-cao/ palavras_antes=1717 palavras_depois=2401 frag_palavras=1066 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+36 https://funcionaldog.com.br/superficie-aprendida-desamparo-aprendido/ palavras_antes=2289 palavras_depois=2410 frag_palavras=1075 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+37 https://funcionaldog.com.br/adestrador-de-caes-preco/ palavras_antes=1849 palavras_depois=2271 frag_palavras=936 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+38 https://funcionaldog.com.br/cartao/ palavras_antes=1552 palavras_depois=1895 frag_palavras=558 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+39 https://funcionaldog.com.br/casinha/ palavras_antes=1927 palavras_depois=2289 frag_palavras=953 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+40 https://funcionaldog.com.br/imprensa/ palavras_antes=2214 palavras_depois=2224 frag_palavras=884 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+41 https://funcionaldog.com.br/vilmar-jose/ palavras_antes=1428 palavras_depois=2064 frag_palavras=701 banner=foto busca=True temas_home=False wa_antes=4 wa_depois=3
+42 https://funcionaldog.com.br/ palavras_antes=1602 palavras_depois=1948 frag_palavras=505 banner=foto busca=True temas_home=False wa_antes=3 wa_depois=2
+43 https://funcionaldog.com.br/casos-de-sucesso/ palavras_antes=389 palavras_depois=888 frag_palavras=565 banner= busca=False temas_home=False wa_antes=1 wa_depois=0
+44 https://funcionaldog.com.br/depoimentos-adestradores/ palavras_antes=449 palavras_depois=918 frag_palavras=597 banner=SEM busca=False temas_home=False wa_antes=1 wa_depois=0
+45 https://funcionaldog.com.br/educacao-de-filhotes-em-brasilia/ palavras_antes=1065 palavras_depois=1688 frag_palavras=1176 banner=SEM busca=False temas_home=False wa_antes=2 wa_depois=1
+46 https://funcionaldog.com.br/cachorro-excitado-ou-feliz/ palavras_antes=850 palavras_depois=1573 frag_palavras=1119 banner=SEM busca=False temas_home=False wa_antes=2 wa_depois=1
+47 https://funcionaldog.com.br/meu-nome-nao-e-desce-dai/ palavras_antes=1616 palavras_depois=1912 frag_palavras=1239 banner=SEM busca=False temas_home=False wa_antes=2 wa_depois=0
+48 https://funcionaldog.com.br/uso-correto-cabresto-peitoral-coleira/ palavras_antes=3124 palavras_depois=3072 frag_palavras=1531 banner= busca=False temas_home=False wa_antes=3 wa_depois=2
+CONTAGEM48 preco sob consulta=0 
+CONTAGEM48 avaliacao presencial=0 
+CONTAGEM48 diagnostico antes da solucao=7 ansiedade-separacao-caes/index.html=1 cachorro-late-para-outros-caes/index.html=1 cachorro-nao-vem-quando-chama/index.html=1 como-adestrar-cachorro/index.html=2 index.html=1 uso-correto-cabresto-peitoral-coleira/index.html=1
+CONTAGEM48 fonte do tema=0 
+CONTAGEM48 avaliacao funcional=50 ansiedade-separacao-caes/index.html=1 cachorro-destroi-tudo-sozinho/index.html=1 spitz-apego-sem-treino-de-ausencia/index.html=1 corgi-nao-e-agressivo/index.html=1 cauda-cortada-e-imposto/index.html=1 cachorro-reativo/index.html=1 cachorro-agressivo/index.html=1 cachorro-puxa-a-guia/index.html=1 cachorro-late-para-outros-caes/index.html=1 cachorro-pula-nas-visitas/index.html=1 cachorro-medo-fogos-trovao/index.html=1 filhote-mordendo/index.html=1 socializacao-de-filhote/index.html=1 xixi-filhote-lugar-certo/index.html=1 xixi-na-cama-nao-e-dominancia/index.html=1 spitz-xixi-bexiga-pequena/index.html=1 spitz-latido-de-plantao/index.html=1 coprofagia/index.html=1 cachorro-guarda-comida-brinquedo/index.html=1 cachorro-nao-vem-quando-chama/index.html=1 cachorro-medo-pessoas-rua/index.html=1 cachorro-medo-veterinario-banho/index.html=1 cachorro-em-apartamento/index.html=1 cachorro-adolescente-desobediente/index.html=1 cachorro-come-objetos-lambe-patas/index.html=1 cachorro-depois-bebe-mudanca/index.html=1 cachorro-focinho-curto-respira/index.html=1 cachorro-idoso-xixi-fora-do-lugar/index.html=1 cachorro-marcando-territorio-em-casa/index.html=1 cachorros-mesma-casa-brigando/index.html=1 cinco-problemas-ao-mesmo-tempo/index.html=1 como-adestrar-cachorro/index.html=1 comportamentos-de-deslocamento-em-caes/index.html=1 faro-subestimado/index.html=1 limpeza-que-confunde-o-cao/index.html=1 superficie-aprendida-desamparo-aprendido/index.html=1 adestrador-de-caes-preco/index.html=2 cartao/index.html=1 casinha/index.html=1 imprensa/index.html=1 vilmar-jose/index.html=1 index.html=2 casos-de-sucesso/index.html=1 depoimentos-adestradores/index.html=1 educacao-de-filhotes-em-brasilia/index.html=1 cachorro-excitado-ou-feliz/index.html=1 meu-nome-nao-e-desce-dai/index.html=1 uso-correto-cabresto-peitoral-coleira/index.html=1
+CONTAGEM48 assinatura-corpo=0 
+titulos_unicos=48 descricoes_unicas=48
+ERROS_VALIDACAO=46
+ansiedade-separacao-caes/index.html texto do fragmento nao integral
+cachorro-destroi-tudo-sozinho/index.html texto do fragmento nao integral
+spitz-apego-sem-treino-de-ausencia/index.html texto do fragmento nao integral
+corgi-nao-e-agressivo/index.html texto do fragmento nao integral
+cauda-cortada-e-imposto/index.html texto do fragmento nao integral
+cachorro-reativo/index.html texto do fragmento nao integral
+cachorro-agressivo/index.html texto do fragmento nao integral
+cachorro-puxa-a-guia/index.html texto do fragmento nao integral
+cachorro-late-para-outros-caes/index.html texto do fragmento nao integral
+cachorro-pula-nas-visitas/index.html texto do fragmento nao integral
+cachorro-medo-fogos-trovao/index.html texto do fragmento nao integral
+filhote-mordendo/index.html texto do fragmento nao integral
+socializacao-de-filhote/index.html texto do fragmento nao integral
+xixi-filhote-lugar-certo/index.html texto do fragmento nao integral
+xixi-na-cama-nao-e-dominancia/index.html texto do fragmento nao integral
+spitz-xixi-bexiga-pequena/index.html texto do fragmento nao integral
+spitz-latido-de-plantao/index.html texto do fragmento nao integral
+spitz-latido-de-plantao/index.html link interno quebrado /spitz-grudado/
+coprofagia/index.html texto do fragmento nao integral
+coprofagia/index.html link interno quebrado /filhote-xixi-lugar-certo/
+cachorro-guarda-comida-brinquedo/index.html texto do fragmento nao integral
+cachorro-guarda-comida-brinquedo/index.html link interno quebrado /cachorro-depois-do-bebe/
+cachorro-nao-vem-quando-chama/index.html texto do fragmento nao integral
+cachorro-medo-pessoas-rua/index.html texto do fragmento nao integral
+cachorro-medo-veterinario-banho/index.html texto do fragmento nao integral
+cachorro-em-apartamento/index.html texto do fragmento nao integral
+cachorro-em-apartamento/index.html link interno quebrado /ansiedade-por-separacao/
+cachorro-adolescente-desobediente/index.html texto do fragmento nao integral
+cachorro-come-objetos-lambe-patas/index.html texto do fragmento nao integral
+cachorro-depois-bebe-mudanca/index.html texto do fragmento nao integral
+cachorro-focinho-curto-respira/index.html texto do fragmento nao integral
+cachorro-idoso-xixi-fora-do-lugar/index.html texto do fragmento nao integral
+cachorro-marcando-territorio-em-casa/index.html texto do fragmento nao integral
+cachorros-mesma-casa-brigando/index.html texto do fragmento nao integral
+cinco-problemas-ao-mesmo-tempo/index.html texto do fragmento nao integral
+comportamentos-de-deslocamento-em-caes/index.html texto do fragmento nao integral
+faro-subestimado/index.html texto do fragmento nao integral
+limpeza-que-confunde-o-cao/index.html texto do fragmento nao integral
+superficie-aprendida-desamparo-aprendido/index.html texto do fragmento nao integral
+adestrador-de-caes-preco/index.html texto do fragmento nao integral
+cartao/index.html texto do fragmento nao integral
+casinha/index.html texto do fragmento nao integral
+imprensa/index.html texto do fragmento nao integral
+vilmar-jose/index.html texto do fragmento nao integral
+index.html texto do fragmento nao integral
+uso-correto-cabresto-peitoral-coleira/index.html H1!=1
