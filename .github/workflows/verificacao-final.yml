@@ -1,0 +1,61 @@
+name: Verificacao final previa
+on:
+  push:
+    branches: [previa-correcoes-site]
+    paths: ['.github/workflows/verificacao-final.yml']
+permissions:
+  contents: write
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: previa-correcoes-site
+          fetch-depth: 0
+      - run: |
+          python3 - <<'PY'
+          import re,glob,html
+          files=sorted(glob.glob('**/*.html',recursive=True))
+          def txt(s):
+              s=re.sub(r'<script.*?</script>|<style.*?</style>',' ',s,flags=re.S|re.I)
+              return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).strip()
+          # fontes em lista ul/ol.refs restantes -> bloco recolhido no fim
+          changed=[]
+          for f in files:
+              s=open(f,encoding='utf-8').read(); orig=s
+              if 'class="referencias"' in s: continue
+              ms=list(re.finditer(r'<(?:ul|ol)\b[^>]*class="[^"]*refs[^"]*"[^>]*>(.*?)</(?:ul|ol)>',s,re.S|re.I))
+              if not ms: continue
+              lis=[]
+              for m in ms[::-1]:
+                  lis=re.findall(r'<li\b[^>]*>.*?</li>',m.group(1),re.S|re.I)+lis
+                  s=s[:m.start()]+s[m.end():]
+              lis2=''.join(re.sub(r'<li\b[^>]*>',f'<li id="ref-{i}">',li,count=1,flags=re.I) for i,li in enumerate(lis,1))
+              bloco=f'<section class="referencias"><details><summary>Referências</summary><ol>{lis2}</ol></details></section>'
+              pos=s.lower().rfind('</main>')
+              if pos<0: pos=s.lower().find('<footer')
+              s=s[:pos]+bloco+s[pos:]
+              open(f,'w',encoding='utf-8').write(s); changed.append(f)
+          print('FONTES_LISTA_MOVIDAS',changed)
+          for termo in ['Resumo do tema','Parkway','uma porquinho','Desde 2009','mais de 35 anos','Cobrar protege','Atualizado em']:
+              hits={f:txt(open(f,encoding='utf-8').read()).lower().count(termo.lower()) for f in files}
+              hits={k:v for k,v in hits.items() if v}
+              print('TERMO',termo,sum(hits.values()),hits)
+          print('COM_REFERENCIAS',sum(1 for f in files if 'class="referencias"' in open(f,encoding='utf-8').read()),'de',len(files))
+          print('PENDENTES_SEM_REFERENCIA',[f for f in files if 'class="referencias"' not in open(f,encoding='utf-8').read()])
+          home=open('index.html',encoding='utf-8').read()
+          m=re.search(r'<div class="links">(.*?)</div>',home,re.S|re.I)
+          hrefs=[h.strip('/') for h in re.findall(r'href="(/[^"]+/)"',m.group(1))]
+          landings=sorted(set(x.split('/')[0] for x in files if '/' in x))
+          print('HOME_CARTOES_UNICOS',len(set(hrefs)),'LANDINGS',len(landings),'FALTAM',[x for x in landings if x not in hrefs])
+          print('H1_POR_PAGINA_OK',all(len(re.findall(r'<h1\b',open(f,encoding='utf-8').read(),re.I))<=1 for f in files))
+          PY
+          git --no-pager log --oneline -12
+          git --no-pager diff --stat origin/main...HEAD | tail -5
+      - run: |
+          rm -f .github/workflows/verificacao-final.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git diff --cached --stat
+          if git diff --cached --quiet; then echo SEM_MUDANCAS; else git commit -m "Lote 1: fontes em lista para bloco recolhido de referencias (previa)"; git push origin HEAD:previa-correcoes-site; fi
