@@ -36,7 +36,7 @@ for f in files:
  for a,c in LINK.items(): s=s.replace('href="'+a+'"','href="'+c+'"')
  s=s.replace('>Como adestrar</a>','>Adestramento</a>').replace('>Contato</a>','>Vilmar José</a>')
  if rel in ('casos-de-sucesso/index.html','depoimentos-adestradores/index.html'):
-  s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos-adestradores/"',s,flags=re.I)
+  s=re.sub(r'<figcaption>[^<]*Foto de época[^<]*</figcaption>','',s,flags=re.I); s=re.sub(r'href="https?://(?:www\.)?(?:youtube\.com|youtu\.be|instagram\.com)[^"]*"','href="/depoimentos-adestradores/"',s,flags=re.I)
  block=''
  if before[rel]['busca'] and 'type="search"' not in s: block=extract(b)
  elif counts(s)['ticker']<before[rel]['ticker']: block=styles(b)
