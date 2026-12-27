@@ -1,13 +1,8 @@
 name: Lote 1 previa (auditar ou aplicar)
 on:
-  workflow_dispatch:
-    inputs:
-      modo:
-        description: auditar ou aplicar
-        required: true
-        default: auditar
-        type: choice
-        options: [auditar, aplicar]
+  push:
+    branches: [previa-correcoes-site]
+    paths: ['.github/workflows/lote1-previa.yml']
 permissions:
   contents: write
 jobs:
@@ -19,7 +14,7 @@ jobs:
           ref: previa-correcoes-site
       - name: Lote 1
         env:
-          MODO: ${{ inputs.modo }}
+          MODO: auditar
           REF: ${{ github.ref }}
         run: |
           python3 - <<'PY'
@@ -126,7 +121,9 @@ jobs:
           print('PENDENTES_SEM_REFERENCIA',pendentes)
           PY
       - name: Commit somente na previa
-        if: inputs.modo == 'aplicar'
+        if: env.MODO == 'aplicar'
+        env:
+          MODO: auditar
         run: |
           rm -f .github/workflows/lote1-previa.yml
           git config user.name "github-actions[bot]"
