@@ -1,0 +1,42 @@
+name: Restaurar casca nav rodape
+on:
+  workflow_dispatch:
+    inputs:
+      crawl:
+        description: 'Rodar crawl sitemap ao vivo apos deploy'
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths: ['scripts/restaurar-casca.py', '.github/workflows/restaurar-casca.yml']
+permissions:
+  contents: write
+concurrency:
+  group: restaurar-casca
+  cancel-in-progress: false
+jobs:
+  restaurar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restaurar casca e remover marcadores
+        run: python3 scripts/restaurar-casca.py | tee /tmp/casca.json
+      - name: Commit main se mudou
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          if git diff --cached --quiet; then echo 'sem mudancas'; else git commit -m 'urgente: restaura nav fixa, voltar-home, rodape selinhos; remove previas/lotes' && git push origin main; fi
+          git log -1 --oneline
+      - name: Auditoria autoridade
+        run: python3 scripts/auditar-autoridade.py
+      - name: Auditoria completa local
+        run: python3 scripts/auditar-completo.py --help || true; python3 scripts/auditar-completo.py
+      - name: Crawl sitemap ao vivo
+        if: ${{ inputs.crawl }}
+        run: python3 scripts/auditar-completo.py --crawl
