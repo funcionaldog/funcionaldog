@@ -46,7 +46,7 @@ for f in files:
  rel=str(f.relative_to(ROOT)); b='' if rel=='index.html' else base(rel); s=b or f.read_text(encoding='utf-8',errors='ignore'); before[rel]=counts(s)
  s=clean(s)
  s=re.sub(r'<footer\b[^>]*>.*?</footer>','',s,flags=re.I|re.S)
- s=casca.strip_authority(s); s=re.sub(r'<section id="fd-videos-home".*?</section>','',s,flags=re.S); s=fixlinks(s)
+ s=casca.strip_authority(s); s=re.sub(r'<section id="fd-videos-home".*?</section>','',s,flags=re.S); s=fixlinks(s);s=casca.strip_decisao(s)
  for _t,_i in (('header','fd-nav'),('style','fd-shell-style'),('div','fd-back')): s=balanced_remove(s,r'<('+_t+r')\b[^>]*id="'+_i+r'"[^>]*>')
  gal=''
  if rel=='casos-de-sucesso/index.html': gal,video_counts['casos']=gallery('casos','Vídeos de casos de clientes')
