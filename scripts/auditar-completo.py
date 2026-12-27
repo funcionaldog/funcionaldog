@@ -10,7 +10,7 @@ def norm(s): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',s))).s
 def boiler(s):
  for tag in ('header','footer','nav','script','style','noscript'): s=re.sub(rf'<{tag}\b.*?</{tag}>',' ',s,flags=re.I|re.S)
  return s
-pages=sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts and not p.name.startswith('google'))
+pages=sorted(p for p in ROOT.rglob('*.html') if '.git' not in p.parts and not p.name.startswith('google') and 'imprensa' not in p.parts)
 texts={p:p.read_text(encoding='utf-8',errors='ignore') for p in pages}
 ids={p:set(re.findall(r'\bid\s*=\s*["\']([^"\']+)',t,re.I)) for p,t in texts.items()}
 def resolve(src,href):

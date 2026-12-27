@@ -65,7 +65,7 @@ def main():
         path=urlparse(u).path.strip('/')
         published.append(ROOT/(path+'/index.html' if path else 'index.html'))
     files=sorted(set(published+list(ROOT.rglob('*.html'))))
-    files=[f for f in files if '.git' not in f.parts and f.exists() and 'casos-de-sucesso' not in str(f)]  # PAGINA-TRAVADA: nao reescrever casos
+    files=[f for f in files if '.git' not in f.parts and f.exists() and 'casos-de-sucesso' not in str(f) and 'imprensa' not in str(f)]  # PAGINA-TRAVADA: nao reescrever casos
     before={str(f.relative_to(ROOT)):counts(f.read_text(encoding='utf-8',errors='ignore')) for f in files}
     changed=[]; markers=0
     for f in files:
@@ -86,10 +86,10 @@ def main():
             s,n=re.subn(r'(<body[^>]*>)',lambda m:m.group(1)+extra,s,count=1,flags=re.I)
             if not n: s=extra+s
             s=s.replace('</body>',FOOTER+'</body>',1) if '</body>' in s else s+FOOTER
-            _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
+        _h=re.search(r'<h1\b.*?</h1>',orig,flags=re.I|re.S)
         if _h and '<h1' not in s.lower(): s=s.replace('</header>','</header>'+_h.group(0),1)
         s=fix_search(s)
-              if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
+        if s!=orig: f.write_text(s,encoding='utf-8'); changed.append(rel)
     after={}; problems=[]
     for f in files:
         rel=str(f.relative_to(ROOT)); s=f.read_text(encoding='utf-8',errors='ignore'); after[rel]=counts(s)

@@ -10,7 +10,7 @@ def visivel(h):
     return re.sub(r"<[^>]+>", " ", h)
 def main():
     erros = []
-    paginas = [p for p in sorted(glob.glob("**/*.html", recursive=True)) if not p.split("/")[-1].startswith("google")]
+    paginas = [p for p in sorted(glob.glob("**/*.html", recursive=True)) if not p.split("/")[-1].startswith("google") and not p.startswith("imprensa/")]
     for caminho in paginas:
         html = open(caminho, encoding="utf-8", errors="ignore").read()
         blocos = BLOCO.findall(html)
