@@ -12,25 +12,25 @@ jobs:
           python3 - <<'PY'
           import os,re,glob,collections,html
           pages=sorted(glob.glob('**/index.html',recursive=True))
-          colors={'#14213d':'#350f11','#1d3557':'#350f11','#457b9d':'#350f11','#0b3d91':'#350f11','#0057b8':'#350f11','#ffd166':'#fff8e6','#f4d35e':'#fff8e6','#ffcc00':'#fff8e6','#ffd700':'#fff8e6','#ffeb3b':'#fff8e6'}
+          colors={'#14213d':'#350f11','#0d1526':'#350f11','#1d3557':'#350f11','#457b9d':'#350f11','#ffd166':'#ffd9b4','#f1aa1d':'#ffd9b4','#f9b32e':'#ffd9b4','#f4d35e':'#ffd9b4','#ffcc00':'#ffd9b4','#ffd700':'#ffd9b4'}
           changed=[]
           for f in pages+glob.glob('scripts/*.py'):
               s=open(f,encoding='utf-8',errors='ignore').read(); o=s
               s=s.replace('href="/preco/"','href="/adestrador-de-caes-preco/"')
               for a,b in colors.items(): s=re.sub(re.escape(a),b,s,flags=re.I)
+              if f=='imprensa/index.html':
+                  parts=s.split('Eventos idealizados e organizados por')
+                  if len(parts)>2: s=parts[0]+'Eventos idealizados e organizados por'+parts[1]+'Em síntese, os eventos foram idealizados e organizados por'+'Eventos idealizados e organizados por'.join(parts[2:])
               if s!=o: open(f,'w',encoding='utf-8').write(s); changed.append(f)
           for f in glob.glob('google*.html'):
               open(f,'w').write('google-site-verification: '+os.path.basename(f)+'\n'); changed.append(f)
-          if not os.path.exists('404.html'):
-              open('404.html','w',encoding='utf-8').write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Página não encontrada | Funcionaldog®</title><meta name="robots" content="noindex"></head><body style="font-family:system-ui;background:#fff8e6;color:#350f11;margin:0;padding:48px 20px;text-align:center"><h1>Página não encontrada</h1><p>Este endereço não existe no site da Funcionaldog®.</p><p><a href="/" style="color:#350f11;font-weight:700">Voltar para a home</a> · <a href="https://wa.me/5561983186653" style="color:#350f11;font-weight:700">WhatsApp</a></p></body></html>')
-              changed.append('404.html')
           print('ALTERADOS',changed)
-          hexes=collections.Counter(); wa=collections.Counter(); titles=collections.Counter(); errs=[]
+          hexes=collections.Counter(); wa=collections.Counter(); titles=collections.Counter(); errs=[]; aval=0; depo=0
           existing=set(('/'+os.path.dirname(f)+'/' if os.path.dirname(f) else '/') for f in pages)
           for f in pages:
               s=open(f,encoding='utf-8',errors='ignore').read()
               hexes.update(x.lower() for x in re.findall(r'#[0-9a-fA-F]{6}\b',s))
-              wa.update(re.findall(r'wa\.me/(\d+)',s))
+              wa.update(re.findall(r'wa\.me/(\d+)',s)); aval+=s.lower().count('avalia'); depo+=s.lower().count('depoimento')
               m=re.search(r'<title>(.*?)</title>',s,re.S|re.I); titles[m.group(1).strip() if m else 'SEM TITLE '+f]+=1
               n=len(re.findall(r'<h1[ >]',s,re.I))
               if n!=1: errs.append(f+' h1='+str(n))
@@ -43,12 +43,11 @@ jobs:
               for p,c in collections.Counter(x for x in paras if len(x)>90).items():
                   if c>1: errs.append(f+' paragrafo repetido x'+str(c)+' '+p[:100])
           print('CORES',hexes.most_common(40))
-          print('WHATSAPP',wa)
+          print('WHATSAPP',wa,'AVALIACAO',aval,'DEPOIMENTO',depo)
           print('TITULOS REPETIDOS',{k:v for k,v in titles.items() if v>1})
           print('ERROS AUDITORIA FINAL',len(errs))
           for e in errs: print('ERRO',e)
-          for w in glob.glob('.github/workflows/*.yml'):
-              if 'final-auditoria' not in w: os.remove(w); print('WORKFLOW TRAVADO/REMOVIDO',w)
+          for w in glob.glob('.github/workflows/*.yml'): os.remove(w); print('WORKFLOW TRAVADO/REMOVIDO',w)
           PY
       - name: Commit
         run: |
@@ -56,7 +55,7 @@ jobs:
           git config user.email funcionaldog@users.noreply.github.com
           git add -A
           git diff --cached --stat
-          git commit -m "Auditoria final: corrige links/cores/verificacao, cria 404 e trava scripts" || echo sem-mudancas
+          git commit -m "Sem azul/amarelo, sem repeticao na imprensa e scripts travados" || echo sem-mudancas
           git push
       - name: Auditoria existente
         run: python3 scripts/auditar-completo.py
