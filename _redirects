@@ -1,1 +1,6 @@
 /index.html / 301
+/assets/depoimentos/ /depoimentos-adestradores/ 301
+/assets/depoimentos/* /depoimentos-adestradores/ 301
+/adestramento-brasilia/ / 301
+/contato/ / 301
+/privacidade/ /vilmar-jose/ 301
